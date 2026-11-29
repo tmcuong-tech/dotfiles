@@ -5,7 +5,7 @@ return {
     priority = 1000,
     opts = {
       contrast = "hard",
-      transparent_mode = true,
+      transparent_mode = false,
     },
   },
 

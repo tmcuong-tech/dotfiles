@@ -24,3 +24,4 @@ end, { desc = "Debug: Continue / Start" })
 vim.keymap.set("n", "<leader>rn", function()
   require("dap").step_over()
 end, { desc = "Debug: Step Over" })
+

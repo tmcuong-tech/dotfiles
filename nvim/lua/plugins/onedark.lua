@@ -1,4 +1,6 @@
 -- One Dark from joshdick/onedark.vim.
+local transparent_mode = false
+
 return {
   {
     "joshdick/onedark.vim",
@@ -11,10 +13,14 @@ return {
       vim.g.onedark_terminal_italics = 0
       vim.opt.termguicolors = true
 
-      -- Preserve One Dark's foreground colors while making editor surfaces transparent.
+      -- Preserve One Dark's foreground colors while optionally making editor surfaces transparent.
       vim.api.nvim_create_autocmd("ColorScheme", {
         pattern = "onedark",
         callback = function()
+          if not transparent_mode then
+            return
+          end
+
           for _, group in ipairs({
             "Normal",
             "NormalNC",

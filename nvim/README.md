@@ -120,13 +120,14 @@ supported dependency order on every machine.
 
 ## Colorschemes
 
-Gruvbox is the startup theme. Tokyo Night is installed with transparent editor,
+Gruvbox is the startup theme. Catppuccin is installed with the Mocha flavor
+and editor integrations enabled. Tokyo Night is installed with transparent editor,
 sidebar, and floating-window backgrounds. One Dark is installed from
 [`joshdick/onedark.vim`](https://github.com/joshdick/onedark.vim) with transparent
 editor, sidebar, and floating-window backgrounds, true color enabled,
 end-of-buffer markers hidden, and terminal italics disabled. Switch
 themes for the current session with `:colorscheme gruvbox`,
-`:colorscheme tokyonight`, or `:colorscheme onedark`. To make another theme the
+`:colorscheme catppuccin`, `:colorscheme tokyonight`, or `:colorscheme onedark`. To make another theme the
 startup theme, change the `colorscheme` value in `lua/plugins/gruvbox.lua`.
 
 ## Markdown preview

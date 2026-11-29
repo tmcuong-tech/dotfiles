@@ -6,7 +6,7 @@ return {
     lazy = false,
     opts = {
       style = "night",
-      transparent = true,
+      transparent = false,
       styles = {
         sidebars = "transparent",
         floats = "transparent",
