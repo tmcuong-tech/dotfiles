@@ -1,2 +1,2 @@
-[nvim](nvim/README.md)
-[tmux](tmux/README.md)
+- [nvim](nvim/README.md)
+- [tmux](tmux/README.md)
