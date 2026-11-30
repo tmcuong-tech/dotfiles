@@ -4,7 +4,8 @@ return {
   {
     "snacks.nvim",
     opts = {
-      scroll = { enabled = true },
+      -- mini.animate handles scrolling; running both causes conflicting jumps.
+      scroll = { enabled = false },
     },
   },
 
