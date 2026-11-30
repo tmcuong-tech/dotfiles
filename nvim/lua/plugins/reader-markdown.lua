@@ -1,3 +1,4 @@
+
 -- Markdown preview/renderer.
 -- Official lazy.nvim recipe: https://github.com/MeanderingProgrammer/render-markdown.nvim#lazy.nvim
 --

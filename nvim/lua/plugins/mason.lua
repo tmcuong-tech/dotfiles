@@ -1,47 +1,117 @@
--- Mason provides the package manager UI and registry integration.
 return {
   {
     "mason-org/mason.nvim",
-  },
+    dependencies = {
+      "mason-org/mason-lspconfig.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    config = function()
+      -- Mason
+      require("mason").setup({
+        ui = {
+          icons = {
+            package_installed = "✓",
+            package_pending = "➜",
+            package_uninstalled = "✗",
+          },
+        },
+      })
 
-  -- mason.nvim itself does not install packages from an ensure_installed list.
-  -- This plugin owns the list and installs missing tools after startup.
-  {
-    "WhoIsSethDaniel/mason-tool-installer.nvim",
-    dependencies = { "mason-org/mason.nvim" },
-    opts = {
-      ensure_installed = {
-        -- Language servers
+      -- LSP server
+      require("mason-lspconfig").setup({
+        ensure_installed = {
+          "clangd", -- C / C++
+          "pyright", -- Python
+          "rust_analyzer", -- Rust
+          "bashls", -- Bash
+          "asm_lsp", -- Assembly
+          "jdtls", -- Java
+        },
+      })
+
+      -- C / C++
+      vim.lsp.config("clangd", {
+        cmd = {
+          "clangd",
+          "--background-index",
+          "--clang-tidy",
+          "--header-insertion=iwyu",
+          "--completion-style=detailed",
+        },
+      })
+
+      -- Python
+      vim.lsp.config("pyright", {
+        settings = {
+          python = {
+            analysis = {
+              typeCheckingMode = "basic",
+              autoSearchPaths = true,
+              useLibraryCodeForTypes = true,
+            },
+          },
+        },
+      })
+
+      -- Rust
+      vim.lsp.config("rust_analyzer", {
+        settings = {
+          ["rust-analyzer"] = {
+            cargo = { allFeatures = true },
+            checkOnSave = { command = "clippy" },
+          },
+        },
+      })
+
+      -- Bash
+      vim.lsp.config("bashls", {})
+
+      -- Assembly
+      vim.lsp.config("asm_lsp", {
+        filetypes = { "asm", "vmasm", "s", "S" },
+      })
+
+      -- Java (Eclipse JDTLS)
+      vim.lsp.config("jdtls", {
+        settings = {
+          java = {
+            signatureHelp = { enabled = true },
+            contentProvider = { preferred = "fernflower" },
+            completion = {
+              favoriteStaticMembers = {
+                "org.junit.Assert.*",
+                "org.junit.jupiter.api.Assertions.*",
+                "java.util.Objects.requireNonNull",
+              },
+            },
+          },
+        },
+      })
+
+      -- LSP
+      vim.lsp.enable({
         "clangd",
         "pyright",
-        "ruff", -- also used as the Python formatter and linter
-        -- Install asm-lsp separately with Cargo or a matching release binary;
-        -- see README.md for the cross-platform setup.
-        "rust-analyzer", -- required by rustaceanvim
-        -- Formatters / debuggers
-        "clang-format",
-        "prettier",
-        "shfmt",
-        "debugpy", -- provides `debugpy-adapter` for nvim-dap-python
-        "codelldb", -- C/C++/Rust debugging
-        -- Editor helpers
-        "stylua",
-      },
-      auto_update = false,
-      run_on_start = true,
-      start_delay = 3000,
-    },
-  },
+        "rust_analyzer",
+        "bashls",
+        "asm_lsp",
+        "jdtls",
+      })
 
-  -- Debug adapters installed by Mason. The Python handler is intentionally
-  -- empty so it does not fight with nvim-dap-python from the Python extra.
-  {
-    "jay-babu/mason-nvim-dap.nvim",
-    optional = true,
-    opts = {
-      handlers = {
-        python = function() end,
-      },
-    },
+      -- Keymaps
+      vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("UserLspConfig", {}),
+        callback = function(ev)
+          local opts = { buffer = ev.buf, silent = true }
+          vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+          vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+          vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+          vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+          vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+          vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+          vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
+        end,
+      })
+    end,
   },
 }
