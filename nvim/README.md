@@ -4,24 +4,40 @@ A personal Neovim setup built on [LazyVim](https://github.com/LazyVim/LazyVim) a
 
 ## Requirements
 
-- Neovim (use a recent stable release)
+- Neovim 0.11 or newer
 - Git
 - [JetBrainsMono Nerd Font](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/JetBrainsMono) for the icons used by the UI
 - `ripgrep` for project-wide search
-- A C/C++ build tool (`make` or `cmake`) to build Telescope's native fuzzy-finder extension
-- Language tools for the languages you use; Mason can install many of the configured language servers and formatters
+- A C/C++ compiler and `cmake`, `make`, or `gmake` to build Telescope's native fuzzy-finder extension. The extension is skipped when no supported build tool is found.
+- Language tools for the languages you use. Mason installs many configured language servers and formatters, but some tools need a system compiler or runtime.
 
 Install the font on your operating system, then select **JetBrainsMono Nerd Font** (or **JetBrainsMono Nerd Font Mono**) in your terminal profile. Neovim does not set the terminal font itself. If icons appear as empty boxes, check that the Nerd Font variant is installed and selected.
 
+## Language tools
+
+This configuration uses Mason to install the listed language servers, formatters, and debug adapters. Open `:Mason` to check their status. Install the system packages below for the language runtime, compiler, or debugger; these are examples for **Arch Linux**.
+
+| Language | Install on Arch Linux | Managed by Mason |
+| --- | --- | --- |
+| Python | `sudo pacman -S python` | `pyright`, `ruff` (language server and formatter) |
+| C / C++ | `sudo pacman -S gcc gdb` | `clangd`, `clang-format`, `codelldb` (debug adapter) |
+| Assembly | `sudo pacman -S binutils gcc gdb` | `asm-lsp` |
+| Rust | `sudo pacman -S rust rust-analyzer` | `rust-analyzer`, `codelldb` (debug adapter) |
+| Bash | Bash is included on Arch; `sudo pacman -S bash` if needed | `bash-language-server`, `shfmt` |
+| Java | `sudo pacman -S jdk-openjdk` | `jdtls`, `google-java-format`, `java-debug-adapter`, `java-test` |
+| JSON / web files / Markdown | No system runtime required for editing | `prettier`, `markdownlint-cli2`, `markdown-toc` |
+
+For C and C++, Mason provides `clangd` for editor features, while GCC builds programs and GDB debugs them. For Assembly, `binutils` provides GNU `as`. Rust needs the `rust` toolchain for `cargo` and `rustc`; `rust-analyzer` provides editor support. Mason installs `rust-analyzer` and the other listed tools when Neovim starts. On Arch, you can instead install `rust-analyzer` with pacman as shown above.
+
 ## Installation
 
-Back up any existing Neovim configuration, then clone this configuration into Neovim's config directory. For example:
+Back up any existing Neovim configuration, then clone this repository into the directory returned by `stdpath("config")`. To print that directory on the current machine:
 
 ```sh
-git clone <your-repository-url> ~/.config/nvim
+nvim --headless -u NONE +'lua print(vim.fn.stdpath("config"))' +qa
 ```
 
-Start Neovim. The configuration bootstraps lazy.nvim and installs the plugins on first launch. Use `:Lazy` to inspect plugin installation and updates, and `:Mason` to manage supported language tools.
+Clone the repository into the printed directory. Start Neovim; the configuration bootstraps lazy.nvim and installs plugins on first launch. Keep `lazy-lock.json` with the configuration and run `:Lazy restore` on another machine to install the recorded plugin revisions. Use `:Mason` to manage language tools.
 
 ## Key bindings
 
