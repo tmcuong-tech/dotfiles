@@ -1,0 +1,161 @@
+# General settings
+[general]
+live_config_reload = true
+ipc_socket = true
+working_directory = "None"
+
+# themes
+import = [
+  # "~/.config/alacritty/themes/catppuccin.toml",
+  # "~/.config/alacritty/themes/onedark.toml",
+  "~/.config/alacritty/themes/gruvbox.toml",
+  # "~/.config/alacritty/themes/tokyonight.toml",
+]
+
+# env
+[env]
+TERM = "xterm-256color"
+WINIT_UNIX_BACKEND = "wayland"
+
+# Window display
+[window]
+dimensions = { columns = 115, lines = 32 }
+position = "None"
+padding = { x = 14, y = 14 }
+dynamic_padding = true
+decorations = "None"
+decorations_theme_variant = "Dark"
+opacity = 0.92
+blur = true
+startup_mode = "Windowed"
+title = "Alacritty"
+dynamic_title = true
+class = { instance = "Alacritty", general = "Alacritty" }
+resize_increments = false
+option_as_alt = "None"
+
+# Scrolling
+[scrolling]
+history = 10000
+multiplier = 3
+
+# Font
+[font]
+size = 13.0
+offset = { x = 0, y = 1 }
+glyph_offset = { x = 0, y = 0 }
+builtin_box_drawing = true
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
+
+# Cursor
+[cursor]
+style = { shape = "Beam", blinking = "On" }
+vi_mode_style = { shape = "Block", blinking = "Off" }
+blink_interval = 500
+blink_timeout = 0
+unfocused_hollow = true
+thickness = 0.15
+
+# colors
+[colors]
+# auto create colors
+draw_bold_text_with_bright_colors = false
+transparent_background_colors = false
+
+# Selections and mouse
+[selection]
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
+save_to_clipboard = true
+
+[mouse]
+hide_when_typing = true
+bindings = [
+  { mouse = "Right", action = "PasteSelection" },
+]
+
+# Link and Hints
+[hints]
+alphabet = "jfkdls;ahgurieowpq"
+
+[[hints.enabled]]
+command = "xdg-open"
+hyperlinks = true
+post_processing = true
+persist = false
+mouse.enabled = true
+binding = { key = "O", mods = "Control|Shift" }
+regex = "(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\u0000-\u001F\u007F-\u009F<>\"\\s{-}\\^⟨⟩`]+"
+
+# Terminal and shell
+[terminal]
+osc52 = "CopyPaste"
+
+# tmux
+[terminal.shell]
+program = "/bin/zsh"
+args = ["-l", "-c", "tmux attach || tmux"]
+
+# Bell
+[bell]
+animation = "EaseOutExpo"
+duration = 0
+color = "#ffffff"
+command = "None"
+
+# Keyboard binding
+[keyboard]
+bindings = [
+  # Copy and Paste
+  { key = "C", mods = "Control|Shift", action = "Copy" },
+  { key = "V", mods = "Control|Shift", action = "Paste" },
+
+  # Zoom
+  { key = "Plus", mods = "Control", action = "IncreaseFontSize" },
+  { key = "Equals", mods = "Control", action = "IncreaseFontSize" },
+  { key = "Minus", mods = "Control", action = "DecreaseFontSize" },
+  { key = "Key0", mods = "Control", action = "ResetFontSize" },
+
+  # Open window directly
+  { key = "Return", mods = "Control|Shift", action = "SpawnNewInstance" },
+
+  # Vim Mode
+  { key = "Space", mods = "Control|Shift", action = "ToggleViMode" },
+
+  # history
+  { key = "F", mods = "Control|Shift", action = "SearchForward" },
+  { key = "B", mods = "Control|Shift", action = "SearchBackward" },
+
+  # Scroll
+  { key = "PageUp", mods = "Shift", action = "ScrollPageUp" },
+  { key = "PageDown", mods = "Shift", action = "ScrollPageDown" },
+  { key = "Home", mods = "Shift", action = "ScrollToTop" },
+  { key = "End", mods = "Shift", action = "ScrollToBottom" },
+
+  # Clear
+  { key = "L", mods = "Control|Shift", action = "ClearHistory" },
+]
+
+# Debug
+[debug]
+render_timer = false
+persistent_logging = false
+log_level = "Warn"
+renderer = "None"
+print_events = false
+highlight_damage = false
+prefer_egl = false

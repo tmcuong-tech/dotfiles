@@ -6,3 +6,4 @@
 - [fastfetch](.config/fastfetch)
 - [zsh](.config/zsh)
 - [gitconfig](.config/gitconfig)
+- [alacritty](.config/alacritty)
