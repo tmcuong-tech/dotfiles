@@ -15,6 +15,12 @@
   "modules": [
     "break",
     {
+      "type": "title",
+      "key": "user",
+      "keyColor": "#74C7EC",
+      "format": "{user-name}"
+    },
+    {
       "type": "os",
       "key": "os",
       "keyColor": "#F9E2AF",
