@@ -1,0 +1,138 @@
+
+[user]
+  name = yourName
+	email = yourEmail
+	signingkey = ~/.ssh/id_ed25519.pub
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+	verbose = true
+
+[tag]
+	gpgSign = true
+
+[core]
+	editor = nvim
+	autocrlf = input
+	safecrlf = warn
+	excludesfile = ~/.gitignore_global
+	attributesfile = ~/.gitattributes_global
+	pager = delta
+	fsmonitor = true
+	untrackedCache = true
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[push]
+	default = current
+	autoSetupRemote = true
+	followTags = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+
+[rebase]
+	autoStash = true
+	autoSquash = true
+	updateRefs = true
+
+[merge]
+	conflictstyle = zdiff3
+	tool = nvimdiff
+
+[mergetool "nvimdiff"]
+	layout = "LOCAL,BASE,REMOTE / MERGED"
+
+[diff]
+	colorMoved = default
+	algorithm = histogram
+	mnemonicPrefix = true
+	renames = true
+
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	light = false
+	side-by-side = true
+	line-numbers = true
+	syntax-theme = Catppuccin Mocha
+	hyperlinks = true
+
+[help]
+	autocorrect = 10
+
+[credential]
+	helper = cache --timeout=86400
+
+[url "git@github.com:"]
+	insteadOf = https://github.com
+
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig_work
+
+[color]
+	ui = auto
+
+[alias]
+	s = status -sb
+	st = status
+	aliases = config --get-regexp alias
+	contributors = shortlog --summary --numbered
+
+	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	lga = log --graph --all --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	last = log -1 HEAD --stat
+	who = blame -w -C -C -C
+
+	a = add
+	aa = add --all
+	ap = add --patch
+	c = commit -m
+	ca = commit --amend --no-edit
+	cm = commit --amend -m
+	fixup = commit --fixup
+
+	b = branch
+	ba = branch -a
+	bd = branch -d
+	bD = branch -D
+	co = checkout
+	cb = checkout -b
+	sw = switch
+	swc = switch -c
+
+	p = push
+	pf = push --force-with-lease
+	pl = pull
+	f = fetch --all --prune
+	sync = !git fetch --all --prune && git pull --rebase
+
+	d = diff
+	ds = diff --staged
+	dw = diff --word-diff
+	sts = stash push -m
+	stl = stash list
+	stp = stash pop
+	std = stash drop
+
+	unstage = reset HEAD --
+	undo = reset --soft HEAD~1
+	hard = reset --hard HEAD
+	clean-branches = !git branch --merged | grep -v '\\*\\|main\\|master\\|develop' | xargs -n 1 git branch -d
+
+	tree = log --graph --all --decorate --oneline --pretty=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)'

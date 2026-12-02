@@ -10,69 +10,65 @@
     "separator": ""
   },
   "logo": {
-    "type": "kitty",
-    "source": "~/.config/fastfetch/logo.png",
-    "width": 24,
-    "height": 12,
-    "preserveAspectRatio": true
+    "type": "none"
   },
   "modules": [
     "break",
     {
       "type": "os",
       "key": "os",
-      "keyColor": "yellow",
+      "keyColor": "#F9E2AF",
       "format": "{name}"
     },
     {
       "type": "kernel",
       "key": "ker",
-      "keyColor": "green"
+      "keyColor": "#A6E3A1"
     },
     {
       "type": "packages",
       "key": "pkgs",
-      "keyColor": "cyan"
+      "keyColor": "#89DCEB"
     },
     {
       "type": "shell",
       "key": "sh",
-      "keyColor": "blue",
+      "keyColor": "#89B4FA",
       "format": "{pretty-name}"
     },
     {
       "type": "wm",
       "key": "wm",
-      "keyColor": "red",
+      "keyColor": "#F38BA8",
       "format": "{pretty-name}"
     },
     {
       "type": "uptime",
       "key": "up",
-      "keyColor": "green"
+      "keyColor": "#94E2D5"
     },
     {
       "type": "cpu",
       "key": "cpu",
-      "keyColor": "red",
+      "keyColor": "#FAB387",
       "format": "{name}"
     },
     {
       "type": "gpu",
       "key": "gpu",
-      "keyColor": "magenta",
+      "keyColor": "#CBA6F7",
       "hideType": "integrated"
     },
     {
       "type": "memory",
       "key": "ram",
-      "keyColor": "yellow",
+      "keyColor": "#F5C2E7",
       "format": "{used} / {total}"
     },
     {
       "type": "disk",
       "key": "disk",
-      "keyColor": "cyan",
+      "keyColor": "#B4BEFE",
       "folders": [
         "/"
       ],
