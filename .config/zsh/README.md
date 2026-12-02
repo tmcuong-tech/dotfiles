@@ -201,3 +201,7 @@ zoxide edit             # interactively adjust/remove entries
 ## Starship Config
 
 Included in the repo at [`starship.toml`](./starship.toml) and loaded automatically via `STARSHIP_CONFIG` in `.zshenv`. Requires a [Nerd Font](https://www.nerdfonts.com) in your terminal.
+
+---
+
+- source: [radleylewis/dotfiles](https://github.com/radleylewis/dotfiles)

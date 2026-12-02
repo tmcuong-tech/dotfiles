@@ -84,3 +84,8 @@ Inside the scratchpad (it has no prefix): `T` closes it, `C-[` enters copy mode.
 | Shortcut | Action |
 |----------|--------|
 | `prefix + r` | Reload config |
+
+
+---
+
+- source: [radleylewis/dotfiles](https://github.com/radleylewis/dotfiles)

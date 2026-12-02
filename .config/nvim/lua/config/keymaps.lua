@@ -4,7 +4,7 @@
 local map = vim.keymap.set
 
 -- Dùng buffer (phổ biến nhất)
-map("n", "<C-Tab>", "<cmd>bnext<cr>", { desc = "Next buffer", silent = true })
+map("n", "<Tab>", "<cmd>bnext<cr>", { desc = "Next buffer", silent = true })
 map("n", "<S-Tab>", "<cmd>bprevious<cr>", { desc = "Previous buffer", silent = true })
 
 -- map("n", "<Tab>", "<cmd>tabnext<cr>", { desc = "Next tab", silent = true })
