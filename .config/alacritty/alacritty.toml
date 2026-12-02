@@ -105,10 +105,10 @@ regex = "(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:
 [terminal]
 osc52 = "CopyPaste"
 
-# tmux
-[terminal.shell]
-program = "/bin/zsh"
-args = ["-l", "-c", "tmux attach || tmux"]
+# tmux (open tmux when start)
+#[terminal.shell]
+#program = "/bin/zsh"
+#args = ["-l", "-c", "tmux attach || tmux"]
 
 # Bell
 [bell]
