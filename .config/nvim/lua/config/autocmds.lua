@@ -1,8 +1,20 @@
--- Autocmds are automatically loaded on the VeryLazy event
--- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
---
--- Add any additional autocmds here
--- with `vim.api.nvim_create_autocmd`
---
--- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
--- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+local group = vim.api.nvim_create_augroup("user_autocmds", { clear = true })
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+	group = group,
+	callback = function()
+		vim.highlight.on_yank()
+	end,
+})
+
+vim.api.nvim_create_autocmd("CursorHold", {
+	group = group,
+	callback = function()
+		vim.diagnostic.open_float(0, {
+			scope = "cursor",
+			focus = false,
+			border = "rounded",
+			source = "if_many",
+		})
+	end,
+})
