@@ -1,17 +1,20 @@
--- Keymaps are automatically loaded on the VeryLazy event
+-- User keymaps are loaded directly from init.lua.
 -- Default keymaps that are always set: https://github.com
 -- Add any additional keymaps here
 
 local map = vim.keymap.set
 
--- Save file and exit
+-- Save files and provide a confirmed quit mapping.
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<CR><Esc>", { desc = "Save file" })
-map("n", "<leader>qq", "<cmd>qa<CR>", { desc = "Quit all" })
+map("n", "q", "<cmd>confirm quit<CR>", { desc = "Quit with save confirmation" })
+map("n", "<leader>qq", "<cmd>confirm qall<CR>", { desc = "Quit all with save confirmation" })
 
 -- Windows
 -- Splits
+map("n", "|", "<cmd>vsplit<CR>", { desc = "Split Neovim window right" })
+map("n", "<leader>|", "<C-W>v", { desc = "Split window right" })
 map("n", "<leader>v", "<C-W>v", { desc = "Split window right" })
-map("n", "<leader>s", "<C-W>s", { desc = "Split window below" })
+map("n", "<leader>-", "<C-W>s", { desc = "Split window below" })
 
 -- Close
 map("n", "<leader>wd", "<C-W>c", { desc = "Delete window" })
@@ -37,10 +40,9 @@ map("n", "<leader>wJ", "<C-w>J", { desc = "Move window to very bottom" })
 map("n", "<leader>wK", "<C-w>K", { desc = "Move window to very top" })
 map("n", "<leader>wL", "<C-w>L", { desc = "Move window to far right" })
 
--- Switch & Close window nhanh
+-- Switch between windows.
 map("n", "<Tab>", "<C-w>w", { desc = "Next window" })
 map("n", "<S-Tab>", "<C-w>W", { desc = "Previous window" })
-map("n", "<leader>x", "<C-w>c", { desc = "Close current window" })
 
 -- Keep the cursor centered when scrolling & searching
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down centered" })
@@ -52,7 +54,7 @@ map("n", "N", "Nzzzv", { desc = "Prev search result centered" })
 map("x", "<leader>p", [["_dP]], { desc = "Paste without overwriting register" })
 map({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
 map("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
-map({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
+map({ "n", "v" }, "<leader>D", [["_d]], { desc = "Delete without yanking" })
 
 -- Select entire file
 map("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })

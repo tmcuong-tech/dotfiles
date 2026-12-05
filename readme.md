@@ -1,5 +1,7 @@
 # Dotfiles
+
 ---
+
 - [nvim](.config/nvim)
 - [tmux](.config/tmux)
 - [kitty](.config/kitty)
@@ -7,3 +9,4 @@
 - [zsh](.config/zsh)
 - [gitconfig](.config/gitconfig)
 - [alacritty](.config/alacritty)
+- [lazygit](.config/lazygit)

@@ -9,13 +9,14 @@ function M.setup()
 		vim.lsp.config(server, require("config.lsp.servers." .. server))
 	end
 
-	require("mason").setup()
-	-- asm-lsp is installed from its upstream release binary because its
-	-- current Cargo package cannot build against the system OpenSSL version.
+	-- Each machine supplies asm-lsp through PATH or the ASM_LSP override.
 	local mason_servers = vim.tbl_filter(function(server)
 		return server ~= "asm_lsp"
 	end, servers)
-	require("mason-lspconfig").setup({ ensure_installed = mason_servers })
+	require("mason-lspconfig").setup({
+		ensure_installed = mason_servers,
+		automatic_enable = false,
+	})
 	vim.lsp.enable(servers)
 	vim.api.nvim_create_autocmd("LspAttach", {
 		group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),

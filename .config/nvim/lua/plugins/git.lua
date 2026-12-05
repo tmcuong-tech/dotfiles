@@ -99,7 +99,7 @@ return {
 		keys = {
 			{ "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "Open Git Diffview" },
 			{ "<leader>gD", "<cmd>DiffviewClose<cr>", desc = "Close Git Diffview" },
-			{ "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "Current File Git History" },
+			{ "<leader>gC", "<cmd>DiffviewFileHistory %<cr>", desc = "Current File Git History" },
 			{ "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "Project Git History" },
 		},
 		opts = {

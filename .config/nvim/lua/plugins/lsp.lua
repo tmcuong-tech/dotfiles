@@ -109,8 +109,6 @@ return {
 				c = { "cpplint" },
 				cpp = { "cpplint" },
 				python = { "ruff" },
-				sh = { "shellcheck" },
-				bash = { "shellcheck" },
 			}
 			vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
 				group = vim.api.nvim_create_augroup("user_lint", { clear = true }),
