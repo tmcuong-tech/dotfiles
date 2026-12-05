@@ -50,6 +50,7 @@ The `<leader>` key is **Space** by default in LazyVim. Many bindings are provide
 | `<Space><Space>` | Find files in the project |
 | `<Space>ff` | Find files in the project |
 | `<Space>fF` | Find files from the current directory |
+| `<Space>fA` | Find files across the filesystem, including hidden and ignored files |
 | `<Space>fg` | Find Git-tracked files |
 | `<Space>fb` | Switch buffers |
 | `<Space>/` or `<Space>sg` | Search text in the project |
