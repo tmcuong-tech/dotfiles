@@ -48,42 +48,29 @@ return {
 		end,
 	},
 
-	-- Provides a tree-style file explorer and filesystem navigation.
-	-- nvim-neo-tree/neo-tree.nvim
+	-- Provides LazyVim's default Snacks file explorer.
+	-- folke/snacks.nvim
 	{
-		"nvim-neo-tree/neo-tree.nvim",
-		branch = "v3.x",
-		cmd = "Neotree",
-		dependencies = {
-			-- Shared Lua utilities used by Neo-tree.
-			-- nvim-lua/plenary.nvim
-			"nvim-lua/plenary.nvim",
-			-- Provides filetype and file icons in the explorer.
-			-- nvim-tree/nvim-web-devicons
-			"nvim-tree/nvim-web-devicons",
-			-- UI components used to build Neo-tree windows and menus.
-			-- MunifTanjim/nui.nvim
-			"MunifTanjim/nui.nvim",
-		},
-		keys = {
-			{ "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle File Explorer" },
-			{ "<leader>o", "<cmd>Neotree focus<cr>", desc = "Focus File Explorer" },
-		},
+		"folke/snacks.nvim",
 		opts = {
-			close_if_last_window = true,
-			filesystem = {
-				follow_current_file = { enabled = true },
-				use_libuv_file_watcher = true,
-				filtered_items = {
-					hide_dotfiles = false, -- Show hidden files (e.g., .env, .gitignore)
-					hide_gitignored = false,
+			picker = {
+				enabled = true,
+				sources = {
+					explorer = { hidden = true },
 				},
 			},
-			window = {
-				width = 32,
-				mappings = {
-					["<space>"] = "none", -- Prevent conflict with Leader key
-				},
+			explorer = {
+				enabled = true,
+				replace_netrw = true,
+			},
+		},
+		keys = {
+			{
+				"<leader>e",
+				function()
+					Snacks.explorer({ cwd = require("config.util.root")() })
+				end,
+				desc = "Explorer (root dir)",
 			},
 		},
 	},

@@ -7,7 +7,7 @@ A modular Neovim setup managed by [lazy.nvim](https://github.com/folke/lazy.nvim
 - Gruvbox dark theme, completion, snippets, and automatic pairs.
 - LSP, diagnostics, formatting, and linting for the languages listed below.
 - Tree-sitter syntax parsing and indentation guides.
-- Telescope search, Neo-tree navigation, and an Alpha dashboard whose buttons use installed plugins.
+- Telescope search, Snacks file browsing, and an Alpha dashboard whose buttons use installed plugins.
 - Git signs, hunk actions, history/diff views, conflict helpers, and GitHub/GitLab permalinks.
 - DAP client and UI with Mason-managed adapters for C/C++, Python, and Bash.
 - Floating and horizontal terminals, statusline, bufferline, notifications, and project-wide search/replace.
@@ -113,7 +113,7 @@ The Alpha dashboard buttons open Telescope file search, a new file, recent files
 | --- | --- |
 | `Space ff` / `Space fg` | Find files / search project text |
 | `Space fb` / `Space fh` / `Space fr` | List buffers / search help / recent files |
-| `Space e` / `Space o` | Toggle / focus Neo-tree |
+| `Space e` | Open Snacks explorer at the project root (LazyVim default) |
 | `Space bp` | Pin / unpin the current buffer |
 | `Space bd` / `Space bo` | Close current / other buffers |
 | `s` / `S` | Flash jump / Tree-sitter jump |
