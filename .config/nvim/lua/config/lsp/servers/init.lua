@@ -1,4 +1,5 @@
 return {
+	"asm_lsp",
 	"lua_ls",
 	"clangd",
 	"pyright",

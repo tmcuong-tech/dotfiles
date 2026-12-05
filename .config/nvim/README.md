@@ -62,10 +62,11 @@ A modular Neovim setup managed by [lazy.nvim](https://github.com/folke/lazy.nvim
 
 ### Language servers
 
-The LSP setup asks Mason to install these servers:
+The LSP setup enables these servers. Mason installs them except for Assembly, which uses the upstream release binary described below:
 
 | Language | Server | Formatting | Linting |
 | --- | --- | --- | --- |
+| Assembly (NASM / GAS / Go) | `asm_lsp` | — | asm-lsp diagnostics |
 | Lua | `lua_ls` | StyLua | — |
 | C, C++ | `clangd` | clang-format | cpplint |
 | Python | `pyright` | Ruff | Ruff |
@@ -81,6 +82,8 @@ The LSP setup asks Mason to install these servers:
 postgres-language-server init
 ```
 
+Assembly uses [asm-lsp](https://github.com/bergercookie/asm-lsp) for NASM, GAS, and Go assembly. Its upstream prebuilt binary must be available as `asm-lsp` on Neovim's `PATH`; this setup excludes it from Mason's Cargo-based install because that build currently fails with OpenSSL 4. It detects `.asm-lsp.toml` or `.git` as a project root. Use `asm-lsp gen-config` to create an optional project configuration for a specific assembler or instruction set.
+
 Java uses the standard `jdtls` LSP configuration. The Java-specific `nvim-jdtls` extension and Java DAP launch configurations are not included.
 
 ### Formatters and linters managed by Mason
@@ -95,7 +98,7 @@ Rust formatting uses `rustfmt` from the Rust toolchain. Formatting runs on save 
 
 ### Tree-sitter parsers
 
-Parsers are requested for Bash, C, C++, Java, JSON, Lua, Markdown, Python, Rust, SQL, Vim, Vim help, and YAML.
+Parsers are requested for Assembly, Bash, C, C++, Java, JSON, Lua, Markdown, Python, Rust, SQL, Vim, Vim help, and YAML. The upstream [Assembly grammar](https://github.com/RubixDev/tree-sitter-asm) is marked unstable.
 
 ### Debugging
 
@@ -118,7 +121,7 @@ Mason requests the `codelldb`, `python`, and `bash` debug adapters. The DAP UI o
 | `Ctrl-d` / `Ctrl-u` | Scroll down / up and center the cursor |
 | `n` / `N` | Next / previous search result, centered |
 | `Ctrl-h/j/k/l` | Move to the left / lower / upper / right window |
-| `Space |` / `Space -` | Split right / below |
+| `|` or `Space |` / `Space -` | Split Neovim window right / below |
 | `Space wd` / `Space x` | Close the current window |
 | `Space wo` | Close other windows |
 | `Tab` / `Shift-Tab` (Normal) | Next / previous window |
@@ -225,6 +228,7 @@ Git conflict helpers from `git-conflict.nvim`: `co` choose ours, `ct` choose the
 - `lazygit` for the LazyGit integration.
 - Java JDK for Java development with `jdtls`.
 - Rust toolchain, including `rustfmt`, for Rust projects and formatting.
+- The project's assembler (for example, NASM or GNU binutils/GAS) to assemble code.
 
 ### Optional
 
@@ -252,6 +256,6 @@ Plugin specifications are in `lua/plugins/` and are installed by lazy.nvim.
 
 1. Install the prerequisites above and place this directory at `~/.config/nvim`.
 2. Start Neovim. `lazy.nvim` bootstraps and installs the plugin specifications.
-3. Run `:Lazy sync` if you need to synchronize plugins manually. Mason installs the configured servers and tools; use `:Mason` to inspect their status.
+3. Run `:Lazy sync` if you need to synchronize plugins manually. Mason installs the configured servers and tools except the Assembly server; use `:Mason` to inspect managed tools.
 4. For PostgreSQL projects, run `postgres-language-server init` from the project root as described above.
 5. Use `:checkhealth vim.lsp` or `:LspInfo` to inspect LSP setup.

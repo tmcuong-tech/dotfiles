@@ -10,8 +10,8 @@ map("n", "<leader>qq", "<cmd>qa<CR>", { desc = "Quit all" })
 
 -- Windows
 -- Splits
-map("n", "<leader>|", "<C-W>v", { desc = "Split window right" })
-map("n", "<leader>-", "<C-W>s", { desc = "Split window below" })
+map("n", "<leader>v", "<C-W>v", { desc = "Split window right" })
+map("n", "<leader>s", "<C-W>s", { desc = "Split window below" })
 
 -- Close
 map("n", "<leader>wd", "<C-W>c", { desc = "Delete window" })
