@@ -21,12 +21,16 @@ return {
 			{
 				"<leader>ff",
 				function()
-					require("telescope.builtin").find_files({
-						cwd = require("config.util").dir(),
-						hidden = true,
-					})
+					require("telescope.builtin").find_files({ cwd = require("config.util").root() })
 				end,
-				desc = "Find Files (current dir, incl. hidden)",
+				desc = "Find Files (root dir)",
+			},
+			{
+				"<leader>fF",
+				function()
+					require("telescope.builtin").find_files()
+				end,
+				desc = "Find Files (cwd)",
 			},
 			{ "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep (Search Text)" },
 			{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "List Open Buffers" },
@@ -48,6 +52,9 @@ return {
 						},
 					},
 				},
+				pickers = {
+					find_files = { hidden = true },
+				},
 			}
 		end,
 		config = function(_, opts)
@@ -66,25 +73,58 @@ return {
 		priority = 1000,
 		lazy = false,
 		opts = {
+			explorer = {},
 			picker = {
-				enabled = true,
 				sources = {
-					explorer = { hidden = true },
+					explorer = {
+						hidden = true,
+					},
 				},
-			},
-			explorer = {
-				enabled = true,
-				replace_netrw = true,
 			},
 		},
 		keys = {
 			{
 				"<leader>e",
 				function()
-					Snacks.explorer({ cwd = require("config.util").dir() })
+					local cwd = (vim.uv or vim.loop).cwd()
+					local explorer = Snacks.picker.get({ source = "explorer" })[1]
+					if explorer and not explorer.closed then
+						if explorer:is_focused() then
+							explorer:close()
+						else
+							if explorer:cwd() ~= cwd then
+								explorer:set_cwd(cwd)
+							end
+							explorer:focus()
+						end
+					else
+						Snacks.explorer({ cwd = cwd })
+					end
 				end,
-				desc = "Explorer (current dir, incl. hidden)",
+				desc = "Explorer (cwd)",
 			},
+			{
+				"<leader>E",
+				function()
+					local root = require("config.util").root()
+					local explorer = Snacks.picker.get({ source = "explorer" })[1]
+					if explorer and not explorer.closed then
+						if explorer:is_focused() and explorer:cwd() == root then
+							explorer:close()
+						else
+							if explorer:cwd() ~= root then
+								explorer:set_cwd(root)
+							end
+							explorer:focus()
+						end
+					else
+						Snacks.explorer({ cwd = root })
+					end
+				end,
+				desc = "Explorer (root dir)",
+			},
+			{ "<leader>fe", "<leader>E", desc = "Explorer (root dir)", remap = true },
+			{ "<leader>fE", "<leader>e", desc = "Explorer (cwd)", remap = true },
 		},
 	},
 

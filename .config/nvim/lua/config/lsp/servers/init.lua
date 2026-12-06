@@ -8,4 +8,13 @@ return {
 	"jdtls",
 	"bashls",
 	"jsonls",
+	"yamlls",
+	"marksman",
+	"taplo",
+	"html",
+	"cssls",
+	"ts_ls",
+	"neocmake",
+	"dockerls",
+	"vimls",
 }

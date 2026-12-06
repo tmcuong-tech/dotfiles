@@ -5,10 +5,9 @@ function M.on_attach(ev)
 		vim.keymap.set("n", lhs, rhs, { buffer = ev.buf, desc = "LSP: " .. desc })
 	end
 
+	-- gd/gD/K complement Neovim defaults; avoid overriding Vim builtins like gr/gi.
 	map("gd", vim.lsp.buf.definition, "Go to definition")
 	map("gD", vim.lsp.buf.declaration, "Go to declaration")
-	map("gr", vim.lsp.buf.references, "References")
-	map("gi", vim.lsp.buf.implementation, "Go to implementation")
 	map("K", vim.lsp.buf.hover, "Hover documentation")
 	map("<leader>ca", vim.lsp.buf.code_action, "Code action")
 	map("<leader>cr", vim.lsp.buf.rename, "Rename symbol")

@@ -29,6 +29,8 @@ return {
 			"nvim-tree/nvim-web-devicons",
 		},
 		keys = {
+			{ "<Tab>", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
+			{ "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", desc = "Previous buffer" },
 			{ "<S-h>", "<cmd>BufferLineCyclePrev<cr>", desc = "Previous buffer" },
 			{ "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
 			{ "<leader>bp", "<cmd>BufferLineTogglePin<cr>", desc = "Toggle pin" },
@@ -57,6 +59,13 @@ return {
 			{ "rcarriga/nvim-notify", opts = {} },
 		},
 		opts = {
+			lsp = {
+				override = {
+					["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+					["vim.lsp.util.stylize_markdown"] = true,
+					["cmp.entry.get_documentation"] = true,
+				},
+			},
 			presets = {
 				bottom_search = true,
 				command_palette = true,
@@ -105,7 +114,7 @@ return {
 				dashboard.button(
 					"f",
 					"  Find file",
-					"<cmd>lua require('telescope.builtin').find_files({ cwd = require('config.util').dir(), hidden = true })<cr>"
+					"<cmd>lua require('telescope.builtin').find_files({ cwd = require('config.util').root() })<cr>"
 				),
 				dashboard.button("n", "  New file", [[<cmd>ene <BAR> startinsert <cr>]]),
 				dashboard.button("r", "  Recent files", "<cmd>Telescope oldfiles<cr>"),
@@ -113,7 +122,7 @@ return {
 				dashboard.button(
 					"c",
 					"  Config",
-					"<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.stdpath('config'), hidden = true })<cr>"
+					"<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.stdpath('config') })<cr>"
 				),
 				dashboard.button("l", "󰒲  Lazy", "<cmd>Lazy<cr>"),
 				dashboard.button("q", "  Quit", "<cmd>confirm qall<cr>"),

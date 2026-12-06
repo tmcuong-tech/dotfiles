@@ -9,21 +9,27 @@ function M.setup()
 		vim.lsp.config(server, require("config.lsp.servers." .. server))
 	end
 
-	-- Each machine supplies asm-lsp through PATH or the ASM_LSP override.
-	-- Only enable it when the executable exists so machines without asm-lsp
-	-- do not get errors when opening Assembly files.
+	-- Servers with custom cmd that may be installed outside Mason are only
+	-- enabled when their executable exists, so missing optional tools do not
+	-- produce errors when opening matching filetypes.
+	local optional_cmd_servers = { asm_lsp = true, postgres_lsp = true }
 	local mason_servers = vim.tbl_filter(function(server)
-		return server ~= "asm_lsp"
+		return not optional_cmd_servers[server]
 	end, servers)
 	require("mason-lspconfig").setup({
 		ensure_installed = mason_servers,
 		automatic_enable = false,
 	})
 
-	local asm = require("config.lsp.servers.asm_lsp")
 	local enabled = {}
 	for _, server in ipairs(servers) do
-		if server ~= "asm_lsp" or (asm.cmd and vim.fn.executable(asm.cmd[1]) == 1) then
+		if optional_cmd_servers[server] then
+			local cfg = require("config.lsp.servers." .. server)
+			local cmd = cfg.cmd
+			if type(cmd) == "table" and type(cmd[1]) == "string" and vim.fn.executable(cmd[1]) == 1 then
+				enabled[#enabled + 1] = server
+			end
+		else
 			enabled[#enabled + 1] = server
 		end
 	end

@@ -15,6 +15,7 @@ map("n", "|", "<cmd>vsplit<CR>", { desc = "Split Neovim window right" })
 map("n", "<leader>|", "<C-W>v", { desc = "Split window right" })
 map("n", "<leader>v", "<C-W>v", { desc = "Split window right" })
 map("n", "<leader>-", "<C-W>s", { desc = "Split window below" })
+map("n", "<leader>r", "<C-W>s", { desc = "Split window below" })
 
 -- Close
 map("n", "<leader>wd", "<C-W>c", { desc = "Delete window" })
@@ -40,9 +41,8 @@ map("n", "<leader>wJ", "<C-w>J", { desc = "Move window to very bottom" })
 map("n", "<leader>wK", "<C-w>K", { desc = "Move window to very top" })
 map("n", "<leader>wL", "<C-w>L", { desc = "Move window to far right" })
 
--- Switch between windows.
-map("n", "<Tab>", "<C-w>w", { desc = "Next window" })
-map("n", "<S-Tab>", "<C-w>W", { desc = "Previous window" })
+-- Buffer navigation lives with bufferline.nvim in lua/plugins/ui.lua so
+-- Normal-mode Tab / Shift-Tab and Shift-h / Shift-l are mapped once.
 
 -- Keep the cursor centered when scrolling & searching
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down centered" })
