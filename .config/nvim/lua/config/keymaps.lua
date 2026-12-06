@@ -1,17 +1,50 @@
--- User keymaps are loaded directly from init.lua.
--- Default keymaps that are always set: https://github.com
+-- Keymaps are automatically loaded on the VeryLazy event
+-- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
 local map = vim.keymap.set
 
--- Save files and provide a confirmed quit mapping.
+-- General & File Operations
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<CR><Esc>", { desc = "Save file" })
 map("n", "q", "<cmd>confirm quit<CR>", { desc = "Quit with save confirmation" })
 map("n", "<leader>qq", "<cmd>confirm qall<CR>", { desc = "Quit all with save confirmation" })
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+map("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
 
--- Windows
+-- Movement & Editing
+map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true, desc = "Down" })
+map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true, desc = "Up" })
+
+-- Keep cursor centered when scrolling & searching
+map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down centered" })
+map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up centered" })
+map("n", "n", "nzzzv", { desc = "Next search result centered" })
+map("n", "N", "Nzzzv", { desc = "Prev search result centered" })
+
+-- Move lines & blocks up/down
+map("n", "<A-j>", "<cmd>m .+1<CR>==", { desc = "Move line down" })
+map("n", "<A-k>", "<cmd>m .-2<CR>==", { desc = "Move line up" })
+map("i", "<A-j>", "<Esc><cmd>m .+1<CR>==gi", { desc = "Move line down" })
+map("i", "<A-k>", "<Esc><cmd>m .-2<CR>==gi", { desc = "Move line up" })
+map("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
+-- Stay in indent mode
+map("v", "<", "<gv", { desc = "Indent left" })
+map("v", ">", ">gv", { desc = "Indent right" })
+
+-- Join lines while keeping cursor position
+map("n", "J", "mzJ`z", { desc = "Join lines keeping cursor position" })
+
+-- Registers & Clipboard
+map("x", "<leader>p", [["_dP]], { desc = "Paste without overwriting register" })
+map({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
+map("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
+map({ "n", "v" }, "<leader>D", [["_d]], { desc = "Delete without yanking" })
+
+-- Windows Management
 -- Splits
-map("n", "|", "<cmd>vsplit<CR>", { desc = "Split Neovim window right" })
+map("n", "|", "<cmd>vsplit<CR>", { desc = "Split window right" })
 map("n", "<leader>|", "<C-W>v", { desc = "Split window right" })
 map("n", "<leader>v", "<C-W>v", { desc = "Split window right" })
 map("n", "<leader>-", "<C-W>s", { desc = "Split window below" })
@@ -21,17 +54,17 @@ map("n", "<leader>r", "<C-W>s", { desc = "Split window below" })
 map("n", "<leader>wd", "<C-W>c", { desc = "Delete window" })
 map("n", "<leader>wo", "<C-W>o", { desc = "Close other windows" })
 
--- Move
+-- Move focus
 map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
 map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 
 -- Resize
-map("n", "<A-k>", "<cmd>resize +2<CR>", { desc = "Increase window height" })
-map("n", "<A-j>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
-map("n", "<A-h>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window width" })
-map("n", "<A-l>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
+map("n", "<C-Up>", "<cmd>resize +2<CR>", { desc = "Increase window height" })
+map("n", "<C-Down>", "<cmd>resize -2<CR>", { desc = "Decrease window height" })
+map("n", "<C-Left>", "<cmd>vertical resize -2<CR>", { desc = "Decrease window width" })
+map("n", "<C-Right>", "<cmd>vertical resize +2<CR>", { desc = "Increase window width" })
 map("n", "<leader>w=", "<C-w>=", { desc = "Equalize window sizes" })
 
 -- Swap & Move window position
@@ -41,30 +74,22 @@ map("n", "<leader>wJ", "<C-w>J", { desc = "Move window to very bottom" })
 map("n", "<leader>wK", "<C-w>K", { desc = "Move window to very top" })
 map("n", "<leader>wL", "<C-w>L", { desc = "Move window to far right" })
 
--- Buffer navigation lives with bufferline.nvim in lua/plugins/ui.lua so
--- Normal-mode Tab / Shift-Tab and Shift-h / Shift-l are mapped once.
+-- Buffers management
+map("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
+map("n", "<leader>bD", "<cmd>bdelete!<CR>", { desc = "Force delete buffer" })
+map("n", "<Tab>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+map("n", "<S-Tab>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+map("n", "<F2>", "<cmd>bfirst<cr>", { desc = "First Buffer" })
+map("n", "<F3>", "<cmd>blast<cr>", { desc = "Last Buffer" })
 
--- Keep the cursor centered when scrolling & searching
-map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down centered" })
-map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up centered" })
-map("n", "n", "nzzzv", { desc = "Next search result centered" })
-map("n", "N", "Nzzzv", { desc = "Prev search result centered" })
+-- Diagnostics & Terminal
+map("n", "]d", function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Next diagnostic" })
+map("n", "[d", function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Previous diagnostic" })
+map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
--- Copy / Paste / Delete without losing copied content (Register)
-map("x", "<leader>p", [["_dP]], { desc = "Paste without overwriting register" })
-map({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
-map("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
-map({ "n", "v" }, "<leader>D", [["_d]], { desc = "Delete without yanking" })
-
--- Select entire file
-map("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
-
--- Buffer navigation is provided by bufferline.nvim in lua/plugins/ui.lua so
--- Shift-h / Shift-l are not mapped twice.
-
--- Project and UI helpers
-map("n", "<leader>pr", function()
-	vim.api.nvim_set_current_dir(require("config.util").root())
-end, { desc = "Change to project root" })
-map("n", "<leader>uw", require("config.toggle").wrap, { desc = "Toggle wrap" })
-map("n", "<leader>us", require("config.toggle").spell, { desc = "Toggle spell checking" })
+-- Exit terminal mode
+map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })

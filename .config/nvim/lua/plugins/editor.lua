@@ -1,135 +1,51 @@
 return {
-	-- Searches files, text, buffers, help tags, and recent files with fuzzy matching.
-	-- nvim-telescope/telescope.nvim
-	{
-		"nvim-telescope/telescope.nvim",
-		cmd = "Telescope",
-		version = false,
-		dependencies = {
-			-- Shared Lua utilities required by Telescope.
-			-- nvim-lua/plenary.nvim
-			"nvim-lua/plenary.nvim",
-			-- Adds a native FZF sorter for faster Telescope results.
-			-- nvim-telescope/telescope-fzf-native.nvim
-			{
-				"nvim-telescope/telescope-fzf-native.nvim",
-				build = "make",
-				enabled = vim.fn.executable("make") == 1,
-			},
-		},
-		keys = {
-			{
-				"<leader>ff",
-				function()
-					require("telescope.builtin").find_files({ cwd = require("config.util").root() })
-				end,
-				desc = "Find Files (root dir)",
-			},
-			{
-				"<leader>fF",
-				function()
-					require("telescope.builtin").find_files()
-				end,
-				desc = "Find Files (cwd)",
-			},
-			{ "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep (Search Text)" },
-			{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "List Open Buffers" },
-			{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Search Help Tags" },
-			{ "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent Files" },
-		},
-		opts = function()
-			local actions = require("telescope.actions")
-			return {
-				defaults = {
-					prompt_prefix = "  ",
-					selection_caret = " ",
-					path_display = { "truncate" },
-					mappings = {
-						i = {
-							["<C-j>"] = actions.move_selection_next,
-							["<C-k>"] = actions.move_selection_previous,
-							["<Esc>"] = actions.close,
-						},
-					},
-				},
-				pickers = {
-					find_files = { hidden = true },
-				},
-			}
-		end,
-		config = function(_, opts)
-			local telescope = require("telescope")
-			telescope.setup(opts)
-			pcall(telescope.load_extension, "fzf")
-		end,
-	},
 
-	-- Provides LazyVim's default Snacks file explorer.
-	-- folke/snacks.nvim
+	-- Fuzzy Finder (Snacks Picker - LazyVim default)
 	{
 		"folke/snacks.nvim",
-		-- Load eagerly so `replace_netrw` can open the explorer for
-		-- `nvim <directory>` before any key is pressed.
-		priority = 1000,
-		lazy = false,
 		opts = {
-			explorer = {},
 			picker = {
+				hidden = true,
+				ignored = false,
 				sources = {
-					explorer = {
-						hidden = true,
-					},
+					files = { hidden = true },
+					grep = { hidden = true },
 				},
 			},
 		},
 		keys = {
 			{
-				"<leader>e",
+				"<leader><space>",
 				function()
-					local cwd = (vim.uv or vim.loop).cwd()
-					local explorer = Snacks.picker.get({ source = "explorer" })[1]
-					if explorer and not explorer.closed then
-						if explorer:is_focused() then
-							explorer:close()
-						else
-							if explorer:cwd() ~= cwd then
-								explorer:set_cwd(cwd)
-							end
-							explorer:focus()
-						end
-					else
-						Snacks.explorer({ cwd = cwd })
-					end
+					Snacks.picker.files()
 				end,
-				desc = "Explorer (cwd)",
+				desc = "Find Files",
 			},
 			{
-				"<leader>E",
+				"<leader>/",
 				function()
-					local root = require("config.util").root()
-					local explorer = Snacks.picker.get({ source = "explorer" })[1]
-					if explorer and not explorer.closed then
-						if explorer:is_focused() and explorer:cwd() == root then
-							explorer:close()
-						else
-							if explorer:cwd() ~= root then
-								explorer:set_cwd(root)
-							end
-							explorer:focus()
-						end
-					else
-						Snacks.explorer({ cwd = root })
-					end
+					Snacks.picker.grep()
 				end,
-				desc = "Explorer (root dir)",
+				desc = "Grep (Search Text)",
 			},
-			{ "<leader>fe", "<leader>E", desc = "Explorer (root dir)", remap = true },
-			{ "<leader>fE", "<leader>e", desc = "Explorer (cwd)", remap = true },
+			{
+				"<leader>fb",
+				function()
+					Snacks.picker.buffers()
+				end,
+				desc = "Buffers",
+			},
+			{
+				"<leader>fr",
+				function()
+					Snacks.picker.recent()
+				end,
+				desc = "Recent Files",
+			},
 		},
 	},
 
-	-- Jumps to visible text and Treesitter nodes using short search labels.
-	-- folke/flash.nvim
+	-- Fast Navigation
 	{
 		"folke/flash.nvim",
 		event = "VeryLazy",
@@ -141,11 +57,11 @@ return {
 				function()
 					require("flash").jump()
 				end,
-				desc = "Flash Jump",
+				desc = "Flash",
 			},
 			{
 				"S",
-				mode = { "n", "x", "o" },
+				mode = { "n", "o", "x" },
 				function()
 					require("flash").treesitter()
 				end,
@@ -154,72 +70,106 @@ return {
 		},
 	},
 
-	-- Shows available keybindings in a popup as key sequences are entered.
-	-- folke/which-key.nvim
+	-- Git Signs
+	{
+		"lewis6991/gitsigns.nvim",
+		event = "LazyFile",
+		opts = {
+			signs = {
+				add = { text = "▎" },
+				change = { text = "▎" },
+				delete = { text = "" },
+				topdelete = { text = "" },
+				changedelete = { text = "▎" },
+				untracked = { text = "▎" },
+			},
+			on_attach = function(buffer)
+				local gs = package.loaded.gitsigns
+				local function map(mode, l, r, desc)
+					vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc })
+				end
+
+				map("n", "]h", function()
+					if vim.wo.diff then
+						vim.cmd.normal({ "]c", bang = true })
+					else
+						gs.nav_hunk("next")
+					end
+				end, "Next Hunk")
+				map("n", "[h", function()
+					if vim.wo.diff then
+						vim.cmd.normal({ "[c", bang = true })
+					else
+						gs.nav_hunk("prev")
+					end
+				end, "Prev Hunk")
+				map("n", "<leader>ghp", gs.preview_hunk_inline, "Preview Hunk Inline")
+				map("n", "<leader>ghr", gs.reset_hunk, "Reset Hunk")
+				map("n", "<leader>ghb", function()
+					gs.blame_line({ full = true })
+				end, "Blame Line")
+			end,
+		},
+	},
+
+	-- Which-Key
 	{
 		"folke/which-key.nvim",
 		event = "VeryLazy",
 		opts = {
-			preset = "modern",
+			preset = "helix",
 			spec = {
-				{ "<leader>b", group = "Buffers" },
-				{ "<leader>c", group = "Code" },
-				{ "<leader>d", group = "Debug" },
-				{ "<leader>f", group = "Find" },
-				{ "<leader>g", group = "Git" },
-				{ "<leader>s", group = "Search" },
-				{ "<leader>t", group = "Terminal" },
-				{ "<leader>u", group = "UI" },
-				{ "<leader>w", group = "Windows" },
-				{ "<leader>x", group = "Diagnostics" },
+				{ "<leader>b", group = "buffer" },
+				{ "<leader>c", group = "code" },
+				{ "<leader>f", group = "file/find" },
+				{ "<leader>g", group = "git" },
+				{ "<leader>q", group = "quit/session" },
+				{ "<leader>u", group = "ui" },
+				{ "<leader>w", group = "windows" },
+				{ "<leader><tab>", group = "tabs" },
 			},
 		},
 	},
 
-	-- Collects diagnostics and other trouble items in a navigable list.
-	-- folke/trouble.nvim
+	-- Todo Comments
+	{
+		"folke/todo-comments.nvim",
+		cmd = { "TodoTrouble" },
+		event = "LazyFile",
+		opts = {},
+		keys = {
+			{
+				"]t",
+				function()
+					require("todo-comments").jump_next()
+				end,
+				desc = "Next Todo Comment",
+			},
+			{
+				"[t",
+				function()
+					require("todo-comments").jump_prev()
+				end,
+				desc = "Previous Todo Comment",
+			},
+			{
+				"<leader>ft",
+				function()
+					Snacks.picker.todo_comments()
+				end,
+				desc = "Find Todos",
+			},
+		},
+	},
+
+	-- Diagnostics List
 	{
 		"folke/trouble.nvim",
 		cmd = { "Trouble" },
 		opts = {},
 		keys = {
-			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Workspace Diagnostics" },
-			{ "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics" },
-		},
-	},
-
-	-- Searches and replaces text across project files.
-	-- MagicDuck/grug-far.nvim
-	{
-		"MagicDuck/grug-far.nvim",
-		cmd = "GrugFar",
-		opts = { headerMaxWidth = 80 },
-		keys = {
-			{
-				"<leader>sr",
-				function()
-					require("grug-far").open({ transient = true })
-				end,
-				mode = { "n", "v" },
-				desc = "Search and Replace",
-			},
-		},
-	},
-
-	-- Opens and manages floating or split terminal windows.
-	-- akinsho/toggleterm.nvim
-	{
-		"akinsho/toggleterm.nvim",
-		version = "*",
-		lazy = false,
-		keys = {
-			{ "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", desc = "Toggle Horizontal Terminal" },
-		},
-		opts = {
-			-- Creates <C-\> in both normal and insert mode from one place.
-			open_mapping = [[<C-\>]],
-			direction = "float",
-			float_opts = { border = "rounded" },
+			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
+			{ "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
 		},
 	},
 }

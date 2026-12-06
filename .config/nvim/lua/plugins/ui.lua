@@ -1,146 +1,59 @@
 return {
-	-- Supplies filetype and file icons for plugins that display file entries.
-	-- nvim-tree/nvim-web-devicons
+	-- Animation for cursor
 	{
-		"nvim-tree/nvim-web-devicons",
-		lazy = true,
-	},
-	-- Displays a customizable statusline with mode, diagnostics, Git, and file data.
-	-- nvim-lualine/lualine.nvim
-	{
-		"nvim-lualine/lualine.nvim",
+		"sphamba/smear-cursor.nvim",
 		event = "VeryLazy",
-		dependencies = {
-			-- Supplies icons used by statusline components.
-			-- nvim-tree/nvim-web-devicons
-			"nvim-tree/nvim-web-devicons",
-		},
-		opts = require("config.lualine"),
-	},
-	-- Shows open buffers as an interactive tabline with navigation and pinning.
-	-- akinsho/bufferline.nvim
-	{
-		"akinsho/bufferline.nvim",
-		version = "*",
-		event = "VeryLazy",
-		dependencies = {
-			-- Supplies file icons in buffer entries.
-			-- nvim-tree/nvim-web-devicons
-			"nvim-tree/nvim-web-devicons",
-		},
-		keys = {
-			{ "<Tab>", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
-			{ "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", desc = "Previous buffer" },
-			{ "<S-h>", "<cmd>BufferLineCyclePrev<cr>", desc = "Previous buffer" },
-			{ "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
-			{ "<leader>bp", "<cmd>BufferLineTogglePin<cr>", desc = "Toggle pin" },
-			{ "<leader>bd", "<cmd>bdelete<cr>", desc = "Close buffer" },
-			{ "<leader>bo", "<cmd>BufferLineCloseOthers<cr>", desc = "Close other buffers" },
-		},
+		cond = vim.g.neovide == nil,
 		opts = {
-			options = {
-				mode = "buffers",
-				diagnostics = "nvim_lsp",
-				always_show_bufferline = false,
-			},
+			hide_target_hack = true,
+			cursor_color = "none",
 		},
-	},
-	-- Enhances messages, command-line UI, search, and LSP progress displays.
-	-- folke/noice.nvim
-	{
-		"folke/noice.nvim",
-		event = "VeryLazy",
-		dependencies = {
-			-- Provides reusable UI components for Noice.
-			-- MunifTanjim/nui.nvim
-			"MunifTanjim/nui.nvim",
-			-- Displays notifications routed through Noice.
-			-- rcarriga/nvim-notify
-			{ "rcarriga/nvim-notify", opts = {} },
-		},
-		opts = {
-			lsp = {
-				override = {
-					["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-					["vim.lsp.util.stylize_markdown"] = true,
-					["cmp.entry.get_documentation"] = true,
+		specs = {
+			{
+				"nvim-mini/mini.animate",
+				optional = true,
+				opts = {
+					cursor = { enable = false },
 				},
 			},
-			presets = {
-				bottom_search = true,
-				command_palette = true,
-				long_message_to_split = true,
-				lsp_doc_border = true,
-			},
-		},
-		keys = {
-			{ "<leader>sn", "<cmd>Noice history<cr>", desc = "Notification history" },
-			{ "<leader>sd", "<cmd>Noice dismiss<cr>", desc = "Dismiss notifications" },
 		},
 	},
-	-- Shows indentation guides and the current code scope in buffers.
-	-- lukas-reineke/indent-blankline.nvim
+
+	  -- Snacks UI (Smooth Scroll, Indent Guides & Notifier)
 	{
-		"lukas-reineke/indent-blankline.nvim",
-		main = "ibl",
-		event = { "BufReadPost", "BufNewFile" },
-		opts = {
-			indent = { char = "│" },
-			scope = { enabled = true, show_start = false, show_end = false },
-		},
-	},
-	-- Provides a customizable startup dashboard with shortcuts.
-	-- goolord/alpha-nvim
-	{
-		"goolord/alpha-nvim",
-		event = "VimEnter",
-		dependencies = {
-			-- Supplies icons used by the dashboard buttons.
-			-- nvim-tree/nvim-web-devicons
-			"nvim-tree/nvim-web-devicons",
-		},
-		config = function()
-			local alpha = require("alpha")
-			local dashboard = require("alpha.themes.dashboard")
-			dashboard.section.header.val = {
-				"██╗      █████╗ ███████╗██╗   ██╗██╗   ██╗██╗███╗   ███╗          Z",
-				"██║     ██╔══██╗╚══███╔╝╚██╗ ██╔╝██║   ██║██║████╗ ████║      Z    ",
-				"██║     ███████║  ███╔╝  ╚████╔╝ ██║   ██║██║██╔████╔██║   z       ",
-				"██║     ██╔══██║ ███╔╝    ╚██╔╝  ╚██╗ ██╔╝██║██║╚██╔╝██║ z         ",
-				"███████╗██║  ██║███████╗   ██║    ╚████╔╝ ██║██║ ╚═╝ ██║           ",
-				"╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝     ╚═══╝  ╚═╝╚═╝     ╚═╝           ",
-			}
-			dashboard.section.buttons.val = {
-				dashboard.button(
-					"f",
-					"  Find file",
-					"<cmd>lua require('telescope.builtin').find_files({ cwd = require('config.util').root() })<cr>"
-				),
-				dashboard.button("n", "  New file", [[<cmd>ene <BAR> startinsert <cr>]]),
-				dashboard.button("r", "  Recent files", "<cmd>Telescope oldfiles<cr>"),
-				dashboard.button("g", "  Find text", "<cmd>Telescope live_grep<cr>"),
-				dashboard.button(
-					"c",
-					"  Config",
-					"<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.stdpath('config') })<cr>"
-				),
-				dashboard.button("l", "󰒲  Lazy", "<cmd>Lazy<cr>"),
-				dashboard.button("q", "  Quit", "<cmd>confirm qall<cr>"),
-			}
-			dashboard.opts.layout = {
-				{
-					type = "group",
-					val = {
-						{ type = "padding", val = 2 },
-						dashboard.section.header,
-						{ type = "padding", val = 2 },
-						dashboard.section.buttons,
-						dashboard.section.footer,
-					},
-					opts = { position = "v_center" },
-				},
-			}
-			alpha.setup(dashboard.opts)
-		end,
-	},
+    "folke/snacks.nvim",
+    opts = {
+      scroll = {
+        enabled = true,
+        animate = {
+          duration = { step = 15, total = 250 },
+          easing = "linear",
+        },
+        
+        animate_repeat = {
+          delay = 100,
+          duration = { step = 5, total = 50 },
+          easing = "linear",
+        },
+        filter = function(buf)
+          return vim.g.snacks_scroll ~= false
+            and vim.b[buf].snacks_scroll ~= false
+            and vim.bo[buf].buftype ~= "terminal"
+        end,
+      },
+      indent = {
+        enabled = true,
+        char = "│",
+        scope = { enabled = true },
+      },
+      notifier = {
+        enabled = true,
+        timeout = 3000,
+      },
+      dashboard = {
+        enabled = true,
+      },
+    },
+  },
+
 }

@@ -1,62 +1,57 @@
 -- Options are automatically loaded before lazy.nvim startup
--- General Neovim options live here.
+-- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
+-- Add any additional options here
 
 local opt = vim.opt
 
--- Display & UI
+-- UI
 opt.number = true
 opt.relativenumber = true
 opt.cursorline = true
-opt.termguicolors = true
 opt.signcolumn = "yes"
+opt.termguicolors = true
 opt.scrolloff = 8
 opt.sidescrolloff = 8
 opt.wrap = false
 opt.showmode = false
+opt.pumheight = 10
+opt.cmdheight = 1
 opt.laststatus = 3
 
--- Tab & Indent
+opt.list = true
+opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+
+-- Tabs and Indentation
 opt.tabstop = 2
 opt.shiftwidth = 2
 opt.softtabstop = 2
 opt.expandtab = true
 opt.smartindent = true
+opt.autoindent = true
 
--- search
+-- Search
 opt.ignorecase = true
 opt.smartcase = true
-opt.incsearch = true
 opt.hlsearch = true
+opt.incsearch = true
+opt.inccommand = "split"
 
--- splits windows
+-- Split Windows
 opt.splitright = true
 opt.splitbelow = true
 
--- System, Clipboard, Storage
--- Only connect to the system clipboard when Neovim detected a working
--- provider. This keeps the config quiet on headless/minimal machines while
--- still working on Linux (wl-copy, xclip, ...) and Windows (win32yank, clip).
-local clipboard = vim.fn["provider#clipboard#Executable"]()
-if clipboard ~= "" then
-	opt.clipboard = "unnamedplus"
-end
-opt.mouse = "a"
-opt.undofile = true
+-- Files & History
 opt.swapfile = false
 opt.backup = false
-opt.updatetime = 200
+opt.undofile = true
+opt.autoread = true
+opt.confirm = true
+
+-- Behavior and Perf
+opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
+opt.mouse = "a"
+opt.updatetime = 250
 opt.timeoutlen = 300
-
--- Symbol & code completion
-opt.list = true
-opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-opt.pumheight = 10
-opt.conceallevel = 2
-
--- Use the current Neovim LSP defaults; keep diagnostics visible without
--- flooding every line with virtual text.
-vim.diagnostic.config({
-	underline = { severity = vim.diagnostic.severity.ERROR },
-	severity_sort = true,
-	float = { border = "rounded", source = "if_many" },
-})
+opt.completeopt = { "menu", "menuone", "noselect" }
+opt.iskeyword:append("-")
+opt.backspace = "indent,eol,start"

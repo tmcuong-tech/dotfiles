@@ -1,139 +1,159 @@
 return {
-	-- Adds Neovim API type information and completion support while editing Lua.
-	-- folke/lazydev.nvim
-	{
-		"folke/lazydev.nvim",
-		ft = "lua",
-		opts = {
-			library = {
-				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
-			},
-		},
-	},
-	-- Installs external language servers, formatters, and other development tools.
-	-- mason-org/mason.nvim
+	-- Mason: Language servers, formatters & linters
 	{
 		"mason-org/mason.nvim",
-		cmd = "Mason",
-		build = ":MasonUpdate",
-		opts = { ui = { border = "rounded" } },
-	},
-	-- Installs configured formatter and linter tools through Mason.
-	-- WhoIsSethDaniel/mason-tool-installer.nvim
-	{
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-		dependencies = {
-			-- Provides the tool installer registry and installation manager.
-			-- mason-org/mason.nvim
-			"mason-org/mason.nvim",
-		},
 		opts = {
 			ensure_installed = {
+				-- Lua (Neovim config)
+				"lua-language-server",
 				"stylua",
+
+				-- C / C++
+				"clangd",
 				"clang-format",
+
+				-- Rust
+				"rust-analyzer",
+
+				-- Python
+				"basedpyright",
 				"ruff",
-				"shfmt",
-				"prettier",
+
+				-- Java
+				"jdtls",
 				"google-java-format",
+
+				-- SQL
+				"sqls",
+				"sqlfluff",
+
+				-- Shell / Bash
+				"bash-language-server",
+				"shfmt",
 				"shellcheck",
-				"cpplint",
-				"sql-formatter",
-				"hadolint",
-				"yamllint",
-				"markdownlint",
 			},
 		},
 	},
-	-- Configures Neovim's built-in LSP client for language servers.
-	-- neovim/nvim-lspconfig
+
+	-- LSP Config
 	{
 		"neovim/nvim-lspconfig",
-		event = { "BufReadPre", "BufNewFile" },
-		dependencies = {
-			-- Provides completion capabilities for language servers.
-			-- saghen/blink.cmp
-			"saghen/blink.cmp",
-			{
-				-- Bridges Mason-installed servers to nvim-lspconfig.
-				-- mason-org/mason-lspconfig.nvim
-				"mason-org/mason-lspconfig.nvim",
-				dependencies = {
-					-- Installs and manages the language server executables.
-					-- mason-org/mason.nvim
-					"mason-org/mason.nvim",
+		opts = {
+			diagnostics = {
+				underline = true,
+				update_in_insert = false,
+				severity_sort = true,
+				virtual_text = false,
+				float = {
+					border = "rounded",
+					source = "always",
+				},
+				signs = {
+					text = {
+						[vim.diagnostic.severity.ERROR] = " ",
+						[vim.diagnostic.severity.WARN] = " ",
+						[vim.diagnostic.severity.HINT] = " ",
+						[vim.diagnostic.severity.INFO] = " ",
+					},
+				},
+			},
+			inlay_hints = {
+				enabled = true,
+			},
+			servers = {
+				-- C / C++
+				clangd = {
+					cmd = {
+						"clangd",
+						"--background-index",
+						"--clang-tidy",
+						"--header-insertion=iwyu",
+						"--completion-style=detailed",
+						"--function-arg-placeholders=1",
+					},
+				},
+
+				-- Python
+				basedpyright = {
+					settings = {
+						basedpyright = {
+							analysis = {
+								typeCheckingMode = "standard", -- "off", "basic", "standard", "strict"
+								autoSearchPaths = true,
+								useLibraryCodeForTypes = true,
+							},
+						},
+					},
+				},
+				ruff = {},
+
+				-- Shell / Bash
+				bashls = {},
+
+				-- SQL
+				sqls = {},
+			},
+		},
+	},
+
+	-- Inline Diagnostics: Hiển thị lỗi/cảnh báo nhiều dòng gọn đẹp ngay dưới dòng code
+	{
+		"rachartier/tiny-inline-diagnostic.nvim",
+		event = "LspAttach",
+		priority = 1000,
+		opts = {
+			preset = "modern",
+			options = {
+				show_source = {
+					enabled = true,
+					if_many = true,
+				},
+				multilines = {
+					enabled = true,
+					always_show = false,
 				},
 			},
 		},
-		config = function()
-			require("config.lsp").setup()
-		end,
 	},
-	-- Formats buffers with configured external formatters, including on save.
-	-- stevearc/conform.nvim
+
+	-- Conform: Auto-format on save
 	{
 		"stevearc/conform.nvim",
-		event = { "BufWritePre" },
-		cmd = { "ConformInfo" },
-		keys = {
-			{
-				"<leader>cf",
-				function()
-					require("conform").format({ async = true, lsp_format = "fallback" })
-				end,
-				mode = { "n", "v" },
-				desc = "Format buffer",
-			},
-		},
 		opts = {
 			formatters_by_ft = {
-				lua = { "stylua" },
-				c = { "clang_format" },
-				cpp = { "clang_format" },
-				java = { "google-java-format" },
-				python = { "ruff_format", "ruff_organize_imports" },
+				c = { "clang-format" },
+				cpp = { "clang-format" },
 				rust = { "rustfmt" },
+				python = { "ruff_format", "ruff_organize_imports" },
+				java = { "google-java-format" },
+				sql = { "sqlfluff" },
 				sh = { "shfmt" },
 				bash = { "shfmt" },
-				json = { "prettier" },
-				jsonc = { "prettier" },
-				markdown = { "prettier" },
-				yaml = { "prettier" },
-				html = { "prettier" },
-				css = { "prettier" },
-				scss = { "prettier" },
-				javascript = { "prettier" },
-				javascriptreact = { "prettier" },
-				typescript = { "prettier" },
-				typescriptreact = { "prettier" },
-				sql = { "sql_formatter" },
-				toml = { "taplo" },
 			},
-			format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
 		},
 	},
-	-- Runs configured linters and publishes their results as Neovim diagnostics.
-	-- mfussenegger/nvim-lint
+
+	-- Nvim-lint: Extra linters
 	{
 		"mfussenegger/nvim-lint",
-		event = { "BufReadPre", "BufNewFile" },
-		config = function()
-			local lint = require("lint")
-			lint.linters_by_ft = {
-				c = { "cpplint" },
-				cpp = { "cpplint" },
-				python = { "ruff" },
+		opts = {
+			linters_by_ft = {
 				sh = { "shellcheck" },
 				bash = { "shellcheck" },
-				yaml = { "yamllint" },
-				markdown = { "markdownlint" },
-				dockerfile = { "hadolint" },
-			}
-			vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
-				group = vim.api.nvim_create_augroup("user_lint", { clear = true }),
-				callback = function()
-					lint.try_lint()
-				end,
-			})
-		end,
+				sql = { "sqlfluff" },
+			},
+			linters = {
+				shellcheck = {
+					condition = function()
+						return vim.fn.executable("shellcheck") == 1
+					end,
+				},
+				sqlfluff = {
+					condition = function()
+						return vim.fn.executable("sqlfluff") == 1
+					end,
+				},
+			},
+		},
 	},
 }
