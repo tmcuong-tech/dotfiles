@@ -18,7 +18,16 @@ return {
 			},
 		},
 		keys = {
-			{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
+			{
+				"<leader>ff",
+				function()
+					require("telescope.builtin").find_files({
+						cwd = require("config.util").dir(),
+						hidden = true,
+					})
+				end,
+				desc = "Find Files (current dir, incl. hidden)",
+			},
 			{ "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep (Search Text)" },
 			{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "List Open Buffers" },
 			{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Search Help Tags" },
@@ -52,6 +61,10 @@ return {
 	-- folke/snacks.nvim
 	{
 		"folke/snacks.nvim",
+		-- Load eagerly so `replace_netrw` can open the explorer for
+		-- `nvim <directory>` before any key is pressed.
+		priority = 1000,
+		lazy = false,
 		opts = {
 			picker = {
 				enabled = true,
@@ -68,9 +81,9 @@ return {
 			{
 				"<leader>e",
 				function()
-					Snacks.explorer({ cwd = require("config.util.root")() })
+					Snacks.explorer({ cwd = require("config.util").dir() })
 				end,
-				desc = "Explorer (root dir)",
+				desc = "Explorer (current dir, incl. hidden)",
 			},
 		},
 	},
@@ -109,11 +122,16 @@ return {
 		opts = {
 			preset = "modern",
 			spec = {
-				{ "<leader>f", group = "Find" },
-				{ "<leader>g", group = "Git" },
+				{ "<leader>b", group = "Buffers" },
 				{ "<leader>c", group = "Code" },
 				{ "<leader>d", group = "Debug" },
-				{ "<leader>r", group = "Refactor" },
+				{ "<leader>f", group = "Find" },
+				{ "<leader>g", group = "Git" },
+				{ "<leader>s", group = "Search" },
+				{ "<leader>t", group = "Terminal" },
+				{ "<leader>u", group = "UI" },
+				{ "<leader>w", group = "Windows" },
+				{ "<leader>x", group = "Diagnostics" },
 			},
 		},
 	},
@@ -153,11 +171,12 @@ return {
 	{
 		"akinsho/toggleterm.nvim",
 		version = "*",
+		lazy = false,
 		keys = {
-			{ "<C-\\>", "<cmd>ToggleTerm direction=float<cr>", desc = "Toggle Floating Terminal" },
 			{ "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", desc = "Toggle Horizontal Terminal" },
 		},
 		opts = {
+			-- Creates <C-\> in both normal and insert mode from one place.
 			open_mapping = [[<C-\>]],
 			direction = "float",
 			float_opts = { border = "rounded" },

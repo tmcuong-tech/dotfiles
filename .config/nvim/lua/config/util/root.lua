@@ -7,5 +7,5 @@ return function(buf)
 		"pom.xml",
 		"Makefile",
 	})
-	return root or vim.uv.cwd()
+	return root or (vim.uv or vim.loop).cwd()
 end

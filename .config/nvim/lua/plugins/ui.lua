@@ -102,14 +102,18 @@ return {
 				"╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝     ╚═══╝  ╚═╝╚═╝     ╚═╝           ",
 			}
 			dashboard.section.buttons.val = {
-				dashboard.button("f", "  Find file", "<cmd>Telescope find_files<cr>"),
+				dashboard.button(
+					"f",
+					"  Find file",
+					"<cmd>lua require('telescope.builtin').find_files({ cwd = require('config.util').dir(), hidden = true })<cr>"
+				),
 				dashboard.button("n", "  New file", [[<cmd>ene <BAR> startinsert <cr>]]),
 				dashboard.button("r", "  Recent files", "<cmd>Telescope oldfiles<cr>"),
 				dashboard.button("g", "  Find text", "<cmd>Telescope live_grep<cr>"),
 				dashboard.button(
 					"c",
 					"  Config",
-					"<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.stdpath('config') })<cr>"
+					"<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.stdpath('config'), hidden = true })<cr>"
 				),
 				dashboard.button("l", "󰒲  Lazy", "<cmd>Lazy<cr>"),
 				dashboard.button("q", "  Quit", "<cmd>confirm qall<cr>"),

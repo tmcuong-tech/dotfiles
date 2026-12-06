@@ -85,7 +85,7 @@ return {
 				lua = { "stylua" },
 				c = { "clang_format" },
 				cpp = { "clang_format" },
-				java = { "google_java_format" },
+				java = { "google-java-format" },
 				python = { "ruff_format", "ruff_organize_imports" },
 				rust = { "rustfmt" },
 				sh = { "shfmt" },

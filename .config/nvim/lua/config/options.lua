@@ -33,7 +33,13 @@ opt.splitright = true
 opt.splitbelow = true
 
 -- System, Clipboard, Storage
-opt.clipboard = "unnamedplus"
+-- Only connect to the system clipboard when Neovim detected a working
+-- provider. This keeps the config quiet on headless/minimal machines while
+-- still working on Linux (wl-copy, xclip, ...) and Windows (win32yank, clip).
+local clipboard = vim.fn["provider#clipboard#Executable"]()
+if clipboard ~= "" then
+	opt.clipboard = "unnamedplus"
+end
 opt.mouse = "a"
 opt.undofile = true
 opt.swapfile = false

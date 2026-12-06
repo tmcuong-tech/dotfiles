@@ -14,7 +14,7 @@ A modular Neovim setup managed by [lazy.nvim](https://github.com/folke/lazy.nvim
 
 ## Languages and tools
 
-Mason installs configured servers, formatters, linters, and debug adapters where available. Assembly uses a separately installed upstream `asm-lsp` executable resolved from `PATH` or `ASM_LSP`.
+Mason installs configured servers, formatters, linters, and debug adapters where available. Assembly uses a separately installed upstream `asm-lsp` executable resolved from `PATH` or `ASM_LSP`; the server is only enabled when that executable is found, so opening Assembly files on a machine without it does not raise errors.
 
 | Language | LSP | Formatter | Linter / diagnostics |
 | --- | --- | --- | --- |
@@ -111,9 +111,9 @@ The Alpha dashboard buttons open Telescope file search, a new file, recent files
 
 | Keys | Action |
 | --- | --- |
-| `Space ff` / `Space fg` | Find files / search project text |
+| `Space ff` / `Space fg` | Find files in the current directory (incl. hidden) / search text from Neovim's working directory |
 | `Space fb` / `Space fh` / `Space fr` | List buffers / search help / recent files |
-| `Space e` | Open Snacks explorer at the project root (LazyVim default) |
+| `Space e` | Open Snacks explorer in the current directory (incl. hidden files) |
 | `Space bp` | Pin / unpin the current buffer |
 | `Space bd` / `Space bo` | Close current / other buffers |
 | `s` / `S` | Flash jump / Tree-sitter jump |
@@ -154,22 +154,22 @@ Telescope insert mode: `Ctrl-j` / `Ctrl-k` move through results; `Esc` closes th
 
 ### All platforms
 
-- Neovim **0.12.0 or newer**. The configured nvim-treesitter `main` branch requires it.
+- Neovim **0.12.0 or newer**. The configured nvim-treesitter `main` branch requires it. Older versions stop with a clear message at startup instead of failing inside plugins.
 - Git and network access for the first plugin and tool installation.
 - `tree-sitter` CLI **0.26.1 or newer**, installed from a system package manager rather than npm, plus a C compiler for parser builds.
 - Node.js and npm for JavaScript-based servers and tools, including Bash Language Server, Pyright, JSON language server, and Prettier.
-- `ripgrep` (`rg`) for Telescope live grep; `lazygit` for the LazyGit integration.
+- `ripgrep` (`rg`) for Telescope live grep and Snacks pickers; `fd` for Snacks file listing; `lazygit` for the LazyGit integration.
 - A JDK for Java development; Rust toolchain including `rustfmt` for Rust.
 - `asm-lsp` from an upstream release or Cargo installation and an assembler such as NASM or GNU binutils/GAS for Assembly projects.
 - A Nerd Font is recommended for the dashboard and plugin icons. The configuration remains usable without it, but some icons may render as boxes.
 
 ### Linux and macOS
 
-Install `git`, `curl` or `wget`, `unzip`, `tar`, and `gzip`. A clipboard tool is needed for system clipboard integration: for example `wl-clipboard` on Wayland or `xclip`/`xsel` on X11. `make` is optional and enables Telescope's native FZF sorter when available.
+Install `git`, `curl` or `wget`, `unzip`, `tar`, and `gzip`. System clipboard integration is detected automatically: `wl-copy` on Wayland, `xclip`/`xsel` on X11, `pbcopy` on macOS, or OSC 52 in a supported terminal. When no provider is available, Neovim starts without clipboard integration instead of reporting provider errors. `make` is optional and enables Telescope's native FZF sorter when available.
 
 ### Windows
 
-Use a Neovim build for Windows, Git for Windows, PowerShell 7 (`pwsh`) or Windows PowerShell, GNU tar, and an archive utility supported by Mason (for example 7-Zip). Install the Tree-sitter CLI, C compiler, Node.js, `rg`, and optional `make` using Windows package managers such as `winget`, `scoop`, or `choco`. Ensure all installed tools are on the `PATH` visible to Neovim. Cargo is also needed if you build `asm-lsp` from source. Mason's Windows requirements are documented in its [official README](https://github.com/mason-org/mason.nvim#requirements).
+Use a Neovim build for Windows, Git for Windows, PowerShell 7 (`pwsh`) or Windows PowerShell, GNU tar, and an archive utility supported by Mason (for example 7-Zip). Install the Tree-sitter CLI, C compiler, Node.js, `rg`, `fd`, and optional `make` using Windows package managers such as `winget`, `scoop`, or `choco`. Ensure all installed tools are on the `PATH` visible to Neovim. Clipboard integration uses `win32yank` or Windows `clip` when detected, and is skipped otherwise. Cargo is also needed if you build `asm-lsp` from source. Mason's Windows requirements are documented in its [official README](https://github.com/mason-org/mason.nvim#requirements).
 
 Mason installs tools under Neovim's data directory and exposes their binaries to Neovim. Use `:Mason` to inspect managed tools and `:Lazy` to inspect plugins.
 
@@ -187,7 +187,7 @@ On Windows PowerShell:
 git clone <repository-url> "$env:LOCALAPPDATA\nvim"
 ```
 
-Replace `<repository-url>` with the URL of this configuration repository. Start Neovim and allow lazy.nvim and Mason to install plugins and tools. Run `:Lazy sync` to synchronize plugins manually. For PostgreSQL projects, run `postgres-language-server init` at the project root. Use `:checkhealth`, `:Mason`, `:LspInfo`, and `:ConformInfo` to inspect the installation.
+Replace `<repository-url>` with the URL of this configuration repository. Start Neovim and allow lazy.nvim and Mason to install plugins and tools. Run `:Lazy sync` to synchronize plugins manually. For PostgreSQL projects, run `postgres-language-server init` at the project root. Use `:checkhealth`, `:checkhealth vim.lsp`, `:Mason`, and `:ConformInfo` to inspect the installation.
 
 ## Structure
 
@@ -200,4 +200,4 @@ lua/
 README.md
 ```
 
-`lazy-lock.json` records plugin revisions. The config uses Neovim's standard config, data, state, and cache directories rather than machine-specific data paths.
+`lazy-lock.json` records plugin revisions. The config uses Neovim's standard config, data, state, and cache directories rather than machine-specific data paths. `lua/config/util/dir.lua` scopes file browsers to the current buffer's directory, while `Space pr` switches Neovim's working directory to the detected project root.

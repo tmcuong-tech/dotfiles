@@ -59,9 +59,8 @@ map({ "n", "v" }, "<leader>D", [["_d]], { desc = "Delete without yanking" })
 -- Select entire file
 map("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
 
--- Buffer navigation
-map("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
-map("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+-- Buffer navigation is provided by bufferline.nvim in lua/plugins/ui.lua so
+-- Shift-h / Shift-l are not mapped twice.
 
 -- Project and UI helpers
 map("n", "<leader>pr", function()

@@ -30,7 +30,6 @@ function M.setup()
 			numhl = sign[3],
 		})
 	end
-
 end
 
 return M
