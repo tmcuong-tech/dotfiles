@@ -91,5 +91,26 @@ map("n", "[d", function()
 end, { desc = "Previous diagnostic" })
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
+-- File explorer: stay inside the directory nvim was started with
+-- (e.g. `nvim ~/project/lua/`) instead of jumping to the LazyVim root,
+-- which for a folder named `lua` resolves to its parent.
+local function explorer_cwd()
+  local args = vim.fn.argv()
+  if #args == 1 and vim.fn.isdirectory(args[1]) == 1 then
+    return vim.fn.fnamemodify(args[1], ":p")
+  end
+
+  local name = vim.api.nvim_buf_get_name(0)
+  if name ~= "" and vim.fn.isdirectory(name) == 1 then
+    return vim.fn.fnamemodify(name, ":p")
+  end
+
+  return LazyVim.root()
+end
+
+vim.keymap.set("n", "<leader>e", function()
+  Snacks.explorer({ cwd = explorer_cwd() })
+end, { desc = "Explorer (folder nvim opened)" })
+
 -- Exit terminal mode
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
