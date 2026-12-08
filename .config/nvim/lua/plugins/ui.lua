@@ -19,41 +19,40 @@ return {
 		},
 	},
 
-	  -- Snacks UI (Smooth Scroll, Indent Guides & Notifier)
+	-- Snacks UI (Smooth Scroll, Indent Guides & Notifier)
 	{
-    "folke/snacks.nvim",
-    opts = {
-      scroll = {
-        enabled = true,
-        animate = {
-          duration = { step = 15, total = 250 },
-          easing = "linear",
-        },
-        
-        animate_repeat = {
-          delay = 100,
-          duration = { step = 5, total = 50 },
-          easing = "linear",
-        },
-        filter = function(buf)
-          return vim.g.snacks_scroll ~= false
-            and vim.b[buf].snacks_scroll ~= false
-            and vim.bo[buf].buftype ~= "terminal"
-        end,
-      },
-      indent = {
-        enabled = true,
-        char = "│",
-        scope = { enabled = true },
-      },
-      notifier = {
-        enabled = true,
-        timeout = 3000,
-      },
-      dashboard = {
-        enabled = true,
-      },
-    },
-  },
-
+		"folke/snacks.nvim",
+		opts = {
+			scroll = {
+				enabled = true,
+				animate = {
+					duration = { step = 15, total = 250 },
+					easing = "linear",
+				},
+				animate_repeat = {
+					delay = 100,
+					duration = { step = 5, total = 50 },
+					easing = "linear",
+				},
+				filter = function(buf)
+					return vim.g.snacks_scroll ~= false
+						and vim.b[buf].snacks_scroll ~= false
+						and vim.bo[buf].buftype ~= "terminal"
+				end,
+			},
+			indent = {
+				enabled = true,
+				char = "│",
+				scope = { enabled = true },
+			},
+			notifier = {
+				enabled = true,
+				timeout = 3000,
+			},
+			dashboard = {
+				enabled = true,
+			},
+		},
+	},
 }
+

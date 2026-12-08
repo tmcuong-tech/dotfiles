@@ -161,9 +161,9 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
 
 ---
 
-## Cross-Platform Notes (Linux & Windows)
+## Linux Notes
 
 - **Requirements**: Neovim `>= 0.11.2`, `git`, `curl`, `ripgrep` (`rg`), `fd`, `tree-sitter-cli`, a C compiler (`gcc`/`clang`/`zig`), and a [Nerd Font](https://www.nerdfonts.com/) in your terminal.
 - **Language toolchains (for Mason)**: `python` (with `venv`), `node`/`npm`, and `jdk` (for `jdtls`).
-- **Config location**: `~/.config/nvim` on Linux, `%LOCALAPPDATA%\nvim` on Windows. `lazy-lock.json` pins plugin versions consistently across machines.
+- **Config location**: `~/.config/nvim`. `lazy-lock.json` pins plugin versions.
 

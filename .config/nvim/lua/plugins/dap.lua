@@ -9,7 +9,6 @@ return {
 			"jay-babu/mason-nvim-dap.nvim",
 		},
 		keys = {
-			{ "<leader>d", "", desc = "+debug", mode = { "n", "v" } },
 			{
 				"<leader>db",
 				function()
@@ -114,8 +113,7 @@ return {
 						request = "launch",
 						name = "Launch executable",
 						program = function()
-							local sep = package.config:sub(1, 1)
-							return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. sep, "file")
+							return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
 						end,
 						cwd = "${workspaceFolder}",
 						stopOnEntry = false,
@@ -133,18 +131,12 @@ return {
 		opts = {
 			automatic_installation = true,
 			handlers = {}, -- Auto install adapter defualt for Python, Bash, codelldb...
-			ensure_installed = vim.fn.has("win32") == 1
-					and {
-						"codelldb", -- C, C++, Rust
-						"python", -- Python (debugpy)
-						"javadbg", -- Java
-					}
-				or {
-					"codelldb", -- C, C++, Rust
-					"python", -- Python (debugpy)
-					"javadbg", -- Java
-					"bash", -- Shell / Bash
-				},
+			ensure_installed = {
+				"codelldb", -- C, C++, Rust
+				"python", -- Python (debugpy)
+				"javadbg", -- Java
+				"bash", -- Shell / Bash
+			},
 		},
 	},
 

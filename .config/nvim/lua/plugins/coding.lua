@@ -23,7 +23,7 @@ return {
 		},
 	},
 
-	--  Auto Pairs
+	-- Auto Pairs
 	{
 		"nvim-mini/mini.pairs",
 		opts = {

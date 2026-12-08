@@ -6,7 +6,7 @@ local map = vim.keymap.set
 
 -- General & File Operations
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<CR><Esc>", { desc = "Save file" })
-map("n", "q", "<cmd>confirm quit<CR>", { desc = "Quit with save confirmation" })
+
 map("n", "<leader>qq", "<cmd>confirm qall<CR>", { desc = "Quit all with save confirmation" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 map("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
@@ -75,8 +75,6 @@ map("n", "<leader>wK", "<C-w>K", { desc = "Move window to very top" })
 map("n", "<leader>wL", "<C-w>L", { desc = "Move window to far right" })
 
 -- Buffers management
-map("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
-map("n", "<leader>bD", "<cmd>bdelete!<CR>", { desc = "Force delete buffer" })
 map("n", "<Tab>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 map("n", "<S-Tab>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "<F2>", "<cmd>bfirst<cr>", { desc = "First Buffer" })
@@ -84,10 +82,10 @@ map("n", "<F3>", "<cmd>blast<cr>", { desc = "Last Buffer" })
 
 -- Diagnostics & Terminal
 map("n", "]d", function()
-  vim.diagnostic.jump({ count = 1, float = true })
+	vim.diagnostic.jump({ count = 1, float = true })
 end, { desc = "Next diagnostic" })
 map("n", "[d", function()
-  vim.diagnostic.jump({ count = -1, float = true })
+	vim.diagnostic.jump({ count = -1, float = true })
 end, { desc = "Previous diagnostic" })
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
@@ -95,21 +93,21 @@ map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 -- (e.g. `nvim ~/project/lua/`) instead of jumping to the LazyVim root,
 -- which for a folder named `lua` resolves to its parent.
 local function explorer_cwd()
-  local args = vim.fn.argv()
-  if #args == 1 and vim.fn.isdirectory(args[1]) == 1 then
-    return vim.fn.fnamemodify(args[1], ":p")
-  end
+	local args = vim.fn.argv()
+	if #args == 1 and vim.fn.isdirectory(args[1]) == 1 then
+		return vim.fn.fnamemodify(args[1], ":p")
+	end
 
-  local name = vim.api.nvim_buf_get_name(0)
-  if name ~= "" and vim.fn.isdirectory(name) == 1 then
-    return vim.fn.fnamemodify(name, ":p")
-  end
+	local name = vim.api.nvim_buf_get_name(0)
+	if name ~= "" and vim.fn.isdirectory(name) == 1 then
+		return vim.fn.fnamemodify(name, ":p")
+	end
 
-  return LazyVim.root()
+	return LazyVim.root()
 end
 
 vim.keymap.set("n", "<leader>e", function()
-  Snacks.explorer({ cwd = explorer_cwd() })
+	Snacks.explorer({ cwd = explorer_cwd() })
 end, { desc = "Explorer (folder nvim opened)" })
 
 -- Exit terminal mode

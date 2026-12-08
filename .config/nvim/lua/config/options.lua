@@ -44,6 +44,12 @@ opt.splitbelow = true
 opt.swapfile = false
 opt.backup = false
 opt.undofile = true
+
+-- Central, writable undo directory (avoids read-only project dirs)
+local undo_dir = vim.fn.stdpath("state") .. "/undo"
+vim.fn.mkdir(undo_dir, "p")
+opt.undodir = undo_dir
+
 opt.autoread = true
 opt.confirm = true
 

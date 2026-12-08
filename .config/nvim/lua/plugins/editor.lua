@@ -112,25 +112,6 @@ return {
 		},
 	},
 
-	-- Which-Key
-	{
-		"folke/which-key.nvim",
-		event = "VeryLazy",
-		opts = {
-			preset = "helix",
-			spec = {
-				{ "<leader>b", group = "buffer" },
-				{ "<leader>c", group = "code" },
-				{ "<leader>f", group = "file/find" },
-				{ "<leader>g", group = "git" },
-				{ "<leader>q", group = "quit/session" },
-				{ "<leader>u", group = "ui" },
-				{ "<leader>w", group = "windows" },
-				{ "<leader><tab>", group = "tabs" },
-			},
-		},
-	},
-
 	-- Todo Comments
 	{
 		"folke/todo-comments.nvim",
