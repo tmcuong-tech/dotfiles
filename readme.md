@@ -1,7 +1,5 @@
 # Dotfiles
 
----
-
 - [nvim](.config/nvim)
 - [tmux](.config/tmux)
 - [kitty](.config/kitty)
@@ -11,3 +9,4 @@
 - [alacritty](.config/alacritty)
 - [lazygit](.config/lazygit)
 - [starship](.config/starship.toml)
+- [powershell](.config/powershell)
