@@ -10,3 +10,4 @@
 - [gitconfig](.config/gitconfig)
 - [alacritty](.config/alacritty)
 - [lazygit](.config/lazygit)
+- [starship](.config/starship.toml)
