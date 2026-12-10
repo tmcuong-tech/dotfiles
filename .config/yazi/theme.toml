@@ -1,0 +1,16 @@
+[flavor]
+dark = "gruvbox-dark"
+
+[mgr]
+border_symbol = "│"
+border_style  = { fg = "#665c54" }
+
+[plugin]
+git = {
+	modified  = { fg = "#fabd2f" },
+	added     = { fg = "#b8bb26" },
+	untracked = { fg = "#928374" },
+	ignored   = { fg = "#504945" },
+	deleted   = { fg = "#fb4934" },
+	updated   = { fg = "#83a598" },
+}

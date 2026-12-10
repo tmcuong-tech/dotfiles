@@ -10,3 +10,4 @@
 - [lazygit](.config/lazygit)
 - [starship](.config/starship.toml)
 - [powershell](.config/powershell)
+- [yazi](.config/yazi)
