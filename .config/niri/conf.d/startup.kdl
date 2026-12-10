@@ -1,0 +1,18 @@
+
+// Status bar and notifications
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+
+// Vietnamese input method and system authentication
+spawn-at-startup "fcitx5" "-d"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+
+// Support older X11 applications
+spawn-at-startup "xwayland-satellite"
+
+// Wallpaper: uncomment these lines and replace the image path to use swww
+// spawn-at-startup "swww-daemon"
+// spawn-at-startup "swww" "img" "/home/<username>/Pictures/wallpaper.jpg"
+
+// Automatically lock the screen and turn off the monitors when idle
+spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors' before-sleep 'swaylock -f'"

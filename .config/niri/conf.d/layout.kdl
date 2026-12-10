@@ -1,0 +1,34 @@
+
+layout {
+    gaps 8
+    center-focused-column "never"
+
+    // Column width presets used by Mod+R
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    // Active-window focus ring using a Gruvbox theme
+    focus-ring {
+        width 2
+        active-gradient from="#fabd2f" to="#fe8019" angle=45
+        inactive-color "#3c3836"
+    }
+
+    border {
+        off
+    }
+
+    // Add a subtle shadow for window depth
+    shadow {
+        on
+        softness 20
+        spread 3
+        offset x=0 y=4
+        color "#1d202199"
+    }
+}

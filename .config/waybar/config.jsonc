@@ -1,0 +1,138 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 12,
+    "margin-right": 12,
+    "spacing": 8,
+
+    "modules-left": [
+        "custom/distro",
+        // "hyprland/workspaces"   // <-- Uncomment this when using Hyprland
+        "niri/workspaces"          // <-- Currently enabled for Niri
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "cpu",
+        "memory",
+        "backlight",
+        "pulseaudio",
+        "network",
+        "bluetooth",
+        "battery",
+        "custom/power"
+    ],
+
+    "custom/distro": {
+        "format": "",
+        "on-click": "rofi -show drun",
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "sort-by-number": true,
+        "all-outputs": true
+    },
+
+    "niri/workspaces": {
+        "format": "{value}",
+        "all-outputs": true,
+        "on-click": "activate"
+    },
+
+    "clock": {
+        "locale": "en_US.UTF-8",
+        "format": "  {:%A, %d %m %Y  %H:%M}",
+        "tooltip": false,
+        "on-click": "cal -m --color=never | sed -E \"s/(^|[^0-9])($(date +%-d))([^0-9]|$)/\\1<span color='#cba6f7'><b><u>\\2<\\/u><\\/b><\\/span>\\3/\" | rofi -dmenu -markup-rows -theme-str 'window { width: 320px; } listview { lines: 8; } inputbar { enabled: false; } element selected { background-color: transparent; text-color: inherit; }'"
+    },
+
+    "cpu": {
+        "format": "  {usage}%",
+        "on-click": "kitty -e btop",
+        "tooltip": true
+    },
+
+    "memory": {
+        "format": "  {}%",
+        "on-click": "kitty -e btop",
+        "tooltip": true
+    },
+
+    "backlight": {
+        "format": "{icon}  {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "on-click": "brightnessctl set +5%",
+        "on-click-right": "brightnessctl set 5%-",
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "󰂯  {icon}  {volume}%",
+        "format-bluetooth-muted": "󰂲  {icon}  Muted",
+        "format-muted": "󰖁  Muted",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
+
+    "network": {
+        "format-wifi": "",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤮",
+        "format-disabled": "󰤮",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "nm-connection-editor",
+        "on-click-right": "kitty -e nmtui"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-on": "",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱  {num_connections}",
+        "format-no-controller": "󰂲",
+        "tooltip-format": "{controller_alias}\t{status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+
+    "custom/power": {
+        "format": "",
+        "on-click": "printf '  Lock\\n  Shutdown\\n  Reboot\\n  Suspend\\n  Logout' | rofi -dmenu -theme-str 'listview { lines: 5; } inputbar { enabled: false; } window { width: 240px; }' | xargs -I{} bash -c 'case \"{}\" in *Lock) swaylock;; *Shutdown) systemctl poweroff;; *Reboot) systemctl reboot;; *Suspend) systemctl suspend;; *Logout) hyprctl dispatch exit || niri msg action quit;; esac'",
+        "tooltip": false
+    }
+}

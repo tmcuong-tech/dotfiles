@@ -1,0 +1,22 @@
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap                 // Tap once to left-click
+        natural-scroll      // Use natural scrolling like on macOS or mobile
+        dwt                 // Disable touchpad while typing
+    }
+
+    mouse {
+        // accel-profile "flat"
+    }
+
+    // Focus the window under the mouse pointer
+    focus-follows-mouse max-scroll-amount="0%"
+}
+

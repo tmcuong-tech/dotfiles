@@ -1,0 +1,14 @@
+// Round the corners of all windows
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// Open utility applications as floating windows
+window-rule {
+    match app-id="pavucontrol"
+    match app-id="blueman-manager"
+    match app-id="nm-connection-editor"
+    open-floating true
+}
+

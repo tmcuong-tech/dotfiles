@@ -1,0 +1,73 @@
+* {
+    bg: #282828;
+    bg-alt: #3c3836;
+    fg: #ebdbb2;
+    fg-alt: #a89984;
+    accent: #fabd2f;
+    orange: #fe8019;
+
+    background-color: transparent;
+    text-color: @fg;
+    margin: 0;
+    padding: 0;
+}
+
+window {
+    width: 480px;
+    background-color: rgba(40, 40, 40, 0.95);
+    border: 2px;
+    border-color: @accent;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+mainbox {
+    spacing: 12px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius: 12px;
+    padding: 10px 14px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @orange;
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+entry {
+    placeholder: "Tìm kiếm ứng dụng...";
+    placeholder-color: @fg-alt;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    fixed-height: true;
+    spacing: 6px;
+    scrollbar: false;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 10px;
+    spacing: 12px;
+    orientation: horizontal;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: #282828;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
