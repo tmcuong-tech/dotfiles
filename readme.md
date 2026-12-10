@@ -13,6 +13,6 @@
 * [yazi](.config/yazi)
 * [niri](.config/niri)
 * [rofi](.config/rofi)
-* [mako][.config/mako]
+* [mako](.config/mako)
 * [swaylock](.config/swaylock)
 * [waybar](.config/waybar)
