@@ -22,7 +22,7 @@ These enable particular indicators, click actions, or wallpaper behavior. Missin
 | --- | --- |
 | `brightnessctl` | Backlight indicator and brightness adjustment; sysfs is used as a read-only fallback for the indicator. |
 | `nmcli` | NetworkManager connection detection; network detection has a sysfs fallback. |
-| `nm-connection-editor` or `nmtui` | Open network settings from the network indicator. |
+| `networkmanager_dmenu`, `nm-connection-editor`, or `nmtui` | Open network settings from the network indicator (tried in that order). |
 | `bluetoothctl` | Bluetooth indicator state. |
 | `blueman-manager` or `overskride` | Open a Bluetooth manager. |
 | `pavucontrol`, `pwvucontrol`, or `helvum` | Open an audio mixer from the volume indicator. |
@@ -48,6 +48,12 @@ For a fuller setup with the defaults and common integrations used here:
 
 ```sh
 sudo pacman -S kitty btop brightnessctl networkmanager bluez-utils pavucontrol blueman imagemagick swww swaybg python
+```
+
+For the network menu (`networkmanager_dmenu`) from the AUR:
+
+```sh
+yay -S networkmanager-dmenu-git
 ```
 
 Enable the relevant system services for your machine, for example:

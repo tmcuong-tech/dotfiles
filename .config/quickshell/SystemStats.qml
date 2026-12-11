@@ -158,6 +158,7 @@ Scope {
 
     function openNetworkSettings() {
         const script =
+            "if command -v networkmanager_dmenu >/dev/null 2>&1; then exec networkmanager_dmenu; fi; " +
             "if command -v nm-connection-editor >/dev/null 2>&1; then exec nm-connection-editor; fi; " +
             "for t in \"$TERMINAL\" " + Theme.terminal + " kitty foot alacritty wezterm ghostty konsole gnome-terminal xterm; do " +
             "  [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 && exec \"$t\" -e nmtui; " +
