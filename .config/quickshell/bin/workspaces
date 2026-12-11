@@ -1,0 +1,54 @@
+#!/bin/sh
+# Query or focus workspaces across Niri, Hyprland, or Sway.
+# Usage:
+#   workspaces list         -> JSON array [{idx, name, is_focused, is_active}, ...]
+#   workspaces focus <idx>  -> focus workspace by index/name
+
+set -u
+export LC_ALL=C
+PATH="$PATH:/usr/sbin:/sbin"
+
+cmd=${1:-list}
+target=${2:-}
+
+if [ "$cmd" = "focus" ]; then
+    [ -n "$target" ] || exit 2
+    if [ -n "${NIRI_SOCKET:-}" ] && command -v niri >/dev/null 2>&1; then
+        exec niri msg action focus-workspace "$target"
+    elif [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl >/dev/null 2>&1; then
+        exec hyprctl dispatch workspace "$target"
+    elif [ -n "${SWAYSOCK:-}" ] && command -v swaymsg >/dev/null 2>&1; then
+        exec swaymsg workspace number "$target"
+    fi
+    exit 0
+fi
+
+if [ -n "${NIRI_SOCKET:-}" ] && command -v niri >/dev/null 2>&1; then
+    niri msg -j workspaces 2>/dev/null || printf '[]\n'
+elif [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v hyprctl >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import json, subprocess
+try:
+    ws = json.loads(subprocess.check_output(["hyprctl", "-j", "workspaces"]))
+    act = json.loads(subprocess.check_output(["hyprctl", "-j", "activeworkspace"]))
+    act_id = act.get("id")
+    out = [{"idx": w.get("id", 0), "name": w.get("name", str(w.get("id", ""))), "is_focused": w.get("id") == act_id, "is_active": w.get("id") == act_id} for w in ws if w.get("id", 0) > 0]
+    out.sort(key=lambda x: x["idx"])
+    print(json.dumps(out))
+except Exception:
+    print("[]")
+'
+elif [ -n "${SWAYSOCK:-}" ] && command -v swaymsg >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import json, subprocess
+try:
+    ws = json.loads(subprocess.check_output(["swaymsg", "-t", "get_workspaces"]))
+    out = [{"idx": w.get("num", 0), "name": w.get("name", str(w.get("num", ""))), "is_focused": bool(w.get("focused")), "is_active": bool(w.get("visible"))} for w in ws]
+    out.sort(key=lambda x: x["idx"])
+    print(json.dumps(out))
+except Exception:
+    print("[]")
+'
+else
+    printf '[]\n'
+fi

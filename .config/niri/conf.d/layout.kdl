@@ -12,14 +12,8 @@ layout {
 
   default-column-width { proportion 0.5; }
 
-  // Active-window focus ring using a Gruvbox theme
+  // Active-window focus ring (disabled by request).
   focus-ring {
-      // on                     // <----- uncomment if you want to focus
-      //width 2
-      //active-gradient from="#fabd2f" to="#fe8019" angle=45
-      //inactive-color "#3c3836"
-      
-      // off
       off
   }
 

@@ -1,0 +1,10 @@
+singleton Theme 1.0 Theme.qml
+Bar 1.0 Bar.qml
+Launcher 1.0 Launcher.qml
+Lockscreen 1.0 Lockscreen.qml
+Notifications 1.0 Notifications.qml
+PowerMenu 1.0 PowerMenu.qml
+Pill 1.0 Pill.qml
+SystemStats 1.0 SystemStats.qml
+Tooltip 1.0 Tooltip.qml
+WallpaperPicker 1.0 WallpaperPicker.qml

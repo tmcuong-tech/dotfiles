@@ -1,0 +1,138 @@
+#!/bin/sh
+# Collect system metrics for the status bar and emit a single JSON object.
+# Portable across Linux distributions (uses LC_ALL=C and tool fallbacks).
+
+set -u
+export LC_ALL=C
+PATH="$PATH:/usr/sbin:/sbin"
+
+json_escape() {
+    printf '%s' "$1" | tr -d '"\\\r\n'
+}
+
+read_cpu() {
+    awk '/^cpu / {
+        idle = $5
+        total = 0
+        for (i = 2; i <= NF; i++) total += $i
+        printf "{\"idle\":%.0f,\"total\":%.0f}", idle, total
+        found = 1
+        exit
+    }
+    END { if (!found) printf "null" }' /proc/stat 2>/dev/null || printf 'null'
+}
+
+read_mem() {
+    if command -v free >/dev/null 2>&1; then
+        free -b 2>/dev/null | awk '/^Mem:/ && $2 > 0 {
+            printf "{\"pct\":%.0f,\"used\":%.0f,\"total\":%.0f}", ($3 / $2) * 100, $3, $2
+            found = 1
+            exit
+        }
+        END { if (!found) printf "{\"pct\":0,\"used\":0,\"total\":0}" }'
+        return
+    fi
+
+    awk '
+    /^MemTotal:/ { total = $2 * 1024 }
+    /^MemAvailable:/ { avail = $2 * 1024 }
+    END {
+        if (total > 0) {
+            used = total - avail
+            printf "{\"pct\":%.0f,\"used\":%.0f,\"total\":%.0f}", (used / total) * 100, used, total
+        } else {
+            printf "{\"pct\":0,\"used\":0,\"total\":0}"
+        }
+    }' /proc/meminfo 2>/dev/null || printf '{"pct":0,"used":0,"total":0}'
+}
+
+read_brightness() {
+    if command -v brightnessctl >/dev/null 2>&1; then
+        val=$(brightnessctl -m 2>/dev/null | awk -F, 'NR == 1 { gsub("%", "", $4); if ($4 ~ /^[0-9]+(\.[0-9]+)?$/) printf "%.0f", $4 }')
+        if [ -n "$val" ]; then
+            printf '%s' "$val"
+            return
+        fi
+    fi
+
+    # Fallback: read sysfs backlight directly if brightnessctl is unavailable
+    for bl in /sys/class/backlight/*; do
+        [ -d "$bl" ] || continue
+        cur=$(cat "$bl/brightness" 2>/dev/null || true)
+        max=$(cat "$bl/max_brightness" 2>/dev/null || true)
+        if [ -n "$cur" ] && [ -n "$max" ] && [ "$max" -gt 0 ] 2>/dev/null; then
+            awk -v c="$cur" -v m="$max" 'BEGIN { printf "%.0f", (c / m) * 100 }'
+            return
+        fi
+    done
+
+    printf 'null'
+}
+
+read_network_kind() {
+    if command -v nmcli >/dev/null 2>&1; then
+        kind=$(nmcli -t -f TYPE,STATE dev 2>/dev/null \
+            | awk -F: '$2 == "connected" && ($1 == "wifi" || $1 == "ethernet") { print $1; exit }')
+        if [ -n "$kind" ]; then
+            printf '%s' "$kind"
+            return
+        fi
+    fi
+
+    # Fallback for systemd-networkd / iwd / dhcpcd setups without NetworkManager
+    for iface in /sys/class/net/*; do
+        [ -e "$iface/operstate" ] || continue
+        name=${iface##*/}
+        case $name in
+            lo|docker*|veth*|br-*|virbr*|tun*|tap*) continue ;;
+        esac
+        state=$(cat "$iface/operstate" 2>/dev/null || true)
+        [ "$state" = "up" ] || continue
+        if [ -d "$iface/wireless" ]; then
+            printf 'wifi'
+        else
+            printf 'ethernet'
+        fi
+        return
+    done
+}
+
+read_ip() {
+    command -v ip >/dev/null 2>&1 || return
+    addr=$(ip route get 1.1.1.1 2>/dev/null \
+        | awk '{ for (i = 1; i <= NF; i++) if ($i == "src") { print $(i + 1); exit } }')
+    if [ -z "$addr" ]; then
+        addr=$(ip -o -4 addr show scope global 2>/dev/null | awk '{ sub(/\/.*/, "", $4); print $4; exit }')
+    fi
+    if [ -z "$addr" ]; then
+        addr=$(ip -o -6 addr show scope global 2>/dev/null | awk '{ sub(/\/.*/, "", $4); print $4; exit }')
+    fi
+    printf '%s' "$addr"
+}
+
+read_bluetooth() {
+    if ! command -v bluetoothctl >/dev/null 2>&1; then
+        printf 'missing'
+        return
+    fi
+
+    if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then
+        printf 'on'
+    else
+        printf 'off'
+    fi
+}
+
+main() {
+    cpu_json=$(read_cpu)
+    mem_json=$(read_mem)
+    bri_json=$(read_brightness)
+    net_kind=$(json_escape "$(read_network_kind)")
+    net_ip=$(json_escape "$(read_ip)")
+    bt_state=$(json_escape "$(read_bluetooth)")
+
+    printf '{"cpu":%s,"mem":%s,"brightness":%s,"net":{"kind":"%s","ip":"%s"},"bluetooth":"%s"}\n' \
+        "$cpu_json" "$mem_json" "$bri_json" "$net_kind" "$net_ip" "$bt_state"
+}
+
+main "$@"

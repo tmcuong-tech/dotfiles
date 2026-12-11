@@ -1,10 +1,11 @@
 binds {
     // Applications and system actions
     Mod+Return      { spawn "kitty"; }
-    Mod+D           { spawn "rofi" "-show" "drun"; }
+    Mod+D           { spawn "qs" "ipc" "call" "launcher" "toggle"; }
     Mod+Q           { close-window; }
     Mod+Shift+E     { quit; }
-    Mod+Escape      { spawn "swaylock"; }
+    Mod+Escape      { spawn "qs" "ipc" "call" "lock" "activate"; }
+    Mod+Shift+P     { spawn "qs" "ipc" "call" "power" "toggle"; }
 
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+O           repeat=false { toggle-overview; }
@@ -99,6 +100,6 @@ binds {
     XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
 
-    // Wallpapers picker
-    Mod+W hotkey-overlay-title="Chọn hình nền (Wallpaper)" { spawn-sh "~/.local/bin/wallpaper-picker.sh"; }
+    // Wallpapers picker (100% Quickshell)
+    Mod+W hotkey-overlay-title="Chọn hình nền (Wallpaper)" { spawn "qs" "ipc" "call" "wallpaper" "toggle"; }
 }

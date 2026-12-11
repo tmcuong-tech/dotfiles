@@ -1,18 +1,24 @@
-// Status bar and notifications
-spawn-at-startup "waybar"
-spawn-at-startup "mako"
+// Status bar, notifications, launcher and lockscreen (Quickshell).
+// Every command is guarded so a missing optional package does not break startup.
+spawn-sh-at-startup "command -v qs >/dev/null 2>&1 && qs"
 
-// Vietnamese input method and system authentication
-spawn-at-startup "fcitx5" "-d"
-spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+// Vietnamese input method and system authentication.
+spawn-sh-at-startup "command -v fcitx5 >/dev/null 2>&1 && fcitx5 -d"
+spawn-sh-at-startup "for a in /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 /usr/libexec/polkit-1/polkit-gnome-authentication-agent-1; do [ -x \"$a\" ] && exec \"$a\"; done; command -v polkit-gnome-authentication-agent-1 >/dev/null 2>&1 && exec polkit-gnome-authentication-agent-1"
 
-// Support older X11 applications
-spawn-at-startup "xwayland-satellite"
+// niri 26.04 starts xwayland-satellite itself for X11 applications.
+// On older niri versions you may need this line instead:
+// spawn-at-startup "xwayland-satellite"
 
-// Wallpaper (Main screen via awww & Overview backdrop via swaybg)
-spawn-at-startup "awww-daemon"
-spawn-sh-at-startup "if [ -f ~/.cache/current_wallpaper ]; then awww img \"$(cat ~/.cache/current_wallpaper)\"; else awww img \"/home/tmcuong/Pictures/Wallpapers/Wallpapers/Celestial_Elegance_Over_Earth.png\"; fi"
-spawn-sh-at-startup "[ -f ~/.cache/overview_wallpaper.png ] && swaybg -i ~/.cache/overview_wallpaper.png -m fill"
+// Wallpaper: one shared helper starts the daemon (awww preferred, swww
+// fallback), restores the last wallpaper (or the first image found in the
+// usual directories) and refreshes the blurred overview backdrop. The same
+// script is used by the wallpaper picker, so both paths behave identically.
+spawn-sh-at-startup "w=\"\"; [ -f \"$HOME/.cache/current_wallpaper\" ] && w=$(cat \"$HOME/.cache/current_wallpaper\"); if [ -z \"$w\" ] || [ ! -f \"$w\" ]; then for d in \"$HOME/Pictures/Wallpapers/Wallpapers\" \"$HOME/Pictures/Wallpapers\" \"$HOME/Pictures\" \"$HOME/Wallpapers\"; do w=$(find \"$d\" -maxdepth 1 -type f 2>/dev/null | grep -Ei '[.](png|jpe?g|webp)$' | head -n1); [ -n \"$w\" ] && break; done; fi; [ -n \"$w\" ] || exit 0; sh \"$HOME/.config/quickshell/bin/set-wallpaper\" \"$w\""
 
-// Automatically lock the screen and turn off the monitors when idle
-spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors' before-sleep 'swaylock -f'"
+// Make sure the screenshot directory exists.
+spawn-sh-at-startup "mkdir -p \"$HOME/Pictures/Screenshots\""
+
+// Automatically lock the screen and turn off the monitors when idle.
+// Requires swayidle; skipped when it is not installed.
+spawn-sh-at-startup "command -v swayidle >/dev/null 2>&1 && swayidle -w timeout 300 'qs ipc call lock activate' timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors' before-sleep 'qs ipc call lock activate'"

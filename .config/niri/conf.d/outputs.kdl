@@ -1,7 +1,12 @@
-output "eDP-1" {
-    // mode "1920x1080@60.000"
-    scale 1.0
-    transform "normal"
-    position x=0 y=0
-}
-
+// Outputs are auto-detected by niri. Do not hard-code a single connector here:
+// laptops, desktops and multi-monitor setups use different names (eDP-1, DP-1,
+// HDMI-1, ...). This keeps the configuration working on different machines.
+//
+// If you need per-output settings, add a block only for the connector reported
+// by `niri msg outputs`, for example:
+//
+// output "DP-1" {
+//     scale 1.0
+//     transform "normal"
+//     position x=0 y=0
+// }
