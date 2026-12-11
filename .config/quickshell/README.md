@@ -10,6 +10,7 @@ A Wayland desktop shell configuration built with Quickshell and Qt Quick. It pro
 - Quickshell with the Qt 6 QML modules used by this config available. The package must include the Wayland, PAM, Notifications, PipeWire, and UPower Quickshell modules. Use a package build that enables these modules.
 - **JetBrainsMono Nerd Font**. The font family is set in `Theme.qml`; regular JetBrains Mono without Nerd Font glyphs will leave icons missing.
 - A working session bus and the usual base Linux tools (`sh`, `awk`, `grep`, `find`, `ip`, and `pkill`).
+- No competing `org.freedesktop.Notifications` daemon active or D-Bus-activatable (such as `mako`, `dunst`, or `swaync`), so Quickshell can act as the desktop notification daemon.
 - A working PipeWire audio session and `wpctl` (`wireplumber`) for volume controls.
 - PAM login configuration named `login` for the lock screen. The lock screen authenticates through Quickshell's PAM integration.
 
@@ -79,7 +80,14 @@ fc-match "JetBrainsMono Nerd Font"
    ```
 
 3. Make sure a supported Wayland compositor is running. Workspace indicators are populated when the corresponding compositor socket is available (`NIRI_SOCKET`, `HYPRLAND_INSTANCE_SIGNATURE`, or `SWAYSOCK`).
-4. Start the shell from a terminal in the graphical session:
+4. Disable any competing notification daemon so Quickshell's `NotificationServer` (`Notifications.qml`) can register `org.freedesktop.Notifications` and D-Bus does not auto-activate another daemon (such as `mako`, `dunst`, or `swaync`). For example, if `mako` is installed:
+
+   ```sh
+   systemctl --user mask --now mako.service
+   ```
+
+   If you also remove or disable any compositor autostart lines for `mako`, `dunst`, or `swaync`, Quickshell will handle all desktop notifications automatically.
+5. Start the shell from a terminal in the graphical session:
 
    ```sh
    qs
@@ -91,8 +99,9 @@ fc-match "JetBrainsMono Nerd Font"
    qs -c ~/.config/quickshell
    ```
 
-5. Add `qs` to your compositor's autostart once it works. For example, use `spawn-at-startup "qs"` in Niri, `exec-once = qs` in Hyprland, or `exec qs` in Sway. Use the syntax appropriate to your compositor configuration.
-6. Put wallpaper images in `~/Pictures/Wallpapers` (or another detected Pictures/Wallpapers directory). The picker searches common wallpaper folders and `/usr/share/backgrounds`.
+   If an instance is already running, restart it with `qs kill && qs -d` instead of starting a second `qs` process (a duplicate instance cannot re-register `org.freedesktop.Notifications`).
+6. Add `qs` to your compositor's autostart once it works. For example, use `spawn-at-startup "qs"` in Niri, `exec-once = qs` in Hyprland, or `exec qs` in Sway. Use the syntax appropriate to your compositor configuration.
+7. Put wallpaper images in `~/Pictures/Wallpapers` (or another detected Pictures/Wallpapers directory). The picker searches common wallpaper folders and `/usr/share/backgrounds`.
 
 The wallpaper helper records the selected path in `~/.cache/current_wallpaper` and writes the Niri overview backdrop to `~/.cache/overview_wallpaper.png`.
 
@@ -141,3 +150,4 @@ The power menu provides Lock, Suspend, Reboot, Shutdown, and Logout actions. The
 - **No brightness control:** install `brightnessctl` and check that your user can access the display backlight device.
 - **Lock screen does not authenticate:** check that Quickshell was built with PAM support and that PAM service `login` is configured on the system.
 - **Wallpaper does not change:** install `awww` or `swww`, and confirm the wallpaper file path is readable. The blurred Niri overview image is optional and requires `swaybg` to be displayed.
+- **Notifications do not appear in Quickshell or `Could not register notification server at org.freedesktop.Notifications`:** another daemon (or a second `qs` instance) already owns `org.freedesktop.Notifications`. Stop and mask any competing service such as `mako` (`systemctl --user mask --now mako.service`) so D-Bus does not auto-activate it, check running instances with `qs list`, and restart with `qs kill && qs -d`. To verify Quickshell owns the bus name, run `gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.GetServerInformation` and confirm it returns `quickshell`.
