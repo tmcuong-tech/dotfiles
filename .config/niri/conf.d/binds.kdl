@@ -98,4 +98,7 @@ binds {
     XF86AudioMute         allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+
+    // Wallpapers picker
+    Mod+W hotkey-overlay-title="Chọn hình nền (Wallpaper)" { spawn-sh "~/.local/bin/wallpaper-picker.sh"; }
 }

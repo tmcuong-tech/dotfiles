@@ -13,3 +13,9 @@ window-rule {
     open-floating true
 }
 
+// Give Backdrop into Overview
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+

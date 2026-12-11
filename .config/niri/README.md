@@ -36,6 +36,9 @@ startup, input, output, layout, rules, and bindings.
 - Polkit GNOME authentication agent
 - Xwayland Satellite for X11 application support
 - Swayidle for automatic locking and monitor power management
+- Awww/Swww for the desktop wallpaper
+- Swaybg for the blurred Niri Overview backdrop
+- ImageMagick for generating the Overview wallpaper
 
 ### Commands used by this configuration
 
@@ -49,6 +52,9 @@ startup, input, output, layout, rules, and bindings.
 | `fcitx5` | Input method |
 | `xwayland-satellite` | X11 compatibility |
 | `swayidle` | Automatic lock, idle monitor power-off, and lock-on-sleep |
+| `awww` or `swww` | Desktop wallpaper daemon with transitions |
+| `swaybg` | Blurred wallpaper for the Niri Overview mode |
+| `magick` (ImageMagick) | Blur the selected wallpaper for the Overview backdrop |
 | `wpctl` | PipeWire audio control |
 | `brightnessctl` | Backlight control |
 | `pavucontrol` | Audio settings |
@@ -62,11 +68,20 @@ Install the repository packages:
 ```sh
 sudo pacman -Syu
 sudo pacman -S niri kitty rofi waybar mako fcitx5 fcitx5-configtool \
-  polkit-gnome xorg-xwayland swaylock swayidle brightnessctl wireplumber \
+  polkit-gnome xorg-xwayland swaylock swayidle swaybg imagemagick brightnessctl wireplumber \
   pavucontrol blueman network-manager-applet
 ```
 
-`xwayland-satellite` may be available in an AUR helper. For example:
+Install `awww` or `swww` through the repositories or AUR. The wallpaper
+picker automatically prefers `awww` and falls back to `swww`:
+
+```sh
+paru -S awww
+# or
+paru -S swww
+```
+
+`xwayland-satellite` may also be available in an AUR helper:
 
 ```sh
 paru -S xwayland-satellite
@@ -145,16 +160,28 @@ List connected outputs with:
 niri msg outputs
 ```
 
-### 6. Optional wallpaper
+### 6. Wallpaper setup
 
-The wallpaper entries are commented out in `startup.kdl`. To use `swww`:
+Create the wallpaper directory and place JPG, JPEG, PNG, WebP, or GIF images inside:
 
 ```sh
-sudo pacman -S swww
+mkdir -p ~/Pictures/Wallpapers/Wallpapers
 ```
 
-Edit `startup.kdl`, uncomment the `swww-daemon` and `swww img` commands, and
-replace the example image path.
+The startup configuration loads `~/.cache/current_wallpaper` if it exists.
+Otherwise, it uses the configured fallback image. The Niri Overview backdrop
+uses a blurred copy stored at `~/.cache/overview_wallpaper.png`.
+
+Press `Mod+W` to open `~/.local/bin/wallpaper-picker.sh` through Rofi. The picker:
+
+- searches and previews wallpapers with Rofi
+- starts `awww-daemon` or `swww-daemon` automatically
+- applies a random wipe, grow, or center transition
+- saves the selected image path for startup persistence
+- generates a blurred overview wallpaper with ImageMagick
+- updates `swaybg` for the Niri Overview mode
+
+The script prefers `awww` and falls back to `swww` if `awww` is unavailable.
 
 ### 7. Automatic idle behavior
 
@@ -205,6 +232,7 @@ The following applications open as floating windows:
 | `Mod+Escape` | Lock the session with Swaylock |
 | `Mod+Shift+/` | Show the niri hotkey overlay |
 | `Mod+O` | Toggle overview |
+| `Mod+W` | Open the wallpaper picker |
 
 ### Focus and movement
 

@@ -16,3 +16,4 @@
 * [mako](.config/mako)
 * [swaylock](.config/swaylock)
 * [waybar](.config/waybar)
+* [wallpaper-picker](.local/bin)

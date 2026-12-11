@@ -1,4 +1,3 @@
-
 // Status bar and notifications
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
@@ -10,9 +9,10 @@ spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 // Support older X11 applications
 spawn-at-startup "xwayland-satellite"
 
-// Wallpaper: uncomment these lines and replace the image path to use swww
+// Wallpaper (Main screen via awww & Overview backdrop via swaybg)
 spawn-at-startup "awww-daemon"
-spawn-at-startup "awww" "img" "/home/<username>/Pictures/Wallpapers/Wallpaper.png"
+spawn-sh-at-startup "if [ -f ~/.cache/current_wallpaper ]; then awww img \"$(cat ~/.cache/current_wallpaper)\"; else awww img \"/home/tmcuong/Pictures/Wallpapers/Wallpapers/Celestial_Elegance_Over_Earth.png\"; fi"
+spawn-sh-at-startup "[ -f ~/.cache/overview_wallpaper.png ] && swaybg -i ~/.cache/overview_wallpaper.png -m fill"
 
 // Automatically lock the screen and turn off the monitors when idle
 spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f' timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors' before-sleep 'swaylock -f'"
