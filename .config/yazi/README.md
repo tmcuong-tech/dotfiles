@@ -14,8 +14,14 @@
 
 ## Requirements
 
-- **Yazi**: [Yazi](https://github.io)
-- **Font:** [JetBrainsMono Nerd Font](https://nerdfonts.com) *(Required for icons and glyphs to render properly)*
+- **Yazi**: [Yazi Terminal File Manager](https://github.io)
+- **Font**: [JetBrainsMono Nerd Font](https://www.nerdfonts.com) *(Required for icons and glyphs to render properly)*
+- **File Openers** *(Configured in `yazi.toml` for Wayland/Niri)*:
+  - `nvim` *(Text & code editing)*
+  - `imv` *(Image viewer)*
+  - `mpv` *(Audio & video player)*
+  - `zathura` + `zathura-pdf-mupdf` *(PDF document viewer)*
+  - `xdg-utils` *(Fallback desktop opener)*
 - **Optional Dependencies** *(Recommended for full preview & archive support)*:
   - `ffmpeg`, `7zip`, `jq`, `poppler`, `fd`, `ripgrep`, `fzf`, `zoxide`, `imagemagick`
 
@@ -23,19 +29,19 @@
 
 ## Installation
 
-### 1. Install Dependencies
+### 1. Install Dependencies & File Openers
 
-Before installing Yazi, install the required dependencies for fast searching, archive extraction, and media previews:
+Before using Yazi on Wayland/Niri, install the required CLI tools for fast searching, archive extraction, media previews, and GUI file openers:
 
 **Ubuntu / Debian:**
 ```bash
 sudo apt update
-sudo apt install -y ffmpeg 7zip jq poppler-utils fd-find ripgrep fzf zoxide imagemagick
+sudo apt install -y ffmpeg 7zip jq poppler-utils fd-find ripgrep fzf zoxide imagemagick imv mpv zathura zathura-pdf-poppler xdg-utils
 ```
 
 **Arch Linux / EndeavourOS / CachyOS:**
 ```bash
-sudo pacman -S ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick
+sudo pacman -S --needed ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick imv mpv zathura zathura-pdf-mupdf xdg-utils
 ```
 
 ### 2. Install Yazi
@@ -53,13 +59,13 @@ brew install yazi
 **Arch Linux:**
 ```bash
 # pacman (Official repository)
-sudo pacman -S yazi
+sudo pacman -S --needed yazi
 
 # yay (Latest nightly build from AUR)
-yay -S yazi-git
+yay -S --needed yazi-git
 
 # paru (Latest nightly build from AUR)
-paru -S yazi-git
+paru -S --needed yazi-git
 ```
 
 ### 3. Apply Configuration
@@ -84,6 +90,21 @@ ya pkg install
 ```
 
 *(To update all packages later, run: `ya pkg upgrade`)*
+
+---
+
+## File Openers (`yazi.toml`)
+
+Custom openers configured with `orphan = true` so GUI applications stay open on Wayland/Niri even if the Yazi terminal is closed:
+
+| File Type | Opener | Application |
+| :--- | :--- | :--- |
+| Text, Code, JSON | `edit` | `nvim` (in-terminal) |
+| Images (`image/*`) | `view` | `imv` |
+| Audio & Video | `play` | `mpv` |
+| PDF (`application/pdf`) | `pdf` | `zathura` |
+| Archives (`zip`, `7z`, `tar`, etc.) | `extract` | `ya pub extract` |
+| Other Files | `open` | `xdg-open` |
 
 ---
 
