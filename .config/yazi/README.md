@@ -14,34 +14,47 @@
 
 ## Requirements
 
-- **Yazi**: [Yazi Terminal File Manager](https://github.io)
-- **Font**: [JetBrainsMono Nerd Font](https://www.nerdfonts.com) *(Required for icons and glyphs to render properly)*
-- **File Openers** *(Configured in `yazi.toml` for Wayland/Niri)*:
-  - `nvim` *(Text & code editing)*
-  - `imv` *(Image viewer)*
-  - `mpv` *(Audio & video player)*
-  - `zathura` + `zathura-pdf-mupdf` *(PDF document viewer)*
-  - `xdg-utils` *(Fallback desktop opener)*
+- **Yazi**: 26.x or newer (this config uses the `%s` / `%s1` / `%d1` placeholders; older versions use `$1` / `$@`)
+- **Editor:** `nvim` (or set `$EDITOR` to any editor)
+- **Font:** [JetBrainsMono Nerd Font](https://nerdfonts.com) *(Required for icons and glyphs to render properly)*
+- **Linux:** `xdg-utils` (`xdg-open`), plus optional `imv`, `zathura`, `mpv` *(the config falls back to `xdg-open` when these are missing)*
+- **macOS:** uses the built-in `open` command (optional `mpv` for video)
 - **Optional Dependencies** *(Recommended for full preview & archive support)*:
   - `ffmpeg`, `7zip`, `jq`, `poppler`, `fd`, `ripgrep`, `fzf`, `zoxide`, `imagemagick`
+
+## New machine / portability
+
+The config contains no absolute machine paths. On a fresh machine, either copy the whole folder (it includes `plugins/` and `flavors/`):
+
+```bash
+cp -r /path/to/yazi ~/.config/yazi
+```
+
+or copy only the config files (`init.lua`, `keymap.toml`, `theme.toml`, `yazi.toml`, `package.toml`) and restore the plugins/flavor with:
+
+```bash
+ya pkg install
+```
+
+`ya pkg install` needs network access once; the pinned revisions/hashes are in `package.toml`.
 
 ---
 
 ## Installation
 
-### 1. Install Dependencies & File Openers
+### 1. Install Dependencies
 
-Before using Yazi on Wayland/Niri, install the required CLI tools for fast searching, archive extraction, media previews, and GUI file openers:
+Before installing Yazi, install the required dependencies for fast searching, archive extraction, and media previews:
 
 **Ubuntu / Debian:**
 ```bash
 sudo apt update
-sudo apt install -y ffmpeg 7zip jq poppler-utils fd-find ripgrep fzf zoxide imagemagick imv mpv zathura zathura-pdf-poppler xdg-utils
+sudo apt install -y ffmpeg 7zip jq poppler-utils fd-find ripgrep fzf zoxide imagemagick
 ```
 
 **Arch Linux / EndeavourOS / CachyOS:**
 ```bash
-sudo pacman -S --needed ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick imv mpv zathura zathura-pdf-mupdf xdg-utils
+sudo pacman -S ffmpeg 7zip jq poppler fd ripgrep fzf zoxide imagemagick
 ```
 
 ### 2. Install Yazi
@@ -59,13 +72,13 @@ brew install yazi
 **Arch Linux:**
 ```bash
 # pacman (Official repository)
-sudo pacman -S --needed yazi
+sudo pacman -S yazi
 
 # yay (Latest nightly build from AUR)
-yay -S --needed yazi-git
+yay -S yazi-git
 
 # paru (Latest nightly build from AUR)
-paru -S --needed yazi-git
+paru -S yazi-git
 ```
 
 ### 3. Apply Configuration
@@ -90,21 +103,6 @@ ya pkg install
 ```
 
 *(To update all packages later, run: `ya pkg upgrade`)*
-
----
-
-## File Openers (`yazi.toml`)
-
-Custom openers configured with `orphan = true` so GUI applications stay open on Wayland/Niri even if the Yazi terminal is closed:
-
-| File Type | Opener | Application |
-| :--- | :--- | :--- |
-| Text, Code, JSON | `edit` | `nvim` (in-terminal) |
-| Images (`image/*`) | `view` | `imv` |
-| Audio & Video | `play` | `mpv` |
-| PDF (`application/pdf`) | `pdf` | `zathura` |
-| Archives (`zip`, `7z`, `tar`, etc.) | `extract` | `ya pub extract` |
-| Other Files | `open` | `xdg-open` |
 
 ---
 

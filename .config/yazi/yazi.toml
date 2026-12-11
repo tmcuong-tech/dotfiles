@@ -27,25 +27,30 @@ ueberzug_offset = [ 0, 0, 0, 0 ]
 
 [opener]
 edit = [
-	{ run = '${EDITOR:-nvim} "$@"', desc = "Open with Neovim", block = true, for = "unix" },
+	{ run = '${EDITOR:-nvim} %s', desc = "Open with Neovim", block = true, for = "unix" },
 ]
 open = [
-	{ run = 'xdg-open "$1"', desc = "Open with default app", for = "linux" },
+	{ run = 'xdg-open %s1', desc = "Open with default app", for = "linux" },
+	{ run = 'open %s1', desc = "Open with default app", for = "macos" },
 ]
 reveal = [
-	{ run = 'xdg-open "$(dirname "$1")"', desc = "Open containing folder", for = "linux" },
+	{ run = 'xdg-open %d1', desc = "Open containing folder", for = "linux" },
+	{ run = 'open %d1', desc = "Open containing folder", for = "macos" },
 ]
 extract = [
-	{ run = 'ya pub extract --list "$@"', desc = "Extract here", for = "unix" },
+	{ run = 'ya pub extract --list %s', desc = "Extract here", for = "unix" },
 ]
 play = [
-	{ run = 'mpv --force-window "$@"', orphan = true, for = "unix" },
+	{ run = 'if command -v mpv >/dev/null; then mpv --force-window %s; else xdg-open %s; fi', orphan = true, for = "linux" },
+	{ run = 'open %s', desc = "Play with default app", orphan = true, for = "macos" },
 ]
 view = [
-	{ run = 'imv "$@"', desc = "View image with imv", orphan = true, for = "linux" },
+	{ run = 'if command -v imv >/dev/null; then imv %s; else xdg-open %s; fi', desc = "View image with imv", orphan = true, for = "linux" },
+	{ run = 'open %s', desc = "View image", orphan = true, for = "macos" },
 ]
 pdf = [
-	{ run = 'zathura "$@"', desc = "Open PDF with Zathura", orphan = true, for = "linux" },
+	{ run = 'if command -v zathura >/dev/null; then zathura %s; else xdg-open %s; fi', desc = "Open PDF with Zathura", orphan = true, for = "linux" },
+	{ run = 'open %s', desc = "Open PDF", orphan = true, for = "macos" },
 ]
 
 [open]
