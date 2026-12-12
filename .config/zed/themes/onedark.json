@@ -1,0 +1,39 @@
+{
+  "$schema": "https://zed.dev",
+  "name": "One Dark Theme",
+  "author": "Custom",
+  "themes": [
+    {
+      "name": "One Dark",
+      "appearance": "dark",
+      "style": {
+        "background.appearance": "blurred",
+        "background": "#282c34cc",
+        "editor.background": "#00000000",
+        "editor.foreground": "#abb2bf",
+        "editor.gutter.background": "#00000000",
+        "editor.line_number": "#4b5263",
+        "editor.active_line_number": "#abb2bf",
+        "editor.active_line.background": "#2c313c66",
+        "status_bar.background": "#21252bcc",
+        "title_bar.background": "#21252bcc",
+        "tab_bar.background": "#00000000",
+        "tab.active_background": "#282c34aa",
+        "tab.inactive_background": "#00000000",
+        "panel.background": "#21252baa",
+        "border": "#181a1f88",
+        "terminal.background": "#00000000",
+        "terminal.foreground": "#abb2bf",
+        "syntax": {
+          "comment": { "color": "#5c6370", "font_style": "italic" },
+          "keyword": { "color": "#c678dd" },
+          "function": { "color": "#61afef" },
+          "string": { "color": "#98c379" },
+          "number": { "color": "#d19a66" },
+          "type": { "color": "#e5c07b" },
+          "variable": { "color": "#e06c75" }
+        }
+      }
+    }
+  ]
+}

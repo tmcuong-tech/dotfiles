@@ -18,3 +18,4 @@
 * [waybar](.config/waybar)
 * [wallpaper-picker](.local/bin)
 * [quickshell](.config/quickshell)
+* [zed](.config/zed)

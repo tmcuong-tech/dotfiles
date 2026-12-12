@@ -1,0 +1,66 @@
+{
+  // ui
+  "theme": {
+    "mode": "dark",
+    "dark": "Gruvbox Dark",
+    "light": "Gruvbox Dark"
+  },
+  "ui_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_size": 13,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 13,
+  "buffer_line_height": "comfortable",
+
+  // Animation cursor
+  "cursor_shape": "block",
+  "cursor_blink": false,
+  "cursor_animation": {
+    "enabled": true
+  },
+
+  // transparency backgrounb
+  "experimental.theme_overrides": {
+    "background.appearance": "transparent", // "transparent", "blurred"
+    "editor.background": "#00000000",
+    "editor.gutter.background": "#00000000",
+    "tab_bar.background": "#00000000",
+    "terminal.background": "#00000000"
+  },
+
+  "scrollbar": {
+    "show": "auto"
+  },
+  "project_panel": {
+    "dock": "left",
+    "git_status": true
+  },
+
+  // vim editor
+  "tab_size": 2,
+  "soft_wrap": "none",
+  "relative_line_numbers": "enabled",
+  "format_on_save": "on",
+  "autosave": "on_focus_change",
+
+  // vim mode
+  "vim_mode": true,
+  "vim": {
+    "use_system_clipboard": "always",
+    "use_smartcase_find": true,
+    "highlight_on_yank_duration": 200
+  },
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 200
+  },
+
+  // terminal
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 13
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  }
+}

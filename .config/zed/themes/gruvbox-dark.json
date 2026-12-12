@@ -1,0 +1,39 @@
+{
+  "$schema": "https://zed.dev",
+  "name": "Gruvbox Dark Theme",
+  "author": "Custom",
+  "themes": [
+    {
+      "name": "Gruvbox Dark",
+      "appearance": "dark",
+      "style": {
+        "background.appearance": "blurred",
+        "background": "#282828cc",
+        "editor.background": "#00000000",
+        "editor.foreground": "#ebdbb2",
+        "editor.gutter.background": "#00000000",
+        "editor.line_number": "#665c54",
+        "editor.active_line_number": "#fabd2f",
+        "editor.active_line.background": "#3c383666",
+        "status_bar.background": "#1d2021cc",
+        "title_bar.background": "#1d2021cc",
+        "tab_bar.background": "#00000000",
+        "tab.active_background": "#282828aa",
+        "tab.inactive_background": "#00000000",
+        "panel.background": "#1d2021aa",
+        "border": "#3c383688",
+        "terminal.background": "#00000000",
+        "terminal.foreground": "#ebdbb2",
+        "syntax": {
+          "comment": { "color": "#928374", "font_style": "italic" },
+          "keyword": { "color": "#fb4934" },
+          "function": { "color": "#b8bb26" },
+          "string": { "color": "#b8bb26" },
+          "number": { "color": "#d3869b" },
+          "type": { "color": "#fabd2f" },
+          "variable": { "color": "#ebdbb2" }
+        }
+      }
+    }
+  ]
+}
