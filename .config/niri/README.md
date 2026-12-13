@@ -45,7 +45,7 @@ rules, and binds.
 - Niri (26.04 or later recommended; niri 26.04 starts `xwayland-satellite`
   automatically for X11 applications)
 - Quickshell, providing the `qs` binary (tested with Quickshell 0.3.2)
-- `kitty`
+- `alacritty`
 - `awww` + `awww-daemon`, or `swww` + `swww-daemon`
 - `wpctl`/PipeWire + WirePlumber
 - `brightnessctl`
@@ -69,7 +69,7 @@ rules, and binds.
 
 ```sh
 sudo pacman -Syu
-sudo pacman -S niri quickshell kitty aww fcitx5 fcitx5-configtool \
+sudo pacman -S niri quickshell alacritty aww fcitx5 fcitx5-configtool \
   polkit-gnome swayidle brightnessctl wireplumber pavucontrol blueman \
   network-manager-applet rofi imagemagick
 ```
@@ -204,7 +204,7 @@ fc-list | grep -i "JetBrainsMono Nerd Font"
 
 | Key | Action |
 | --- | --- |
-| `Mod+Return` | Open kitty |
+| `Mod+Return` | Open alacritty |
 | `Mod+D` | Toggle the Quickshell launcher |
 | `Mod+Q` | Close the focused window |
 | `Mod+Shift+E` | Exit niri |
@@ -317,7 +317,7 @@ The configuration is designed to avoid machine-specific assumptions:
   `swaybg`) are guarded, so missing commands do not prevent niri from starting.
 - Niri 26.04 manages `xwayland-satellite` automatically; older niri versions
   may require uncommenting the corresponding line in `startup.kdl`.
-- Niri, Quickshell, kitty, aww/swww, and a Nerd Font are still required.
+- Niri, Quickshell, alacritty, aww/swww, and a Nerd Font are still required.
   `wpctl`/PipeWire, `brightnessctl`, and `nmcli`/`bluetoothctl` are needed for
   their respective features. Change the keyboard layout in `input.kdl` for
   each machine as needed.
