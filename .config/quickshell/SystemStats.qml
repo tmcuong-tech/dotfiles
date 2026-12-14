@@ -45,6 +45,7 @@ Scope {
     readonly property bool hasAudio: audioSink && audioSink.audio
     readonly property int volumePct: hasAudio ? Math.round(audioSink.audio.volume * 100) : 0
     readonly property bool muted: hasAudio ? audioSink.audio.muted : false
+    readonly property bool usingHeadphones: hasAudio ? isHeadphoneSink(audioSink) : false
 
     // ----- Battery (UPower) -----
     readonly property bool hasBattery: UPower.displayDevice && UPower.displayDevice.isLaptopBattery
@@ -53,6 +54,36 @@ Scope {
     readonly property bool batteryOnExternalPower: hasBattery && !UPower.onBattery
 
     // ----- Helpers -----
+    function metadataText(value, depth) {
+        if (value === null || value === undefined) return ""
+        if (typeof value === "string" || typeof value === "number") return String(value) + " "
+        if (typeof value !== "object" || depth >= 3) return ""
+
+        let text = ""
+        if (Array.isArray(value)) {
+            for (let i = 0; i < value.length; ++i)
+                text += metadataText(value[i], depth + 1)
+            return text
+        }
+
+        for (const key of Object.keys(value))
+            text += key + " " + metadataText(value[key], depth + 1)
+        return text
+    }
+
+    function isHeadphoneSink(sink) {
+        if (!sink) return false
+
+        const text = (
+            metadataText(sink.description, 0) +
+            metadataText(sink.name, 0) +
+            metadataText(sink.nick, 0) +
+            metadataText(sink.properties, 0)
+        ).toLowerCase()
+
+        return /headphone|headset|head.?phone|tai ?nghe|hands[- ]?free|audio-headphones|audio-headset/.test(text)
+    }
+
     function clampPct(v) {
         return Math.max(0, Math.min(100, v))
     }

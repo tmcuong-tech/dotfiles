@@ -39,7 +39,8 @@ QtObject {
     readonly property string terminal: "kitty"
     readonly property string systemMonitor: "btop"
 
-    function iconForVolume(pct, muted) {
+    function iconForVolume(pct, muted, usingHeadphones) {
+        if (usingHeadphones) return "\uF025"
         if (muted) return "\uF026"
         if (pct <= 0) return "\uF026"
         if (pct < 35) return "\uF027"

@@ -201,7 +201,7 @@ PanelWindow {
                 onWheel: (deltaY) => stats.adjustVolume(deltaY > 0 ? 5 : -5)
                 content: [
                     Text {
-                        text: Theme.iconForVolume(stats.volumePct, stats.muted) + "  " + (stats.muted ? "muted" : (stats.volumePct + "%"))
+                        text: Theme.iconForVolume(stats.volumePct, stats.muted, stats.usingHeadphones) + "  " + (stats.muted ? "muted" : (stats.volumePct + "%"))
                         color: Theme.green
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSize
@@ -214,7 +214,7 @@ PanelWindow {
                     visible: volPill.hovered && stats.hasAudio
                     title: "Volume"
                     value: stats.muted ? "Muted" : stats.volumePct + "%"
-                    detail: stats.muted ? "Audio output is muted" : "Audio output"
+                    detail: stats.muted ? "Audio output is muted" : (stats.usingHeadphones ? "Headphones output" : "Audio output")
                     accent: Theme.green
                     progress: stats.volumePct / 100
                 }
