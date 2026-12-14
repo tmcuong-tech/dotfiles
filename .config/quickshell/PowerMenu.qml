@@ -15,7 +15,13 @@ PanelWindow {
     WlrLayershell.namespace: "quickshell-power"
 
     function close() { isOpen = false }
-    function run(cmd) { close(); Quickshell.execDetached(cmd) }
+    function run(item) {
+        close()
+        if (item.action)
+            Theme.sessionAction(item.action)
+        else
+            Quickshell.execDetached(item.cmd)
+    }
 
     MouseArea { anchors.fill: parent; onClicked: root.close() }
 
@@ -54,10 +60,10 @@ PanelWindow {
             Repeater {
                 model: [
                     { icon: "\uF023", label: "Lock",     color: Theme.blue,   cmd: ["qs", "ipc", "call", "lock", "activate"] },
-                    { icon: "\uF186", label: "Suspend",  color: Theme.mauve,  cmd: ["sh", Quickshell.shellPath("bin/session-action"), "suspend"] },
-                    { icon: "\uF2F1", label: "Reboot",   color: Theme.peach,  cmd: ["sh", Quickshell.shellPath("bin/session-action"), "reboot"] },
-                    { icon: "\uF011", label: "Shutdown", color: Theme.red,    cmd: ["sh", Quickshell.shellPath("bin/session-action"), "poweroff"] },
-                    { icon: "\uF08B", label: "Logout",   color: Theme.yellow, cmd: ["sh", Quickshell.shellPath("bin/session-action"), "logout"] }
+                    { icon: "\uF186", label: "Suspend",  color: Theme.mauve,  action: "suspend" },
+                    { icon: "\uF2F1", label: "Reboot",   color: Theme.peach,  action: "reboot" },
+                    { icon: "\uF011", label: "Shutdown", color: Theme.red,    action: "poweroff" },
+                    { icon: "\uF08B", label: "Logout",   color: Theme.yellow, action: "logout" }
                 ]
 
                 delegate: Rectangle {
@@ -95,7 +101,7 @@ PanelWindow {
                         id: hover
                         anchors.fill: parent
                         hoverEnabled: true
-                        onClicked: root.run(menuDelegate.modelData.cmd)
+                        onClicked: root.run(menuDelegate.modelData)
                     }
                 }
             }

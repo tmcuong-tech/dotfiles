@@ -182,10 +182,7 @@ Scope {
     }
 
     function runInTerminal(args) {
-        const command = ["sh", Quickshell.shellPath("bin/open-terminal"), Theme.terminal]
-        for (const arg of args)
-            command.push(arg)
-        Quickshell.execDetached(command)
+        Theme.openTerminal(args)
     }
 
     function focusWorkspace(idx) {
@@ -227,11 +224,10 @@ Scope {
         const script =
             "if command -v networkmanager_dmenu >/dev/null 2>&1; then exec networkmanager_dmenu; fi; " +
             "if command -v nm-connection-editor >/dev/null 2>&1; then exec nm-connection-editor; fi; " +
-            "if command -v nmtui >/dev/null 2>&1; then exec sh \"$2\" \"$1\" nmtui; fi; " +
+            "if command -v nmtui >/dev/null 2>&1; then exec sh -c \"$1\" open-terminal \"$2\" nmtui; fi; " +
             "printf '%s\\n' 'No network settings app or nmtui is installed' >&2; exit 127"
         Quickshell.execDetached([
-            "sh", "-c", script, "sh", Theme.terminal,
-            Quickshell.shellPath("bin/open-terminal")
+            "sh", "-c", script, "sh", Theme.terminalLauncherScript, Theme.terminal
         ])
     }
 

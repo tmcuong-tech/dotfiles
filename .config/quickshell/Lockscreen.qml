@@ -329,7 +329,7 @@ Scope {
                             color: rebootMouse.containsMouse ? Theme.surface : Theme.bg
                             border.color: Theme.surfaceAlt; border.width: 1
                             Text { anchors.centerIn: parent; text: "Reboot"; color: Theme.peach; font.family: Theme.fontFamily; font.pixelSize: 12; font.bold: true }
-                            MouseArea { id: rebootMouse; anchors.fill: parent; hoverEnabled: true; onClicked: Quickshell.execDetached(["sh", Quickshell.shellPath("bin/session-action"), "reboot"]) }
+                            MouseArea { id: rebootMouse; anchors.fill: parent; hoverEnabled: true; onClicked: Theme.sessionAction("reboot") }
                         }
 
                         Rectangle {
@@ -337,7 +337,7 @@ Scope {
                             color: powerMouse.containsMouse ? Theme.surface : Theme.bg
                             border.color: Theme.surfaceAlt; border.width: 1
                             Text { anchors.centerIn: parent; text: "Shutdown"; color: Theme.red; font.family: Theme.fontFamily; font.pixelSize: 12; font.bold: true }
-                            MouseArea { id: powerMouse; anchors.fill: parent; hoverEnabled: true; onClicked: Quickshell.execDetached(["sh", Quickshell.shellPath("bin/session-action"), "poweroff"]) }
+                            MouseArea { id: powerMouse; anchors.fill: parent; hoverEnabled: true; onClicked: Theme.sessionAction("poweroff") }
                         }
                     }
                 }
