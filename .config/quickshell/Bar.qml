@@ -246,6 +246,50 @@ PanelWindow {
                             rotation: 45
                             color: Theme.overlay
                         }
+                    },
+                    Row {
+                        spacing: 3
+
+                        Text {
+                            text: "\uF062"
+                            color: Theme.green
+                            font.family: Theme.fontFamily
+                            font.pixelSize: 11
+                            font.bold: true
+                        }
+
+                        Text {
+                            text: stats.formatNetworkRate(stats.netUploadBps)
+                            color: Theme.text
+                            font.family: Theme.fontFamily
+                            font.pixelSize: 11
+                        }
+                    },
+
+                    Text {
+                        text: "/"
+                        color: Theme.overlay
+                        font.family: Theme.fontFamily
+                        font.pixelSize: 11
+                    },
+
+                    Row {
+                        spacing: 3
+
+                        Text {
+                            text: "\uF063"
+                            color: Theme.sky
+                            font.family: Theme.fontFamily
+                            font.pixelSize: 11
+                            font.bold: true
+                        }
+
+                        Text {
+                            text: stats.formatNetworkRate(stats.netDownloadBps)
+                            color: Theme.text
+                            font.family: Theme.fontFamily
+                            font.pixelSize: 11
+                        }
                     }
                 ]
 
@@ -254,7 +298,10 @@ PanelWindow {
                     visible: netPill.hovered
                     title: "Network"
                     value: stats.netConnected ? (stats.netKind === "ethernet" ? "Ethernet" : "Wi-Fi") : "Disconnected"
-                    detail: stats.netConnected ? (stats.netIp !== "" ? stats.netIp : "Connected") : "No active connection"
+                    detail: stats.netConnected
+                        ? (stats.netIp !== "" ? stats.netIp + " · " : "")
+                            + stats.formatNetworkRate(stats.netUploadBps) + " upload / " + stats.formatNetworkRate(stats.netDownloadBps) + " download"
+                        : "No active connection"
                     accent: stats.netConnected ? Theme.blue : Theme.red
                 }
             }

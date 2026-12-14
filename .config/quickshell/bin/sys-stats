@@ -48,7 +48,7 @@ read_mem() {
 
 read_brightness() {
     if command -v brightnessctl >/dev/null 2>&1; then
-        val=$(brightnessctl -m 2>/dev/null | awk -F, 'NR == 1 { gsub("%", "", $4); if ($4 ~ /^[0-9]+(\.[0-9]+)?$/) printf "%.0f", $4 }')
+        val=$(brightnessctl -m 2>/dev/null | awk -F, 'NR == 1 { gsub("%", "", $5); if ($5 ~ /^[0-9]+(\.[0-9]+)?$/) printf "%.0f", $5 }')
         if [ -n "$val" ]; then
             printf '%s' "$val"
             return
@@ -97,6 +97,12 @@ read_network_kind() {
     done
 }
 
+read_network_iface() {
+    command -v ip >/dev/null 2>&1 || return
+    ip route get 1.1.1.1 2>/dev/null \
+        | awk '{ for (i = 1; i <= NF; i++) if ($i == "dev") { print $(i + 1); exit } }'
+}
+
 read_ip() {
     command -v ip >/dev/null 2>&1 || return
     addr=$(ip route get 1.1.1.1 2>/dev/null \
@@ -128,11 +134,19 @@ main() {
     mem_json=$(read_mem)
     bri_json=$(read_brightness)
     net_kind=$(json_escape "$(read_network_kind)")
+    net_iface=$(read_network_iface)
+    net_iface_json=$(json_escape "$net_iface")
+    net_rx=0
+    net_tx=0
+    if [ -n "$net_iface" ] && [ -d "/sys/class/net/$net_iface/statistics" ]; then
+        net_rx=$(cat "/sys/class/net/$net_iface/statistics/rx_bytes" 2>/dev/null || printf '0')
+        net_tx=$(cat "/sys/class/net/$net_iface/statistics/tx_bytes" 2>/dev/null || printf '0')
+    fi
     net_ip=$(json_escape "$(read_ip)")
     bt_state=$(json_escape "$(read_bluetooth)")
 
-    printf '{"cpu":%s,"mem":%s,"brightness":%s,"net":{"kind":"%s","ip":"%s"},"bluetooth":"%s"}\n' \
-        "$cpu_json" "$mem_json" "$bri_json" "$net_kind" "$net_ip" "$bt_state"
+    printf '{"cpu":%s,"mem":%s,"brightness":%s,"net":{"kind":"%s","ip":"%s","iface":"%s","rx":%s,"tx":%s},"bluetooth":"%s"}\n' \
+        "$cpu_json" "$mem_json" "$bri_json" "$net_kind" "$net_ip" "$net_iface_json" "$net_rx" "$net_tx" "$bt_state"
 }
 
 main "$@"

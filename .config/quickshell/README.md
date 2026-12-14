@@ -26,13 +26,13 @@ These enable particular indicators, click actions, or wallpaper behavior. Missin
 | `bluetoothctl` | Bluetooth indicator state. |
 | `blueman-manager` or `overskride` | Open a Bluetooth manager. |
 | `pavucontrol`, `pwvucontrol`, or `helvum` | Open an audio mixer from the volume indicator. |
-| `kitty` | Preferred terminal, configured in `Theme.qml`; other common terminals are tried as fallbacks. |
+| Terminal emulator | `kitty` is the default; `TERMINAL` can override it, and common emulators (`foot`, `alacritty`, `wezterm`, `ghostty`, `konsole`, `gnome-terminal`, `xterm`) are tried as fallbacks with their respective launch syntax. |
 | `btop` | Preferred system monitor; `htop` and `top` are fallbacks. |
 | `awww` or `swww` | Apply wallpapers with a transition. The helper tries `awww` first, then `swww`. |
 | `swaybg` | Show the generated overview wallpaper backdrop. |
 | ImageMagick (`magick` or `convert`) | Generate the blurred overview wallpaper. Without it, the source wallpaper is copied. |
 | `python3` | Required by the workspace helper for Hyprland and Sway only. Niri's workspace integration does not need it. |
-| `systemd` / `systemctl` | Suspend, reboot, and power off actions. |
+| systemd or elogind | `loginctl` is preferred for suspend, reboot, power off, and current-session logout; `systemctl` is a fallback for power actions. |
 
 ## Installation
 

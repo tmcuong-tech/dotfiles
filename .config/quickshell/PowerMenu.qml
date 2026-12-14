@@ -54,10 +54,10 @@ PanelWindow {
             Repeater {
                 model: [
                     { icon: "\uF023", label: "Lock",     color: Theme.blue,   cmd: ["qs", "ipc", "call", "lock", "activate"] },
-                    { icon: "\uF186", label: "Suspend",  color: Theme.mauve,  cmd: ["systemctl", "suspend"] },
-                    { icon: "\uF2F1", label: "Reboot",   color: Theme.peach,  cmd: ["systemctl", "reboot"] },
-                    { icon: "\uF011", label: "Shutdown", color: Theme.red,    cmd: ["systemctl", "poweroff"] },
-                    { icon: "\uF08B", label: "Logout",   color: Theme.yellow, cmd: ["sh", "-c", "if [ -n \"$NIRI_SOCKET\" ]; then niri msg action quit; elif [ -n \"$HYPRLAND_INSTANCE_SIGNATURE\" ]; then hyprctl dispatch exit; elif [ -n \"$SWAYSOCK\" ]; then swaymsg exit; else loginctl terminate-user \"$USER\"; fi"] }
+                    { icon: "\uF186", label: "Suspend",  color: Theme.mauve,  cmd: ["sh", Quickshell.shellPath("bin/session-action"), "suspend"] },
+                    { icon: "\uF2F1", label: "Reboot",   color: Theme.peach,  cmd: ["sh", Quickshell.shellPath("bin/session-action"), "reboot"] },
+                    { icon: "\uF011", label: "Shutdown", color: Theme.red,    cmd: ["sh", Quickshell.shellPath("bin/session-action"), "poweroff"] },
+                    { icon: "\uF08B", label: "Logout",   color: Theme.yellow, cmd: ["sh", Quickshell.shellPath("bin/session-action"), "logout"] }
                 ]
 
                 delegate: Rectangle {

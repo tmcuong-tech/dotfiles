@@ -1,0 +1,44 @@
+#!/bin/sh
+set -u
+
+preferred=${1:-}
+shift || true
+[ "$#" -gt 0 ] || {
+    echo "usage: open-terminal <preferred-terminal> <command> [args...]" >&2
+    exit 2
+}
+
+launch() {
+    terminal=$1
+    shift
+    [ -n "$terminal" ] || return 1
+    command -v "$terminal" >/dev/null 2>&1 || return 1
+
+    case ${terminal##*/} in
+        kitty)
+            exec "$terminal" "$@"
+            ;;
+        wezterm)
+            exec "$terminal" start -- "$@"
+            ;;
+        gnome-terminal)
+            exec "$terminal" -- "$@"
+            ;;
+        *)
+            exec "$terminal" -e "$@"
+            ;;
+    esac
+}
+
+if [ -n "${TERMINAL:-}" ] && [ "$TERMINAL" != "$preferred" ]; then
+    launch "$TERMINAL" "$@"
+fi
+launch "$preferred" "$@"
+for terminal in kitty foot alacritty wezterm ghostty konsole gnome-terminal xterm; do
+    [ "$terminal" = "$preferred" ] && continue
+    [ "$terminal" = "${TERMINAL:-}" ] && continue
+    launch "$terminal" "$@"
+done
+
+echo "open-terminal: no supported terminal emulator is installed" >&2
+exit 127

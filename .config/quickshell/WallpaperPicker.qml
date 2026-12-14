@@ -113,7 +113,7 @@ PanelWindow {
         }
     }
 
-    // Pick the first usable wallpaper directory on this machine.
+    
     Process {
         id: dirProc
         command: ["sh", "-c",

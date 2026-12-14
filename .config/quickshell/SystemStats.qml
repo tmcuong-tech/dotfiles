@@ -34,6 +34,12 @@ Scope {
     property bool netConnected: false
     property string netKind: ""
     property string netIp: ""
+    property real netUploadBps: 0
+    property real netDownloadBps: 0
+    property string prevNetIface: ""
+    property real prevNetTxBytes: 0
+    property real prevNetRxBytes: 0
+    property real prevNetSampleTime: 0
 
     // ----- Bluetooth -----
     property bool btPowered: false
@@ -92,6 +98,13 @@ Scope {
         return (bytes / 1073741824).toFixed(2)
     }
 
+    function formatNetworkRate(bytesPerSecond) {
+        const bitsPerSecond = Math.max(0, bytesPerSecond * 8)
+        return bitsPerSecond >= 1000000
+            ? (bitsPerSecond / 1000000).toFixed(1) + " Mbps"
+            : Math.round(bitsPerSecond / 1000) + " Kbps"
+    }
+
     function updateCpu(cpu) {
         if (!cpu || typeof cpu.idle !== "number" || typeof cpu.total !== "number") return
 
@@ -122,9 +135,28 @@ Scope {
 
     function updateNetwork(net) {
         const kind = net && net.kind ? String(net.kind).trim() : ""
+        const iface = net && net.iface ? String(net.iface).trim() : ""
+        const rxBytes = Number(net && net.rx) || 0
+        const txBytes = Number(net && net.tx) || 0
+        const now = Date.now()
         netKind = kind
         netConnected = kind === "wifi" || kind === "ethernet"
         netIp = net && net.ip ? String(net.ip).trim() : ""
+
+        if (netConnected && iface && iface === prevNetIface && now > prevNetSampleTime
+                && rxBytes >= prevNetRxBytes && txBytes >= prevNetTxBytes) {
+            const elapsed = (now - prevNetSampleTime) / 1000
+            netDownloadBps = (rxBytes - prevNetRxBytes) / elapsed
+            netUploadBps = (txBytes - prevNetTxBytes) / elapsed
+        } else {
+            netDownloadBps = 0
+            netUploadBps = 0
+        }
+
+        prevNetIface = netConnected ? iface : ""
+        prevNetRxBytes = rxBytes
+        prevNetTxBytes = txBytes
+        prevNetSampleTime = now
     }
 
     function updateBluetooth(bt) {
@@ -149,12 +181,11 @@ Scope {
         }
     }
 
-    function runInTerminal(cmd) {
-        const script =
-            "for t in \"$TERMINAL\" " + Theme.terminal + " kitty foot alacritty wezterm ghostty konsole gnome-terminal xterm; do " +
-            "  [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 && exec \"$t\" -e " + cmd + "; " +
-            "done"
-        Quickshell.execDetached(["sh", "-c", script])
+    function runInTerminal(args) {
+        const command = ["sh", Quickshell.shellPath("bin/open-terminal"), Theme.terminal]
+        for (const arg of args)
+            command.push(arg)
+        Quickshell.execDetached(command)
     }
 
     function focusWorkspace(idx) {
@@ -162,7 +193,11 @@ Scope {
     }
 
     function openSystemMonitor() {
-        runInTerminal("sh -c 'for m in " + Theme.systemMonitor + " btop htop top; do command -v \"$m\" >/dev/null 2>&1 && exec \"$m\"; done'")
+        runInTerminal([
+            "sh", "-c",
+            "for m do command -v \"$m\" >/dev/null 2>&1 && exec \"$m\"; done; printf '%s\\n' 'No system monitor is installed' >&2; exit 127",
+            "sh", Theme.systemMonitor, "btop", "htop", "top"
+        ])
     }
 
     function adjustBrightness(deltaPct) {
@@ -192,10 +227,12 @@ Scope {
         const script =
             "if command -v networkmanager_dmenu >/dev/null 2>&1; then exec networkmanager_dmenu; fi; " +
             "if command -v nm-connection-editor >/dev/null 2>&1; then exec nm-connection-editor; fi; " +
-            "for t in \"$TERMINAL\" " + Theme.terminal + " kitty foot alacritty wezterm ghostty konsole gnome-terminal xterm; do " +
-            "  [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 && exec \"$t\" -e nmtui; " +
-            "done"
-        Quickshell.execDetached(["sh", "-c", script])
+            "if command -v nmtui >/dev/null 2>&1; then exec sh \"$2\" \"$1\" nmtui; fi; " +
+            "printf '%s\\n' 'No network settings app or nmtui is installed' >&2; exit 127"
+        Quickshell.execDetached([
+            "sh", "-c", script, "sh", Theme.terminal,
+            Quickshell.shellPath("bin/open-terminal")
+        ])
     }
 
     function openBluetoothManager() {
