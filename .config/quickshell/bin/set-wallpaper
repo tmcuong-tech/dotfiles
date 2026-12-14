@@ -17,8 +17,8 @@ esac
 
 cache_dir=${XDG_CACHE_HOME:-$HOME/.cache}
 overview=$cache_dir/overview_wallpaper.png
+swaybg_pid_file=$cache_dir/quickshell-swaybg.pid
 mkdir -p "$cache_dir"
-printf '%s' "$p" > "$cache_dir/current_wallpaper"
 
 wait_for_daemon() {
     i=0
@@ -61,7 +61,11 @@ apply() {
     return 1
 }
 
-apply "$p" || echo "set-wallpaper: could not apply $p (no wallpaper daemon?)" >&2
+apply "$p" || {
+    echo "set-wallpaper: could not apply $p (no wallpaper daemon?)" >&2
+    exit 1
+}
+printf '%s' "$p" > "$cache_dir/current_wallpaper"
 
 # Blurred overview used as the niri overview backdrop.
 if command -v magick >/dev/null 2>&1; then
@@ -76,7 +80,19 @@ fi
 
 # Restart swaybg so the backdrop uses the new overview image.
 if command -v swaybg >/dev/null 2>&1; then
-    pkill -x swaybg >/dev/null 2>&1 || true
+    if [ -f "$swaybg_pid_file" ]; then
+        read -r swaybg_pid < "$swaybg_pid_file" || swaybg_pid=
+        case $swaybg_pid in
+            ''|*[!0-9]*) ;;
+            *)
+                if kill -0 "$swaybg_pid" 2>/dev/null \
+                    && [ "$(ps -p "$swaybg_pid" -o comm= 2>/dev/null | tr -d '[:space:]')" = swaybg ]; then
+                    kill "$swaybg_pid" 2>/dev/null || true
+                fi
+                ;;
+        esac
+    fi
     sleep 0.05
     swaybg -i "$overview" -m fill >/dev/null 2>&1 &
+    printf '%s\n' "$!" > "$swaybg_pid_file"
 fi

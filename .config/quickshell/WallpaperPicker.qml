@@ -21,8 +21,8 @@ PanelWindow {
     readonly property string homeDir: Quickshell.env("HOME") || ""
     property string wallDir: homeDir + "/Pictures/Wallpapers"
     readonly property string setterScript: Quickshell.shellPath("bin/set-wallpaper")
-    readonly property var extensions: ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"]
-    readonly property var nameFilters: extensions.map(ext => "*." + ext)
+    readonly property var extensions: ["jpg", "jpeg", "png", "webp"]
+    readonly property var nameFilters: extensions.map(ext => "*." + toCaseInsensitiveGlob(ext))
 
     function close() { isOpen = false }
 
@@ -61,7 +61,7 @@ PanelWindow {
             folderModel.nameFilters = root.nameFilters
         } else {
             const pattern = "*" + toCaseInsensitiveGlob(t) + "*."
-            folderModel.nameFilters = root.extensions.map(ext => pattern + ext)
+            folderModel.nameFilters = root.extensions.map(ext => pattern + root.toCaseInsensitiveGlob(ext))
         }
         // Start from the first result whenever the search changes.
         grid.currentIndex = 0

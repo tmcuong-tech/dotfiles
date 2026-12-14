@@ -108,7 +108,7 @@ PanelWindow {
                     interval: notifDelegate.modelData.expireTimeout > 0
                         ? notifDelegate.modelData.expireTimeout
                         : 6000
-                    running: !notifMouse.containsMouse
+                    running: !notifMouse.containsMouse && notifDelegate.modelData.expireTimeout !== 0
                     repeat: false
                     onTriggered: notifDelegate.modelData.dismiss()
                 }

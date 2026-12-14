@@ -46,8 +46,7 @@ QtObject {
         return "\uF028"
     }
 
-    function iconForBattery(pct, charging) {
-        if (charging) return "\uF0E7"
+    function iconForBattery(pct) {
         if (pct >= 90) return "\uF240"
         if (pct >= 70) return "\uF241"
         if (pct >= 50) return "\uF242"

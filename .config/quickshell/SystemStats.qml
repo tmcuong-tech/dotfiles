@@ -50,6 +50,7 @@ Scope {
     readonly property bool hasBattery: UPower.displayDevice && UPower.displayDevice.isLaptopBattery
     readonly property int batteryPct: hasBattery ? Math.round(UPower.displayDevice.percentage * 100) : 0
     readonly property bool batteryCharging: hasBattery && UPower.displayDevice.state === UPowerDeviceState.Charging
+    readonly property bool batteryOnExternalPower: hasBattery && !UPower.onBattery
 
     // ----- Helpers -----
     function clampPct(v) {

@@ -224,12 +224,28 @@ PanelWindow {
                 id: netPill
                 onClicked: stats.openNetworkSettings()
                 content: [
-                    Text {
-                        text: stats.netConnected ? (stats.netKind === "ethernet" ? "\uF796" : "\uF1EB") : "\uF071"
-                        color: stats.netConnected ? Theme.blue : Theme.red
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.iconSize
-                        font.bold: true
+                    Item {
+                        width: 18
+                        height: 18
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: stats.netConnected && stats.netKind === "ethernet" ? "\uF796" : "\uF1EB"
+                            color: stats.netConnected ? Theme.blue : Theme.overlay
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.iconSize
+                            font.bold: true
+                        }
+
+                        Rectangle {
+                            visible: !stats.netConnected
+                            width: 17
+                            height: 2
+                            radius: 1
+                            anchors.centerIn: parent
+                            rotation: 45
+                            color: Theme.overlay
+                        }
                     }
                 ]
 
@@ -248,12 +264,28 @@ PanelWindow {
                 visible: stats.hasBt
                 onClicked: stats.openBluetoothManager()
                 content: [
-                    Text {
-                        text: "\uF294"
-                        color: stats.btPowered ? Theme.sapphire : Theme.overlay
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.iconSize
-                        font.bold: true
+                    Item {
+                        width: 18
+                        height: 18
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: "\uF294"
+                            color: stats.btPowered ? Theme.sapphire : Theme.overlay
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.iconSize
+                            font.bold: true
+                        }
+
+                        Rectangle {
+                            visible: !stats.btPowered
+                            width: 17
+                            height: 2
+                            radius: 1
+                            anchors.centerIn: parent
+                            rotation: 45
+                            color: Theme.overlay
+                        }
                     }
                 ]
 
@@ -271,12 +303,50 @@ PanelWindow {
                 id: batPill
                 visible: stats.hasBattery
                 content: [
-                    Text {
-                        text: Theme.iconForBattery(stats.batteryPct, stats.batteryCharging) + "  " + stats.batteryPct + "%"
-                        color: Theme.yellow
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSize
-                        font.bold: true
+                    Row {
+                        spacing: 4
+
+                        Item {
+                            width: 20
+                            height: 20
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: Theme.iconForBattery(stats.batteryPct)
+                                color: Theme.yellow
+                                font.family: Theme.fontFamily
+                                font.pixelSize: Theme.iconSize
+                                font.bold: true
+                            }
+
+                            Rectangle {
+                                visible: stats.batteryCharging || stats.batteryOnExternalPower
+                                z: 1
+                                width: 10
+                                height: 10
+                                radius: 5
+                                anchors.right: parent.right
+                                anchors.top: parent.top
+                                color: Theme.bgSolid
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "\uF0E7"
+                                    color: Theme.green
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 8
+                                    font.bold: true
+                                }
+                            }
+                        }
+
+                        Text {
+                            text: stats.batteryPct + "%"
+                            color: Theme.yellow
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontSize
+                            font.bold: true
+                        }
                     }
                 ]
 
@@ -285,7 +355,9 @@ PanelWindow {
                     visible: batPill.hovered && stats.hasBattery
                     title: "Battery"
                     value: stats.batteryPct + "%"
-                    detail: stats.batteryCharging ? "Charging" : "Discharging"
+                    detail: stats.batteryCharging
+                        ? "Charging"
+                        : (stats.batteryOnExternalPower ? "Connected to power" : "Discharging")
                     accent: Theme.yellow
                     progress: stats.batteryPct / 100
                 }
@@ -306,8 +378,6 @@ PanelWindow {
         }
     }
 
-    // Center: clock. Anchored to the bar itself so it stays exactly in the
-    // middle of the screen no matter how wide the left/right groups are.
     Pill {
         id: clockPill
         anchors.horizontalCenter: parent.horizontalCenter
