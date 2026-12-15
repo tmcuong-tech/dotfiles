@@ -120,7 +120,7 @@ Restart Zed if it was open while copying. Verify the font is installed and that 
 | --- | --- |
 | Theme | Gruvbox Dark for both dark and light modes |
 | UI/editor/terminal font | JetBrainsMono Nerd Font, 13 px |
-| Editor | Vim mode, 2-space tabs, relative line numbers, no soft wrapping |
+| Editor | Vim mode, 2-space tabs globally and for C++, Python, Java, Rust, Shell Script, JSON, SQL, TOML, Lua, CSS, and QML; relative line numbers; no soft wrapping |
 | Saving | Format on save; autosave when focus changes |
 | Cursor | Non-blinking block cursor with cursor animation |
 | UI | Left project panel with Git status; transparent backgrounds with experimental theme overrides |
@@ -196,7 +196,21 @@ These bindings are defined in `keymap.json`. Sequences are entered in order; for
 
 ## Notes
 
-- Language servers, formatters, and language-specific tooling are not bundled in this configuration. Install or enable the relevant Zed extensions and development tools separately for each language.
+- Language support and LSP setup:
+
+    | Language | Zed support / language server | Additional setup |
+    | --- | --- | --- |
+    | C++ | Built in; `clangd` | Install a C++ toolchain. CMake projects should export `compile_commands.json` for accurate diagnostics. |
+    | Python | Built in; BasedPyright and Ruff | Install Python and use the project's virtual environment so dependencies can be resolved. |
+    | Java | Java extension; JDTLS | Install a JDK. Open the project root containing `pom.xml` or `build.gradle`. |
+    | Rust | Built in; `rust-analyzer` | Install Rust with `rustup` and open the directory containing `Cargo.toml`. |
+    | Shell Script | Built-in shell support; Bash language server | Install `shellcheck` for Bash diagnostics. `shfmt` is optional for formatting. |
+    | JSON | Built in; JSON language server | Add a schema in project files or Zed settings when automatic schema detection is insufficient. |
+    | Lua | Lua extension; LuaLS | Project-specific settings can go in `.luarc.json`. |
+    | QML (Quickshell) | QML extension; `qmlls` | Install Qt's QML language server and ensure `qmlls` is on `PATH`. A project `.qmlls.ini` can point to its build directory. |
+
+    Zed manages many built-in language servers automatically. Install Java, Lua, and QML extensions from `zed: extensions`; install external compilers, runtimes, and tools separately. This configuration does not select or override language servers in `settings.json`.
+- Theme files in `themes/` are local theme definitions. The selected theme is **Gruvbox Dark**; upstream repository star counts apply to the source project or extension, not these local JSON files, and can change over time.
 - Transparent backgrounds and blur depend on Zed's experimental theme override and the host window/compositor environment. If the editor looks unreadable or transparency is unsupported, remove the `experimental.theme_overrides` block in `settings.json`.
 - Zed keybindings are context-aware. The Vim normal-mode shortcuts above will not run in insert mode, and the `Ctrl+h/j/k/l` pane navigation applies in the workspace.
 - The keymap contains both `Space w d` and `Space b d` aliases for closing the active item, and both `Space w o` and `Space b o` aliases for closing other items.
@@ -207,4 +221,7 @@ These bindings are defined in `keymap.json`. Sequences are entered in order; for
 - [Zed on Linux](https://zed.dev/docs/linux)
 - [Zed on Windows](https://zed.dev/docs/windows)
 - [Zed key bindings](https://zed.dev/docs/key-bindings)
+- [Zed language configuration](https://zed.dev/docs/configuring-languages)
+- [Zed language support](https://zed.dev/docs/languages)
+- [QML extension for Zed](https://github.com/lkroll/zed-qml)
 - [Nerd Fonts releases](https://github.com/ryanoasis/nerd-fonts/releases)
