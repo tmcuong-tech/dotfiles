@@ -48,7 +48,17 @@ read_mem() {
 
 read_brightness() {
     if command -v brightnessctl >/dev/null 2>&1; then
-        val=$(brightnessctl -m 2>/dev/null | awk -F, 'NR == 1 { gsub("%", "", $5); if ($5 ~ /^[0-9]+(\.[0-9]+)?$/) printf "%.0f", $5 }')
+        val=$(brightnessctl -m 2>/dev/null | awk -F, 'NR == 1 {
+            for (i = 1; i <= NF; i++) {
+                pct = $i
+                gsub("%", "", pct)
+                gsub("[[:space:]]", "", pct)
+                if ($i ~ /%/ && pct ~ /^[0-9]+([.][0-9]+)?$/) {
+                    printf "%.0f", pct
+                    exit
+                }
+            }
+        }')
         if [ -n "$val" ]; then
             printf '%s' "$val"
             return

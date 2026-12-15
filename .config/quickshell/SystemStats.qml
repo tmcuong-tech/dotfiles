@@ -198,11 +198,23 @@ Scope {
     }
 
     function adjustBrightness(deltaPct) {
-        const step = deltaPct >= 0
-            ? ("+" + Math.abs(deltaPct) + "%")
-            : (Math.abs(deltaPct) + "%-")
-        Quickshell.execDetached(["sh", "-c", "command -v brightnessctl >/dev/null 2>&1 && brightnessctl set " + step])
+        if (brightnessPct >= 0) {
+            brightnessPct = Math.max(20, clampPct(brightnessPct + deltaPct))
+        }
+
+        const delta = Math.abs(deltaPct)
+        const isDecrease = deltaPct < 0
+        const script =
+            "command -v brightnessctl >/dev/null 2>&1 || exit 0; " +
+            "current=$(brightnessctl -m 2>/dev/null | awk -F, 'NR==1 { for (i=1;i<=NF;i++) { pct=$i; gsub(/%/, \"\", pct); gsub(/[[:space:]]/, \"\", pct); if ($i ~ /%/ && pct ~ /^[0-9]+([.][0-9]+)?$/) { printf \"%.0f\", pct; exit } } }'); " +
+            "[ -n \"$current\" ] || exit 0; " +
+            (isDecrease
+                ? "target=$((current - " + delta + ")); [ \"$target\" -lt 20 ] && target=20; brightnessctl set \"$target\%\""
+                : "target=$((current + " + delta + ")); [ \"$target\" -gt 100 ] && target=100; brightnessctl set \"$target\%\"")
+
+        Quickshell.execDetached(["sh", "-c", script])
         briRefreshTimer.restart()
+        briRetryTimer.restart()
     }
 
     function openAudioMixer() {
@@ -269,6 +281,13 @@ Scope {
     Timer {
         id: briRefreshTimer
         interval: 80
+        repeat: false
+        onTriggered: stats.refreshSystem()
+    }
+
+    Timer {
+        id: briRetryTimer
+        interval: 350
         repeat: false
         onTriggered: stats.refreshSystem()
     }

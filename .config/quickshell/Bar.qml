@@ -200,9 +200,32 @@ PanelWindow {
                 onRightClicked: stats.toggleMute()
                 onWheel: (deltaY) => stats.adjustVolume(deltaY > 0 ? 5 : -5)
                 content: [
+                    Item {
+                        width: 18
+                        height: 18
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: Theme.iconForVolume(stats.volumePct, stats.muted, stats.usingHeadphones)
+                            color: (stats.muted || stats.volumePct <= 0) ? Theme.overlay : Theme.green
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.iconSize
+                            font.bold: true
+                        }
+
+                        Rectangle {
+                            visible: stats.muted || stats.volumePct <= 0
+                            width: 17
+                            height: 2
+                            radius: 1
+                            anchors.centerIn: parent
+                            rotation: 45
+                            color: Theme.overlay
+                        }
+                    },
                     Text {
-                        text: Theme.iconForVolume(stats.volumePct, stats.muted, stats.usingHeadphones) + "  " + (stats.muted ? "muted" : (stats.volumePct + "%"))
-                        color: Theme.green
+                        text: stats.muted ? "muted" : (stats.volumePct + "%")
+                        color: (stats.muted || stats.volumePct <= 0) ? Theme.overlay : Theme.green
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSize
                         font.bold: true
