@@ -43,6 +43,7 @@
   "autosave": "on_focus_change",
 
   "languages": {
+    "C": { "tab_size": 2 },
     "C++": { "tab_size": 2 },
     "Python": { "tab_size": 2 },
     "Java": { "tab_size": 2 },
@@ -53,6 +54,7 @@
     "TOML": { "tab_size": 2 },
     "Lua": { "tab_size": 2 },
     "CSS": { "tab_size": 2 },
+    "YAML": { "tab_size": 2 },
     "QML": { "tab_size": 2 }
   },
 
@@ -76,5 +78,20 @@
   "telemetry": {
     "diagnostics": false,
     "metrics": false
+  },
+  "auto_install_extensions": {
+    "c": true,
+    "cpp": true,
+    "python": true,
+    "java": true,
+    "rust": true,
+    "shell": true,
+    "json": true,
+    "lua": true,
+    "qml": true,
+    "css": true,
+    "toml": true,
+    "yaml": true,
+    "sql": true
   }
 }
