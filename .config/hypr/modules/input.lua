@@ -11,7 +11,7 @@ hl.config({
 		sensitivity = 0, -- Range: -1.0 to 1.0; 0 keeps the default.
 
 		touchpad = {
-			natural_scroll = false,
+			natural_scroll = true,
 		},
 	},
 })

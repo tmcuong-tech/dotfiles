@@ -144,8 +144,8 @@ PanelWindow {
 
     Rectangle {
         id: panel
-        width: Math.min(860, parent.width - 60)
-        height: Math.min(620, parent.height - 80)
+        width: Math.max(1, Math.min(860, parent.width - 60))
+        height: Math.max(1, Math.min(620, parent.height - 80))
         anchors.centerIn: parent
         radius: Theme.radius + 4
         color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.96)
@@ -234,7 +234,7 @@ PanelWindow {
             GridView {
                 id: grid
                 width: parent.width
-                height: parent.height - searchInput.height - (grid.count === 0 ? 30 : 0) - parent.spacing
+                height: Math.max(1, parent.height - searchInput.height - (grid.count === 0 ? 30 : 0) - parent.spacing)
                 cellWidth: Math.floor(width / 3)
                 cellHeight: 170
                 clip: true

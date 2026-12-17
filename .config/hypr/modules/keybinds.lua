@@ -31,9 +31,18 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(
 	mainMod .. " + M",
-	hl.dsp.exec_cmd("if command -v hyprshutdown >/dev/null 2>&1; then exec hyprshutdown; elif command -v hyprctl >/dev/null 2>&1; then exec hyprctl dispatch 'hl.dsp.exit()'; fi")
+	hl.dsp.exec_cmd(
+		"if command -v hyprshutdown >/dev/null 2>&1; then exec hyprshutdown; elif command -v hyprctl >/dev/null 2>&1; then exec hyprctl dispatch 'hl.dsp.exit()'; fi"
+	)
 )
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("if command -v hyprlock >/dev/null 2>&1; then exec hyprlock --config " .. shellQuote(lockConfig) .. "; else echo 'hyprlock is not installed or not in PATH' >&2; fi"))
+hl.bind(
+	mainMod .. " + L",
+	hl.dsp.exec_cmd(
+		"if command -v hyprlock >/dev/null 2>&1; then exec hyprlock --config "
+			.. shellQuote(lockConfig)
+			.. "; else echo 'hyprlock is not installed or not in PATH' >&2; fi"
+	)
+)
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(shellIpc("wallpaper toggle")))
 hl.bind("CTRL + SPACE", hl.dsp.exec_cmd(shellIpc("launcher toggle")))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(programs.fileManager))
@@ -62,7 +71,12 @@ end
 
 -- Scratchpad
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("mkdir -p ~/Pictures/Screenshots && file=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && geometry=$(slurp) && [ -n \"$geometry\" ] && grim -g \"$geometry\" \"$file\" && wl-copy < \"$file\""))
+hl.bind(
+	mainMod .. " + SHIFT + S",
+	hl.dsp.exec_cmd(
+		'mkdir -p ~/Pictures/Screenshots && file=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && geometry=$(slurp) && [ -n "$geometry" ] && grim -g "$geometry" "$file" && wl-copy < "$file"'
+	)
+)
 
 -- Scroll to change workspaces
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -89,18 +103,28 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 -- Move between adjacent workspaces with left / right arrows
 hl.bind(mainMod .. " + CTRL + left", hl.dsp.focus({ workspace = "-1" }))
+hl.bind(mainMod .. " + CTRL + h", hl.dsp.focus({ workspace = "-1" }))
 hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "+1" }))
+hl.bind(mainMod .. " + CTRL + l", hl.dsp.focus({ workspace = "+1" }))
 
 -- Move the active window to an adjacent workspace
 hl.bind(mainMod .. " + CTRL + SHIFT + left", hl.dsp.window.move({ workspace = "-1" }))
+hl.bind(mainMod .. " + CTRL + SHIFT + h", hl.dsp.window.move({ workspace = "-1" }))
 hl.bind(mainMod .. " + CTRL + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
+hl.bind(mainMod .. " + CTRL + SHIFT + l", hl.dsp.window.move({ workspace = "+1" }))
 
 -- Swap windows with left / right arrows
 hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + h", hl.dsp.window.swap({ direction = "left" }))
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.swap({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.swap({ direction = "right" }))
 
 -- Resize windows with SUPER + ALT + arrow keys
 hl.bind(mainMod .. " + ALT + left", hl.dsp.window.resize({ x = -50, y = 0, relative = true }))
+hl.bind(mainMod .. " + ALT + h", hl.dsp.window.resize({ x = -50, y = 0, relative = true }))
 hl.bind(mainMod .. " + ALT + right", hl.dsp.window.resize({ x = 50, y = 0, relative = true }))
+hl.bind(mainMod .. " + ALT + l", hl.dsp.window.resize({ x = 50, y = 0, relative = true }))
 hl.bind(mainMod .. " + ALT + up", hl.dsp.window.resize({ x = 0, y = -50, relative = true }))
+hl.bind(mainMod .. " + ALT + k", hl.dsp.window.resize({ x = 0, y = -50, relative = true }))
 hl.bind(mainMod .. " + ALT + down", hl.dsp.window.resize({ x = 0, y = 50, relative = true }))
+hl.bind(mainMod .. " + ALT + j", hl.dsp.window.resize({ x = 0, y = 50, relative = true }))

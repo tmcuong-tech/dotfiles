@@ -38,7 +38,6 @@ hypr/
     ├── Pill.qml                 # Reusable clickable bar item
     ├── Tooltip.qml              # Indicator tooltips and calendar
     ├── qmldir                   # Local QML module declaration
-    ├── README.md                # Quickshell-specific notes
     └── bin/
         ├── sys-stats            # CPU, memory, brightness, network, Bluetooth JSON
         ├── workspaces           # Workspace list/focus helper
@@ -211,9 +210,12 @@ The wallpaper helper stores the selected path under `${XDG_CACHE_HOME:-$HOME/.ca
 | `SUPER+SHIFT+1` … `SUPER+SHIFT+0` | Move the focused window to workspaces 1–10 |
 | `SUPER+S` | Toggle the `magic` special workspace |
 | `SUPER+CTRL+Left/Right` | Focus the previous/next workspace |
+| `SUPER+CTRL+H/L` | Focus the previous/next workspace |
 | `SUPER+CTRL+SHIFT+Left/Right` | Move the focused window to the previous/next workspace |
+| `SUPER+CTRL+SHIFT+H/L` | Move the focused window to the previous/next workspace |
 | `SUPER+Left/Right/Up/Down` | Move focus between neighboring windows |
 | `SUPER+SHIFT+Left/Right` | Swap the focused window with its neighbor |
+| `SUPER+SHIFT+H/L` | Swap the focused window with its left/right neighbor |
 | `SUPER+mouse wheel` | Change workspaces |
 | `SUPER+left mouse drag` | Move a window |
 | `SUPER+right mouse drag` | Resize a window |
@@ -224,7 +226,7 @@ The wallpaper helper stores the selected path under `${XDG_CACHE_HOME:-$HOME/.ca
 | Binding | Action |
 | --- | --- |
 | `SUPER+SHIFT+S` | Select a region with `slurp`, capture it with `grim`, and copy it with `wl-copy` |
-| `SUPER+ALT+Left/Right/Up/Down` | Resize the focused window |
+| `SUPER+ALT+Left/Right/Up/Down` or `SUPER+ALT+H/J/K/L` | Resize the focused window |
 | `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` | Raise/lower volume by 5% |
 | `XF86AudioMute` | Toggle output mute |
 | `XF86AudioMicMute` | Toggle microphone mute |

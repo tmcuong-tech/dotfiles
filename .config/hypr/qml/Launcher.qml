@@ -36,8 +36,8 @@ PanelWindow {
 
     Rectangle {
         id: panel
-        width: Math.min(520, parent.width - 40)
-        height: Math.min(480, parent.height - 80)
+        width: Math.max(1, Math.min(520, parent.width - 40))
+        height: Math.max(1, Math.min(480, parent.height - 80))
         anchors.centerIn: parent
         radius: Theme.radius + 4
         color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.96)
@@ -87,7 +87,7 @@ PanelWindow {
             ListView {
                 id: appList
                 width: parent.width
-                height: parent.height - searchBox.height - parent.spacing
+                height: Math.max(1, parent.height - searchBox.height - parent.spacing)
                 clip: true
                 spacing: 4
                 currentIndex: 0
