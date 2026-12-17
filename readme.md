@@ -12,3 +12,4 @@
 * [yazi](.config/yazi)
 * [zed](.config/zed)
 * [hypr](.config/hypr)
+* [alacritty](.config/alacritty)
