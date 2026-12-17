@@ -1,7 +1,6 @@
-
 [user]
-  name = yourName
-	email = yourEmail
+	name = YourName
+	email = YourEmail
 	signingkey = ~/.ssh/id_ed25519.pub
 
 [gpg]
