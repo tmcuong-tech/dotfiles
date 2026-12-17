@@ -1,7 +1,7 @@
 hl.config({
 	misc = {
-		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the default wallpaper.
-		disable_hyprland_logo = false, -- Set to true to disable the logo / random wallpaper.
+		force_default_wallpaper = 0, -- Do not show Hyprland's default wallpaper.
+		disable_hyprland_logo = true, -- Do not show the logo / random wallpaper.
 	},
 })
 

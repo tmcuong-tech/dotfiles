@@ -177,7 +177,7 @@ Install the equivalent packages from the distribution's repositories. Package na
    disown
    ```
 
-The wallpaper helper stores the selected path under `${XDG_CACHE_HOME:-$HOME/.cache}/current_wallpaper`. On Niri it also writes `overview_wallpaper.png` and starts `swaybg` if available.
+The wallpaper helper stores the selected path under `${XDG_CACHE_HOME:-$HOME/.cache}/current_wallpaper`. Hyprland reapplies that saved wallpaper at startup. On Niri the helper also writes `overview_wallpaper.png` and starts `swaybg` if available.
 
 ## Keybindings
 
