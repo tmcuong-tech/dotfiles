@@ -5,7 +5,11 @@ return {
 		priority = 1000,
 		opts = {
 			contrast = "hard", -- "hard", "soft" or empty string
-			transparent_mode = false,
+			transparent_mode = true,
+			overrides = {
+				NormalFloat = { bg = "NONE" },
+				FloatBorder = { bg = "NONE" },
+			},
 		},
 	},
 
@@ -15,7 +19,10 @@ return {
 		priority = 1000,
 		opts = {
 			style = "darker", -- "dark", "darker", "cool", "deep", "warm", "warmer"
-			transparent = false,
+			transparent = true,
+			lualine = {
+				transparent = true,
+			},
 		},
 	},
 
@@ -26,7 +33,10 @@ return {
 		priority = 1000,
 		opts = {
 			flavour = "mocha", -- "latte", "frappe", "macchiato", "mocha"
-			transparent_background = false,
+			transparent_background = true,
+			float = {
+				transparent = true,
+			},
 		},
 	},
 
@@ -36,7 +46,11 @@ return {
 		priority = 1000,
 		opts = {
 			style = "night", -- "storm", "moon", "night", "day"
-			transparent = false,
+			transparent = true,
+			styles = {
+				sidebars = "transparent",
+				floats = "transparent",
+			},
 		},
 	},
 
