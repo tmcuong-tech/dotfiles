@@ -124,7 +124,7 @@ With multiple monitors, the Quickshell display settings determine whether worksp
 | `SUPER + A` | Control centre |
 | `SUPER + Tab` | Workspace overview |
 | `SUPER + ,` | Settings |
-| `SUPER + T` / `SUPER + SHIFT + T` | Appearance / palette |
+| `SUPER + W` / `SUPER + SHIFT + T` | Appearance / palette |
 | `SUPER + U` | System statistics |
 | `SUPER + SHIFT + P` | Pet |
 | `SUPER + G` / `SUPER + SHIFT + G` | Games / toggle game mode |
