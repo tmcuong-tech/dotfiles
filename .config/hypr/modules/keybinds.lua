@@ -138,6 +138,20 @@ bind(mainMod .. " + right", hl.dsp.focus({ direction = "r" }), { description = "
 bind(mainMod .. " + up",    hl.dsp.focus({ direction = "u" }), { description = "Windows · Focus the window up" })
 bind(mainMod .. " + down",  hl.dsp.focus({ direction = "d" }), { description = "Windows · Focus the window down" })
 
+-- · resize the focused window; arrows and HJKL use the same direction.
+local function resize(dx, dy)
+    return hl.dsp.window.resize({ x = dx, y = dy, relative = true })
+end
+
+bind(mainMod .. " + ALT + left",  resize(-40, 0), { repeating = true, description = "Windows · Resize left" })
+bind(mainMod .. " + ALT + right", resize(40, 0),  { repeating = true, description = "Windows · Resize right" })
+bind(mainMod .. " + ALT + up",    resize(0, -40), { repeating = true, description = "Windows · Resize up" })
+bind(mainMod .. " + ALT + down",  resize(0, 40),  { repeating = true, description = "Windows · Resize down" })
+bind(mainMod .. " + ALT + H",     resize(-40, 0), { repeating = true, description = "Windows · Resize left (H)" })
+bind(mainMod .. " + ALT + L",     resize(40, 0),  { repeating = true, description = "Windows · Resize right (L)" })
+bind(mainMod .. " + ALT + K",     resize(0, -40), { repeating = true, description = "Windows · Resize up (K)" })
+bind(mainMod .. " + ALT + J",     resize(0, 40),  { repeating = true, description = "Windows · Resize down (J)" })
+
 -- · cycle windows
 bind("ALT + Tab",         hl.dsp.window.cycle_next(),                 { repeating = true, description = "Windows · Next window" })
 bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }), { repeating = true, description = "Windows · Previous window" })
@@ -340,8 +354,8 @@ local function trade_workspace(direction)
     end
 end
 
-bind(mainMod .. " + ALT + left",          hl.dsp.window.move({ monitor = "l" }), { description = "Screens · Send the window to the screen left" })
-bind(mainMod .. " + ALT + right",         hl.dsp.window.move({ monitor = "r" }), { description = "Screens · Send the window to the screen right" })
+bind(mainMod .. " + ALT + CTRL + left",   hl.dsp.window.move({ monitor = "l" }), { description = "Screens · Send the window to the screen left" })
+bind(mainMod .. " + ALT + CTRL + right",  hl.dsp.window.move({ monitor = "r" }), { description = "Screens · Send the window to the screen right" })
 bind(mainMod .. " + ALT + SHIFT + left",  trade_workspace("l"), { description = "Screens · Take the workspace to the screen left" })
 bind(mainMod .. " + ALT + SHIFT + right", trade_workspace("r"), { description = "Screens · Take the workspace to the screen right" })
 

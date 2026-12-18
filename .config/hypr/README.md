@@ -91,6 +91,7 @@ The shell owns notification handling, so this config does not start a separate n
 | `SUPER + J` | Flip the dwindle split or cycle master orientation |
 | `SUPER + SHIFT + L` | Cycle layout (Quickshell) |
 | `SUPER + Arrow` | Focus the window in that direction |
+| `SUPER + ALT + Arrow` or `SUPER + ALT + H/J/K/L` | Resize the focused window |
 | `SUPER + SHIFT + Arrow` | Move the focused window in that direction |
 | `ALT + Tab` / `ALT + SHIFT + Tab` | Next / previous window |
 | `SUPER + left mouse button` drag | Move window |
@@ -109,7 +110,7 @@ The shell owns notification handling, so this config does not start a separate n
 | `SUPER + mouse wheel` | Cycle workspaces |
 | `SUPER + Z` | Show or hide scratchpad |
 | `SUPER + SHIFT + Z` | Send focused window to/from scratchpad |
-| `SUPER + ALT + Left/Right` | Send focused window to the screen on that side |
+| `SUPER + ALT + CTRL + Left/Right` | Send focused window to the screen on that side |
 | `SUPER + ALT + SHIFT + Left/Right` | Take the workspace to the screen on that side |
 
 With multiple monitors, the Quickshell display settings determine whether workspaces are shared or each screen has its own set of ten.
