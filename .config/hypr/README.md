@@ -1,273 +1,172 @@
-# Hyprland and Quickshell Dotfiles
+# Hyprland Configuration
 
-This directory contains a Hyprland configuration written in Lua and a Quickshell desktop bar. The main Hyprland entry point is `hyprland.lua`; this setup does not use `hyprland.conf`.
+Personal Hyprland configuration written for **Hyprland 0.55 or newer**, which uses the Lua configuration API. The examples below target Arch Linux and use `pacman`.
 
-The Hyprland modules and keybindings require Hyprland 0.55 or newer with Lua configuration support. The shell's workspace helper also supports Niri and Sway, but the compositor configuration and keymaps in this directory are for Hyprland.
+This repository contains the compositor configuration. It expects a separate **Quickshell desktop shell** to provide the bar, launcher, settings, notifications, and other shell features. The Quickshell source and its setup scripts are not included in this directory.
 
-## Directory Layout
+## Directory structure
 
 ```text
-hypr/
-├── hyprland.lua                 # Hyprland Lua entry point and module load order
-├── README.md                    # This guide
-├── modules/
-│   ├── animations.lua           # Animation curves and transitions
-│   ├── appearance.lua           # Gaps, borders, shadows, blur, opacity
-│   ├── autostart.lua            # Starts Quickshell at Hyprland startup
-│   ├── env.lua                  # PATH and cursor environment variables
-│   ├── hyprlock.conf            # Active Hyprlock screen layout
-│   ├── hyprlock.lua             # Legacy Hyprlock command generator
-│   ├── input.lua                # Keyboard/touchpad settings and gesture
-│   ├── keybinds.lua             # Keyboard, mouse, audio, and media bindings
-│   ├── layouts.lua              # Dwindle, master, and scrolling layout options
-│   ├── monitors.lua             # Preferred modes and automatic monitor layout
-│   ├── misc.lua                 # Miscellaneous Hyprland options
-│   ├── permissions.lua          # Optional Hyprland permission rules
-│   ├── programs.lua             # Terminal, file manager, and app-menu fallbacks
-│   ├── rules.lua                # Window rules
-│   └── theme.lua                # Hyprland border colors
-└── qml/
-    ├── shell.qml                # Quickshell root and IPC handlers
-    ├── Bar.qml                  # Top bar, workspace buttons, and indicators
-    ├── Launcher.qml             # Desktop application launcher
-    ├── Notifications.qml        # Notification server and notification cards
-    ├── PowerMenu.qml            # Lock, suspend, reboot, shutdown, logout
-    ├── WallpaperPicker.qml      # Wallpaper browser and picker
-    ├── SystemStats.qml          # Workspace actions and system indicators
-    ├── Theme.qml                # Shell colors, launch helpers, and icons
-    ├── Pill.qml                 # Reusable clickable bar item
-    ├── Tooltip.qml              # Indicator tooltips and calendar
-    ├── qmldir                   # Local QML module declaration
-    └── bin/
-        ├── sys-stats            # CPU, memory, brightness, network, Bluetooth JSON
-        ├── workspaces           # Workspace list/focus helper
-        └── set-wallpaper        # Wallpaper daemon and cache helper
+~/.config/hypr/
+├── hyprland.lua          # Loads the modules in order
+├── xdph.conf             # XDPH screen-copy options
+├── README.md
+└── modules/
+    ├── animations.lua    # Enables animations; timing comes from Quickshell
+    ├── autostart.lua     # Starts Quickshell and awww; reloads Hyprland plugins
+    ├── env.lua           # Cursor, Qt theme, and capture-folder environment
+    ├── input.lua         # Keyboard, mouse, touchpad, gestures, cursor plugin
+    ├── keybinds.lua      # Window, workspace, media, and Quickshell shortcuts
+    ├── look.lua          # Gaps, layout, opacity, blur, and visual plugins
+    ├── monitors.lua      # Preferred mode and automatic monitor placement
+    ├── programs.lua      # Terminal, file manager, and browser commands
+    └── windowrules.lua   # Window and layer rules
 ```
 
-`modules/hyprlock.conf` is for Hyprlock only. The keybind and power menu use that file directly. `modules/hyprlock.lua` is retained as a legacy helper and is not required by the active keybinds.
+Hyprland loads each module from `hyprland.lua`. After each module, it also loads `~/.config/hypr/custom/<module>.lua` if present. Use this `custom/` directory for personal overrides that should stay separate from the supplied modules.
 
-## Requirements
+## Applications and packages
 
-### Required for this Hyprland setup
+### Required for the configured session
 
-- Linux with a working Wayland session and a GPU driver supported by Hyprland.
-- Hyprland 0.55+ with Lua config support. This directory is loaded as `hyprland.lua`.
-- Quickshell 0.3.0+ with the Wayland, Hyprland IPC, Notifications, PipeWire, and UPower modules. Its Qt installation must include QtQuick Controls, QtQuick Layouts, and `Qt.labs.folderlistmodel`.
-- JetBrainsMono Nerd Font for the bar's icons and typography, and Noto Sans for the lock screen.
-- A session D-Bus, systemd or elogind, and a working PipeWire/WirePlumber audio session.
-- `python` for the Hyprland workspace list helper. `hyprctl` is included with Hyprland.
-- `hyprlock` and the system PAM service named `login` for the lock action.
-- Base tools used by the scripts: `sh`, `awk`, `grep`, `find`, `ip`, `free`, `ps`, `pkill`, `date`, and `xdg-open`.
-- `grim`, `slurp`, and `wl-copy` for the screenshot keybinding.
-- No other notification daemon should own or auto-activate `org.freedesktop.Notifications` while Quickshell's notification server is enabled.
-
-### Arch Linux: core install
-
-Use a full system upgrade before installing or rebuilding Qt applications. Arch does not support partial upgrades.
+Install the compositor, shell, configured terminal and file manager, wallpaper daemon, portal, and audio services:
 
 ```sh
 sudo pacman -Syu
-sudo pacman -S --needed \
-  hyprland hyprlock quickshell \
-  ttf-jetbrains-mono-nerd noto-fonts \
-  pipewire pipewire-audio pipewire-pulse wireplumber \
-  upower python iproute2 procps-ng findutils coreutils gawk grep xdg-utils fontconfig \
-  grim slurp wl-clipboard playerctl
+sudo pacman -S hyprland quickshell kitty nautilus awww \
+  xdg-desktop-portal-hyprland pipewire wireplumber qt6ct xdg-utils hyprcursor
 ```
 
-`quickshell` depends on Qt 6 packages and provides the QML modules used by this shell. Keep Qt and Quickshell upgraded together; the shell may need rebuilding if Qt was upgraded independently.
+The system must have a working PipeWire audio stack. `wpctl` is provided by the PipeWire/WirePlumber setup. Choose a browser and set it as the XDG default; `modules/programs.lua` launches the browser registered with `xdg-settings`.
 
-### Arch Linux: full-feature bar and common applications
+### Optional tools used by shortcuts or window rules
 
-Install the optional tools for the features you want. The following set enables the brightness, network, Bluetooth, audio mixer, wallpaper, and common launcher controls:
+Install these for the corresponding media controls, screenshots, color picker, and image preview:
 
 ```sh
-sudo pacman -S --needed \
-  brightnessctl networkmanager bluez bluez-utils \
-  networkmanager-dmenu nm-connection-editor rofi blueman \
-  pavucontrol btop hyprlauncher kitty dolphin \
-  awww imagemagick swaybg
+sudo pacman -S playerctl hyprshot satty hyprpicker imv
 ```
 
-The keybinding fallback lists below let you install different applications instead of `kitty`, `dolphin`, and `hyprlauncher`. If you do not need wallpaper transitions, omit `awww`; if you do not use Niri's overview wallpaper, omit `swaybg` and `imagemagick`.
+`hyprshutdown` is optional; the exit shortcut falls back to Hyprland's exit dispatcher if it is not installed. The `xdg-desktop-portal-hyprland` portal and a compatible desktop portal setup are needed for screen capture and sharing. The cursor setup also expects a Bibata XCursor theme; `./setup cursors` is the documented way this config fetches it, but that script is provided by the companion project rather than this repository.
 
-On current Arch, `awww` is the packaged successor to `swww` and provides the same `swww` compatibility name. The helper tries `awww` first and `swww` second. Other distributions may still package `swww` under its original name.
+### Hyprland plugins and cursors
 
-### Services
-
-Enable only the services for the networking and hardware stacks you use:
-
-```sh
-sudo systemctl enable --now NetworkManager.service
-sudo systemctl enable --now bluetooth.service
-sudo systemctl enable --now upower.service
-```
-
-Do not enable NetworkManager if another network service manages the machine. PipeWire and WirePlumber are normally started by the user session; check `wpctl status` rather than enabling a second audio stack.
-
-If another notification daemon is installed, disable its user service and remove any compositor autostart entry for it. For example:
-
-```sh
-systemctl --user disable --now mako.service
-```
-
-Use the matching service name for `dunst`, `swaync`, or another notification daemon if present.
-
-### Optional packages by feature
-
-Missing optional packages disable only the feature that uses them.
-
-| Feature | Commands tried by this config | Arch packages |
-| --- | --- | --- |
-| Brightness indicator/control | `brightnessctl`; sysfs fallback for indicator only | `brightnessctl` |
-| Network indicator | `nmcli`, `ip`, sysfs fallback | `networkmanager`, `iproute2` |
-| Network menu | `networkmanager_dmenu`, `nm-connection-editor`, `nmtui` in a terminal | `networkmanager-dmenu`, `nm-connection-editor`, `networkmanager`; `rofi` is an optional menu backend |
-| Bluetooth indicator | `bluetoothctl` | `bluez`, `bluez-utils` |
-| Bluetooth manager | `blueman-manager`, `overskride` | `blueman`; `overskride` if packaged by your distro |
-| Audio mixer | `pavucontrol`, `pwvucontrol`, `helvum` | `pavucontrol`, `helvum`; `pwvucontrol` if packaged by your distro |
-| Wallpaper daemon | `awww`, then `swww` | `awww` on current Arch |
-| Blurred Niri overview background | `magick` or `convert`; display helper `swaybg` | `imagemagick`, `swaybg` |
-| System monitor | `btop`, `htop`, then `top` | `btop`, `htop`; `top` is in `procps-ng` |
-| Terminal for keybind | `$TERMINAL`, then `kitty`, `foot`, `alacritty`, `wezterm`, `ghostty`, `konsole`, `gnome-terminal`, `xterm` | Install one, e.g. `kitty` |
-| File manager for keybind | `$FILE_MANAGER`, then `dolphin`, `thunar`, `nautilus`, `nemo`, `pcmanfm`, `xdg-open` | Install one, e.g. `dolphin` |
-| External app menu (`SUPER+R`) | `$APP_LAUNCHER`, then `hyprlauncher`, `wofi`, `rofi`, `fuzzel` | Install one, e.g. `hyprlauncher` |
-| Media keybindings | `playerctl` | `playerctl` |
-
-The bar's own launcher is implemented in Quickshell and does not need an external launcher. `SUPER+R` uses the external menu fallback above.
-
-### Other distributions
-
-Install the equivalent packages from the distribution's repositories. Package names differ. Ensure the Quickshell package includes the modules listed above, and use a Quickshell build compatible with the installed Qt 6 version. The core runtime commands are `hyprland`, `hyprlock`, `quickshell`, `python3`, `ip`, `grim`, `slurp`, `wl-copy`, and `wpctl`.
+The configuration has optional integration for `hypr-dynamic-cursors` and `hyprglass`. Without the plugins, the rest of the config still loads; shake-to-find and glass effects are unavailable. The Lua modules refer to `./setup plugins` and `./setup cursors`, but those setup commands are **not part of this repository**. Install/build those components using the setup instructions from the companion desktop-shell project, or omit them.
 
 ## Setup
 
-1. Place this directory at `${XDG_CONFIG_HOME:-$HOME/.config}/hypr`. Keep `hyprland.lua` at the directory root and preserve the `modules/` and `qml/` subdirectories.
-2. Ensure the helper scripts are executable:
+1. Install the packages above and make sure the installed Hyprland version is at least 0.55.
+2. Place this repository's files in `~/.config/hypr/`. If replacing an existing config, back it up first.
+3. Set a default browser, for example:
 
    ```sh
-   chmod +x "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/qml/bin/"*
+   xdg-settings set default-web-browser firefox.desktop
    ```
 
-3. Confirm the font is installed:
+   Replace `firefox.desktop` with the desktop-entry ID of your installed browser. To inspect the current value, run `xdg-settings get default-web-browser`.
 
-   ```sh
-   fc-match "JetBrainsMono Nerd Font"
-   fc-match "Noto Sans"
-   ```
+4. Install and configure the companion Quickshell desktop shell. The autostart module runs `qs -d`; many shortcuts call Quickshell globals and need that shell to be running.
+5. Start a Hyprland session from your display manager or a TTY. The main config file is `~/.config/hypr/hyprland.lua`.
+6. Adjust the default apps in `modules/programs.lua`, keyboard layout in `modules/input.lua`, and monitor profile through the shell's display settings or a local custom module.
 
-4. Put wallpapers in `~/Pictures/Wallpapers`. The picker also checks the XDG Pictures directory, `~/Wallpapers`, and `/usr/share/backgrounds`.
-5. Start or reload Hyprland with Lua configuration enabled. Check for config errors from a terminal inside the Hyprland session:
-
-   ```sh
-   hyprctl configerrors
-   ```
-
-6. The `hyprland.start` event starts Quickshell automatically when `quickshell` is in `PATH`. To launch it manually:
-
-   ```sh
-   quickshell --no-duplicate --path "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/qml"
-   ```
-
-7. Quickshell watches its QML files and reloads them when saved. Reload the Hyprland Lua config with `hyprctl reload`. For a manual Quickshell restart:
-
-   ```sh
-   pkill -x quickshell
-   quickshell --no-duplicate --path "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/qml" &
-   disown
-   ```
-
-The wallpaper helper stores the selected path under `${XDG_CACHE_HOME:-$HOME/.cache}/current_wallpaper`. Hyprland reapplies that saved wallpaper at startup. On Niri the helper also writes `overview_wallpaper.png` and starts `swaybg` if available.
+The shell owns notification handling, so this config does not start a separate notification daemon. Monitor arrangements and animation timing are also supplied at runtime by the shell. `xdph.conf` contains an XDPH screencopy option and is intended to be read by the Hyprland portal.
 
 ## Keybindings
 
-`SUPER` means the Windows/Command key. These are the bindings in `modules/keybinds.lua`.
+`SUPER` means the Windows/Super key. The Quickshell settings can rebind profile-managed shortcuts; the table lists the fallback bindings in `modules/keybinds.lua`. `SUPER + H` opens the full live key sheet.
 
-### Windows and applications
+### Applications and windows
 
-| Binding | Action |
-| --- | --- |
-| `SUPER+Enter` | Open the first available terminal |
-| `SUPER+Q` | Close the focused window |
-| `SUPER+M` | Log out of Hyprland; uses `hyprshutdown` when installed |
-| `SUPER+L` | Lock with Hyprlock |
-| `SUPER+E` | Open the first available file manager |
-| `SUPER+R` | Open the first available external application menu |
-| `SUPER+V` | Toggle floating for the focused window |
-| `SUPER+P` | Toggle pseudo tiling |
-| `SUPER+J` | Toggle the Dwindle split |
-| `CTRL+Space` | Toggle the Quickshell application launcher |
-| `SUPER+W` | Toggle the Quickshell wallpaper picker |
-| `SUPER+CTRL+ALT+/` | Toggle the Quickshell application launcher |
-| `SUPER+CTRL+ALT+P` | Toggle the Quickshell power menu |
-| `SUPER+CTRL+ALT+W` | Toggle the Quickshell wallpaper picker |
+| Shortcut | Action |
+|---|---|
+| `SUPER + Enter` | Open terminal (Kitty) |
+| `SUPER + E` | Open file manager (Nautilus) |
+| `SUPER + B` | Open the XDG default browser |
+| `SUPER + Q` | Close focused window |
+| `SUPER + SHIFT + Q` | Kill focused window |
+| `SUPER + F` | Toggle fullscreen |
+| `SUPER + SHIFT + F` | Toggle maximized state while keeping the bar |
+| `SUPER + SHIFT + Space` | Toggle floating/tiled; center and size to 60% when floating |
+| `SUPER + P` | Toggle pseudo-tiling |
+| `SUPER + J` | Flip the dwindle split or cycle master orientation |
+| `SUPER + SHIFT + L` | Cycle layout (Quickshell) |
+| `SUPER + Arrow` | Focus the window in that direction |
+| `SUPER + SHIFT + Arrow` | Move the focused window in that direction |
+| `ALT + Tab` / `ALT + SHIFT + Tab` | Next / previous window |
+| `SUPER + left mouse button` drag | Move window |
+| `SUPER + right mouse button` drag | Resize window |
 
-### Workspaces and window movement
+### Workspaces and screens
 
-| Binding | Action |
-| --- | --- |
-| `SUPER+1` … `SUPER+9` | Focus workspaces 1–9 |
-| `SUPER+0` | Focus workspace 10 |
-| `SUPER+SHIFT+1` … `SUPER+SHIFT+0` | Move the focused window to workspaces 1–10 |
-| `SUPER+S` | Toggle the `magic` special workspace |
-| `SUPER+CTRL+Left/Right` | Focus the previous/next workspace |
-| `SUPER+CTRL+H/L` | Focus the previous/next workspace |
-| `SUPER+CTRL+SHIFT+Left/Right` | Move the focused window to the previous/next workspace |
-| `SUPER+CTRL+SHIFT+H/L` | Move the focused window to the previous/next workspace |
-| `SUPER+Left/Right/Up/Down` | Move focus between neighboring windows |
-| `SUPER+SHIFT+Left/Right` | Swap the focused window with its neighbor |
-| `SUPER+SHIFT+H/L` | Swap the focused window with its left/right neighbor |
-| `SUPER+mouse wheel` | Change workspaces |
-| `SUPER+left mouse drag` | Move a window |
-| `SUPER+right mouse drag` | Resize a window |
-| Three-finger horizontal touchpad swipe | Change workspaces |
+| Shortcut | Action |
+|---|---|
+| `SUPER + 1` … `SUPER + 9`, `SUPER + 0` | Switch to workspaces 1–10 on the current screen; pressing the current number returns to the previous workspace |
+| `SUPER + ALT + 1` … `SUPER + ALT + 0` | Move the focused window to workspace 1–10 |
+| `SUPER + CTRL + Right` or `SUPER + CTRL + L` | Next workspace |
+| `SUPER + CTRL + Left` or `SUPER + CTRL + H` | Previous workspace |
+| `SUPER + SHIFT + CTRL + Right` or `… + L` | Move window to next workspace |
+| `SUPER + SHIFT + CTRL + Left` or `… + H` | Move window to previous workspace |
+| `SUPER + mouse wheel` | Cycle workspaces |
+| `SUPER + Z` | Show or hide scratchpad |
+| `SUPER + SHIFT + Z` | Send focused window to/from scratchpad |
+| `SUPER + ALT + Left/Right` | Send focused window to the screen on that side |
+| `SUPER + ALT + SHIFT + Left/Right` | Take the workspace to the screen on that side |
 
-### Screenshots, audio, brightness, and media
+With multiple monitors, the Quickshell display settings determine whether workspaces are shared or each screen has its own set of ten.
 
-| Binding | Action |
-| --- | --- |
-| `SUPER+SHIFT+S` | Select a region with `slurp`, capture it with `grim`, and copy it with `wl-copy` |
-| `SUPER+ALT+Left/Right/Up/Down` or `SUPER+ALT+H/J/K/L` | Resize the focused window |
-| `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` | Raise/lower volume by 5% |
-| `XF86AudioMute` | Toggle output mute |
-| `XF86AudioMicMute` | Toggle microphone mute |
-| `XF86MonBrightnessUp` / `XF86MonBrightnessDown` | Raise/lower brightness by 5% with `brightnessctl` |
-| `XF86AudioPlay` / `XF86AudioPause` | Toggle media playback with `playerctl` |
-| `XF86AudioNext` / `XF86AudioPrev` | Next/previous media track with `playerctl` |
+### Quickshell, session, and utilities
 
-## Bar Controls
+| Shortcut | Action |
+|---|---|
+| `SUPER` tap | Open launcher when enabled in shell settings |
+| `SUPER + Space` | Open launcher |
+| `SUPER + A` | Control centre |
+| `SUPER + Tab` | Workspace overview |
+| `SUPER + ,` | Settings |
+| `SUPER + T` / `SUPER + SHIFT + T` | Appearance / palette |
+| `SUPER + U` | System statistics |
+| `SUPER + SHIFT + P` | Pet |
+| `SUPER + G` / `SUPER + SHIFT + G` | Games / toggle game mode |
+| `SUPER + S` / `SUPER + K` | Notes / task board |
+| `SUPER + H` / `SUPER + SHIFT + H` | Show every key / open key sheet in a window |
+| `SUPER + CTRL + B` / `SUPER + CTRL + W` | Hide or show bar / desktop widgets |
+| `SUPER + I` | Packages panel |
+| `SUPER + SHIFT + M` | Virtual machines |
+| `SUPER + O` / `SUPER + Y` | Development servers / screen time |
+| `SUPER + SHIFT + W` | Camera effects |
+| `SUPER + V` / `SUPER + .` | Clipboard history / emoji picker |
+| `SUPER + SHIFT + C` | Pick screen color |
+| `SUPER + SHIFT + S` or `Print` | Open capture interface |
+| `SUPER + SHIFT + R` | Start or stop screen recording |
+| `SUPER + X`, `CTRL + ALT + Delete`, or power key | Session menu |
+| `SUPER + L` | Lock screen |
+| `SUPER + SHIFT + E` | Exit Hyprland |
+| `SUPER + SHIFT + D` | Turn screen off or back on |
+| `SUPER + CTRL + R` | Restart Quickshell |
 
-| Bar item | Action |
-| --- | --- |
-| Launcher icon | Toggle the Quickshell application launcher |
-| Workspace number | Left-click to focus that workspace |
-| Clock | Hover to show the calendar |
-| CPU or memory | Left-click to open `btop`, `htop`, or `top` in a terminal |
-| Brightness | Left-click/scroll up to raise; right-click/scroll down to lower |
-| Volume | Left-click to open a mixer; right-click to mute; scroll to adjust volume |
-| Network | Show connection state and transfer rates; left-click to open a network tool |
-| Bluetooth | Show adapter state; left-click to open a Bluetooth manager |
-| Battery | Show charge and power state when UPower reports a laptop battery |
-| Power icon | Toggle the power menu |
-| Notification card | Left- or right-click to dismiss |
+Direct capture actions, widget editing, media, connectivity, and notification dismissal have no default key. They can be assigned in Quickshell settings.
 
-## Troubleshooting
+### Media keys
 
-- **No workspaces:** verify Quickshell is running inside the compositor session. The Hyprland workspace list also needs `python`.
-- **Workspace clicks report a dispatcher syntax error:** use Quickshell 0.3.0+ and Hyprland Lua mode; the Lua dispatcher format is different from legacy hyprlang syntax.
-- **No brightness control:** install `brightnessctl` and check that the user can access the backlight device. The read-only indicator may still work through sysfs.
-- **No audio controls:** check `wpctl status` and verify PipeWire/WirePlumber is running with a default sink.
-- **No network or Bluetooth status:** install/start NetworkManager or BlueZ as applicable. These indicators hide or degrade when the optional tools/services are absent.
-- **Lock screen does not authenticate:** install `hyprlock` and verify that PAM service `login` is configured.
-- **Wallpaper does not change:** install `awww` (or `swww` on distributions that still package it), then confirm the image path is readable.
-- **Quickshell cannot register notifications:** stop the competing notification daemon and check for duplicate Quickshell instances.
-- **Qt/Quickshell version warning:** perform a full system upgrade. If a locally built Quickshell remains linked against an older Qt build, rebuild it against the installed Qt version.
+| Key | Action |
+|---|---|
+| Volume up/down | Change default output volume |
+| Volume mute | Toggle output mute |
+| Microphone mute (or Acer `XF86Launch6`) | Toggle input mute |
+| Brightness up/down | Change display brightness through Quickshell |
+| Play/pause, next, previous | Control media through `playerctl` |
+| Caps Lock | Report Caps Lock state to Quickshell |
 
-## References
+## Customization
 
-- [Hyprland Lua configuration](https://wiki.hypr.land/configuring/)
-- [Hyprland monitor rules](https://wiki.hypr.land/configuring/core/monitors/)
-- [Quickshell documentation](https://quickshell.org/docs/)
-- [Arch Linux package: Quickshell](https://archlinux.org/packages/extra/x86_64/quickshell/)
-- [Arch Linux package: awww](https://archlinux.org/packages/extra/x86_64/awww/)
-- [Arch Linux package: networkmanager-dmenu](https://archlinux.org/packages/extra/any/networkmanager-dmenu/)
-- [Arch Linux package: nm-connection-editor](https://archlinux.org/packages/extra/x86_64/nm-connection-editor/)
+- Change `terminal`, `file_manager`, or `browser` in `modules/programs.lua`.
+- Change keyboard layout, repeat rate, touchpad scrolling, or sensitivity in `modules/input.lua`.
+- Edit gaps, opacity, rounding, blur, and default layout in `modules/look.lua`.
+- Add a file such as `custom/look.lua` for local overrides. The loader checks `custom/<module>.lua` after loading each standard module.
+- Rebind shortcuts from the Quickshell Settings → Keys page. The shell stores profile overrides under `~/.local/state/quickshell/keys.tsv`.
+
+## Notes
+
+- This config uses the Lua API and is not compatible with older Hyprland releases that only load `hyprland.conf`.
+- `modules/windowrules.lua` contains a rule for MATLAB R2025b and a specific `practice<number>-Main` app; remove or edit those rules if they do not apply to your system.
+- This folder contains no package installer, `setup` executable, or Quickshell application source. The package commands above install the referenced Arch packages; companion-shell and optional plugin setup must be handled separately.

@@ -12,4 +12,5 @@
 * [yazi](.config/yazi)
 * [zed](.config/zed)
 * [hypr](.config/hypr)
+* [quickshell](.config/quickshell)
 * [alacritty](.config/alacritty)
