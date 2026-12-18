@@ -13,3 +13,4 @@
 * [hypr](.config/hypr)
 * [quickshell](.config/quickshell)
 * [alacritty](.config/alacritty)
+* [btop](.config/btop)
