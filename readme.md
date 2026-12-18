@@ -8,7 +8,6 @@
 * [gitconfig](.config/gitconfig)
 * [lazygit](.config/lazygit)
 * [starship](.config/starship.toml)
-* [powershell](.config/powershell)
 * [yazi](.config/yazi)
 * [zed](.config/zed)
 * [hypr](.config/hypr)
