@@ -68,8 +68,8 @@ Some Quickshell panels also integrate with other programs or services. Examples 
 Clone the repository and run the installer as your regular user:
 
 ```sh
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/tmcuong-tech/dotfiles.git
+cd dotfiles
 chmod +x install.sh
 ./install.sh
 ```
