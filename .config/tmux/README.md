@@ -46,9 +46,10 @@ iii. Start tmux and install plugins with `prefix + I` (capital i).
 
 | Shortcut | Action |
 |----------|--------|
-| `prefix + \|` | Split pane horizontally |
-| `prefix + -` | Split pane vertically |
-| `prefix + h/j/k/l` | Resize pane left/down/up/right |
+| `prefix + \|` / `prefix + v` | Split pane vertically (side by side) |
+| `prefix + -` / `prefix + r` | Split pane horizontally (top and bottom) |
+| `prefix + h/j/k/l` | Select pane left/down/up/right |
+| `prefix + H/J/K/L` | Resize pane left/down/up/right |
 | `prefix + m` | Zoom pane (toggle fullscreen) |
 
 ### Windows
@@ -83,9 +84,4 @@ Inside the scratchpad (it has no prefix): `T` closes it, `C-[` enters copy mode.
 
 | Shortcut | Action |
 |----------|--------|
-| `prefix + r` | Reload config |
-
-
----
-
-- source: [radleylewis/dotfiles](https://github.com/radleylewis/dotfiles)
+| `prefix + R` | Reload config |
