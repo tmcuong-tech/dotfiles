@@ -1,6 +1,6 @@
 # Personal Hyprland + Quickshell Setup
 
-Personal Arch Linux dotfiles for a Hyprland desktop with a custom Quickshell UI. The repository also includes configs for Kitty, Neovim, SDDM theme files, and several terminal and desktop tools.
+Personal Arch Linux dotfiles for a Hyprland desktop with a custom Quickshell UI. The repository also includes configurations for Alacritty, Ghostty, Kitty, Neovim, SDDM theme files, and several desktop tools. Alacritty is the terminal currently selected by Hyprland.
 
 ## Screenshots
 
@@ -23,7 +23,8 @@ Personal Arch Linux dotfiles for a Hyprland desktop with a custom Quickshell UI.
 | `.config/hypr` | Hyprland Lua configuration, keybindings, window rules, input and appearance |
 | `.config/quickshell` | Quickshell bar, launcher, lock screen, widgets, settings and system panels |
 | `.config/clockwork` | Orbital SDDM theme files and related scripts |
-| `.config/kitty`, `.config/nvim` | Kitty terminal and Neovim configurations |
+| `.config/alacritty`, `.config/ghostty`, `.config/kitty` | Alacritty (default), Ghostty, and Kitty terminal configurations |
+| `.config/nvim` | Neovim configuration |
 | Other `.config` entries | btop, fastfetch, git, lazygit, starship, tmux, yazi, zed and zsh configs |
 | `assets` | README screenshots |
 
@@ -35,7 +36,7 @@ These commands target Arch Linux. Package names and availability can vary on Arc
 
 ```sh
 sudo pacman -Syu
-sudo pacman -S hyprland quickshell sddm kitty neovim nautilus \
+sudo pacman -S hyprland quickshell sddm alacritty neovim nautilus \
   xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
   pipewire wireplumber pipewire-pulse qt6ct qt6-declarative qt6-5compat qt6-svg \
   xdg-utils hyprcursor networkmanager polkit
@@ -99,6 +100,8 @@ The uninstall script backs up each current config entry before removing it, then
    ```sh
    cp -a .config/hypr ~/.config/
    cp -a .config/quickshell ~/.config/
+   cp -a .config/alacritty ~/.config/
+   cp -a .config/ghostty ~/.config/
    cp -a .config/kitty ~/.config/
    cp -a .config/nvim ~/.config/
    ```
@@ -135,7 +138,7 @@ The uninstall script backs up each current config entry before removing it, then
 
 | Shortcut | Action |
 |---|---|
-| `SUPER + Enter` | Open Kitty |
+| `SUPER + Enter` | Open Alacritty |
 | `SUPER + E` | Open Nautilus |
 | `SUPER + B` | Open the XDG default browser |
 | `SUPER + Q` | Close the focused window |

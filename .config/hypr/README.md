@@ -33,7 +33,7 @@ Install the compositor, shell, configured terminal and file manager, wallpaper d
 
 ```sh
 sudo pacman -Syu
-sudo pacman -S hyprland quickshell kitty nautilus awww \
+sudo pacman -S hyprland quickshell alacritty nautilus awww \
   xdg-desktop-portal-hyprland pipewire wireplumber qt6ct xdg-utils hyprcursor
 ```
 
@@ -79,7 +79,7 @@ The shell owns notification handling, so this config does not start a separate n
 
 | Shortcut | Action |
 |---|---|
-| `SUPER + Enter` | Open terminal (Kitty) |
+| `SUPER + Enter` | Open terminal (Alacritty) |
 | `SUPER + E` | Open file manager (Nautilus) |
 | `SUPER + B` | Open the XDG default browser |
 | `SUPER + Q` | Close focused window |
