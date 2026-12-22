@@ -23,7 +23,7 @@ Personal Arch Linux dotfiles for a Hyprland desktop with a custom Quickshell UI.
 | `.config/hypr` | Hyprland Lua configuration, keybindings, window rules, input and appearance |
 | `.config/quickshell` | Quickshell bar, launcher, lock screen, widgets, settings and system panels |
 | `.config/clockwork` | Orbital SDDM theme files and related scripts |
-| `.config/alacritty`, `.config/ghostty`, `.config/kitty` | Alacritty (default), Ghostty, and Kitty terminal configurations |
+| `.config/alacritty`, `.config/ghostty`, `.config/kitty` | Alacritty, Ghostty (default), and Kitty terminal configurations |
 | `.config/nvim` | Neovim configuration |
 | Other `.config` entries | btop, fastfetch, git, lazygit, starship, tmux, yazi, zed and zsh configs |
 | `assets` | README screenshots |

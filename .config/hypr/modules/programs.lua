@@ -2,7 +2,7 @@
 --     local apps = require("modules.programs")
 
 return {
-	terminal = "alacritty", -- "alacritty", "ghosty", "kitty"
+	terminal = "shostty", -- "alacritty", "ghostty", "kitty"
 	file_manager = "nautilus --new-window", -- "thunar"
 	browser = [[gtk-launch "$(xdg-settings get default-web-browser)"]],
 }
