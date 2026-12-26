@@ -1,5 +1,16 @@
 -- Core Hyprland shortcuts (conflict-free with Tide Island managed binds).
 local apps = require("modules.programs")
+local customProgramsPath = package.searchpath("custom.programs", package.path)
+if customProgramsPath then
+	local ok, overrides = pcall(require, "custom.programs")
+	if ok and type(overrides) == "table" then
+		for name, command in pairs(overrides) do
+			apps[name] = command
+		end
+	elseif not ok and print then
+		print("[hyprland.lua] Failed to load custom.programs: " .. tostring(overrides))
+	end
+end
 local mainMod = "SUPER"
 
 -- Applications & window actions

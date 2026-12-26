@@ -18,14 +18,19 @@ export QUICKSHELL_LYRICS_BACKEND="${QUICKSHELL_LYRICS_BACKEND:-$QML_PATH/bin/lyr
 export MALLOC_CONF="${MALLOC_CONF:-narenas:2,background_thread:true,dirty_decay_ms:2000,muzzy_decay_ms:2000}"
 
 if [[ "${SYSTEMD_EXEC_PID:-}" != "$$" ]]; then
-  if (command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet "$SERVICE_NAME") \
-      || pgrep -u "$(id -u)" -f "$QUICKSHELL_BIN -p $QML_PATH" >/dev/null; then
+  if command -v systemctl >/dev/null 2>&1 \
+      && systemctl --user is-active --quiet "$SERVICE_NAME"; then
     if "$QUICKSHELL_BIN" ipc --any-display --newest -p "$QML_PATH" call island show >/dev/null 2>&1; then
       exit 0
     fi
-    # A service can be active even when it started before the compositor and
-    # cannot create layer surfaces. Fall through and launch from the session
-    # environment inherited by Hyprland so the user gets a working shell.
+    # The service may have started with a different QML path or before the
+    # compositor session was ready. Stop it before launching from this session
+    # so two Tide shells cannot remain visible at once.
+    systemctl --user stop "$SERVICE_NAME" >/dev/null 2>&1 || true
+  elif pgrep -u "$(id -u)" -f "$QUICKSHELL_BIN -p $QML_PATH" >/dev/null; then
+    if "$QUICKSHELL_BIN" ipc --any-display --newest -p "$QML_PATH" call island show >/dev/null 2>&1; then
+      exit 0
+    fi
   fi
 fi
 
@@ -37,4 +42,4 @@ if [[ "$compositor_override" == "niri" ]] \
   "$CONFIG_APP" --ensure-niri-shortcuts || true
 fi
 
-exec "$QUICKSHELL_BIN" -p "$QML_PATH" "$@"
+exec "$QUICKSHELL_BIN" -p "$QML_PATH" --no-duplicate "$@"

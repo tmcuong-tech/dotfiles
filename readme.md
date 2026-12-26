@@ -1,233 +1,274 @@
-# Personal Hyprland + Tide Island Dotfiles
+# Personal Linux Dotfiles
 
-Portable Arch Linux dotfiles built around a modular **Hyprland (Lua API)** desktop and the **Tide Island** Quickshell UI, along with the **Orbital** SDDM (Qt6) login theme and terminal/editor configurations.
+My personal desktop and terminal setup, built mainly for Arch Linux and Hyprland. It includes a Hyprland Lua configuration, Tide Island (a Quickshell desktop shell), terminal and shell configs, and assorted command-line tools.
 
-## What's included
+> **Personal setup:** this repository is customized for my machines and preferences. Hardware, display layouts, package availability, login managers, and desktop behavior vary, so it may not work completely out of the box on another computer. Review the configuration and adapt the machine-specific settings before using it.
 
-| Path | Contents |
-|---|---|
-| `.config/hypr` | Modular Hyprland Lua config (0.55+) with multi-machine fallbacks and `custom/*.lua` local overrides |
-| `.config/qml` | Tide Island source tree (Quickshell UI, `IslandBackend` C++ QML module, `lyricsmpris`, and settings app) |
-| `.config/clockwork` | Orbital SDDM (Qt6) login screen theme and its install/uninstall scripts |
-| `.config/ghostty`, `.config/kitty`, `.config/alacritty` | Terminal configurations (Hyprland picks Ghostty → Kitty → Alacritty → …) |
-| `.config/nvim` | Neovim (LazyVim) configuration |
-| `.config/tmux`, `.config/zsh`, `.config/starship.toml` | Shell, prompt, and multiplexer configurations |
-| `.config/yazi`, `.config/btop`, `.config/fastfetch`, `.config/lazygit`, `.config/zed`, `.config/gitconfig` | CLI, editor, and Git tool configurations |
+## Repository layout
 
-See the component READMEs for deeper details:
-- [`.config/hypr/README.md`](.config/hypr/README.md)
-- [`.config/qml/README.md`](.config/qml/README.md)
-- [`.config/clockwork/README.md`](.config/clockwork/README.md)
+```text
+.
+├── readme.md
+└── .config/
+    ├── alacritty/       # Alacritty terminal and themes
+    ├── btop/            # System monitor
+    ├── clockwork/       # Orbital SDDM login theme and installer scripts
+    ├── fastfetch/       # System information display
+    ├── ghostty/         # Ghostty terminal
+    ├── gitconfig/       # Git preferences
+    ├── hypr/            # Modular Hyprland Lua configuration and keybinds
+    ├── kitty/           # Kitty terminal
+    ├── lazygit/         # Lazygit
+    ├── nvim/            # Neovim / LazyVim configuration
+    ├── qml/             # Tide Island Quickshell source, backend, and installer
+    ├── starship.toml    # Starship prompt
+    ├── tmux/            # tmux config, scripts, and plugin setup
+    ├── yazi/            # Yazi terminal file manager
+    ├── zed/             # Zed editor
+    └── zsh/             # Zsh config, aliases, and plugin bootstrap
+```
 
-## Packages and dependencies
+## Applications and packages
 
-These commands target Arch Linux. Package names may differ on other distributions. See the [ArchWiki Hyprland page](https://wiki.archlinux.org/title/Hyprland) and [Quickshell package page](https://archlinux.org/packages/extra/x86_64/quickshell/) for details.
+The commands below target Arch Linux. Install only the terminal or editor alternatives you want; the Hyprland config currently launches **Ghostty**, **Nautilus**, and `hyprshot` by default. `Super+B` opens the system's default browser.
 
-### Core desktop & Tide Island runtime
+### Core desktop
 
 ```sh
 sudo pacman -Syu
-sudo pacman -S hyprland quickshell sddm ghostty nautilus \
-  xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-utils \
-  pipewire wireplumber pipewire-pulse libpulse dbus systemd polkit \
+sudo pacman -S --needed \
+  hyprland xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-utils \
+  quickshell ghostty nautilus \
   qt6-base qt6-declarative qt6-websockets qt6-5compat qt6-wayland qt6-connectivity qt6-svg qt6ct \
-  brightnessctl upower bluez bluez-utils cliphist wl-clipboard python hyprcursor networkmanager
+  pipewire wireplumber pipewire-pulse \
+  brightnessctl upower bluez bluez-utils blueman networkmanager \
+  polkit cliphist wl-clipboard python hyprcursor
 ```
 
-- **Hyprland 0.55+** is required for the Lua configuration API.
-- **Quickshell 0.3.0+** is required by Tide Island (for `BackgroundEffect` blur and QML runtime).
-- **SDDM (Qt6)** is optional if you use another display manager or launch Hyprland from a TTY.
-- **Terminal & file manager:** Hyprland automatically selects the first installed tool (`ghostty` → `kitty` → `alacritty` → `foot` → `wezterm` → `xterm`, and `nautilus` → `thunar` → `dolphin` → `pcmanfm` → `nemo`).
-- **NetworkManager** provides Wi-Fi controls (`nmcli`). Enable it if you use it:
+`quickshell` is the runtime for Tide Island. The repository also contains Tide Island source under `.config/qml`; see [Tide Island setup](#tide-island-quickshell) for installing that version. The Lua Hyprland config requires a recent Hyprland release with the Lua API (0.55+).
 
-  ```sh
-  sudo systemctl enable --now NetworkManager
-  ```
-
-### Build tools (when building Tide Island from `.config/qml`)
+### Desktop helpers and Bluetooth
 
 ```sh
-sudo pacman -S base-devel cmake ninja git pkgconf python dbus
+sudo pacman -S --needed hyprshot hyprsunset satty grim slurp playerctl cava \
+  hypridle hyprpolkitagent power-profiles-daemon zenity imagemagick python-pywal
 ```
 
-### Optional tools
+The wallpaper autostart checks for `awww-daemon`, then `swww-daemon`. Install `awww` from an enabled repository or AUR helper, for example:
 
 ```sh
-sudo pacman -S awww hyprshot satty grim slurp playerctl hyprsunset cava \
-  imagemagick python-pywal fcitx5 hypridle hyprpolkitagent \
-  power-profiles-daemon zenity spotify
+yay -S awww
 ```
 
-Other optional integrations supported by Tide Island include `iwd`, `swaync`, `tlp`, and `spicetify-cli` (for Spotify Liked Songs via `tide-island-spotify-setup`).
-
-## Install with the scripts
-
-Clone the repository and run `install.sh` as your **regular desktop user** (not root; sub-installers prompt for `sudo` when needed):
+For Bluetooth settings, install and start BlueZ and use Blueman as the graphical manager:
 
 ```sh
-git clone https://github.com/tmcuong-tech/dotfiles.git
-cd dotfiles
-chmod +x install.sh uninstall.sh
-./install.sh
+sudo systemctl enable --now bluetooth
+blueman-manager
 ```
 
-What `install.sh` does:
-1. Copies user configurations from `.config/` into `~/.config/` (skipping `qml` and `clockwork`, which install to system paths).
-2. Backs up any existing matching entries as `name_DD_MM_YYYY_HH_MM_SS.bak` before replacing them, and preserves `~/.config/hypr/custom/` local overrides if present.
-3. Builds and installs **Tide Island** from `.config/qml` to `/usr` with `--no-service` (since `.config/hypr/modules/autostart.lua` starts `tide-island` directly).
-   - On Arch-based systems, `--skip-deps` is passed automatically because dependencies are installed via `pacman`.
-   - If `tide-island` is already installed via `pacman`/AUR, the source build is skipped unless `--force-tide` is given.
-4. Installs and applies the **Orbital SDDM theme** from `.config/clockwork` to `/usr/share/sddm/themes/orbital` and writes `/etc/sddm.conf.d/10-theme.conf`.
-
-### Installer options
-
-| Option | Description |
-|---|---|
-| `--skip-tide` | Skip building/installing Tide Island |
-| `--skip-sddm` | Skip installing the Orbital SDDM theme |
-| `--skip-deps` | Skip distro dependency installation in `.config/qml/install.sh` |
-| `--force-tide` | Pass `--force` to `.config/qml/install.sh` (overwrite package conflicts) |
-| `-n, --dry-run` | Preview actions without changing the system |
-| `-y, --yes` | Skip confirmation prompts where supported |
-| `-h, --help` | Show usage help |
-
-> [!TIP]
-> If `tide-island.service` was previously enabled, disable it so Tide Island is not started twice alongside `hypr/modules/autostart.lua`:
->
-> ```sh
-> systemctl --user disable --now tide-island.service
-> ```
-
-Log out or reboot after installation to apply the full setup.
-
-## Uninstall
+For Wi-Fi controls, enable NetworkManager:
 
 ```sh
-./uninstall.sh
+sudo systemctl enable --now NetworkManager
 ```
 
-What `uninstall.sh` does:
-1. Backs up each managed entry currently in `~/.config/` (as `name_DD_MM_YYYY_HH_MM_SS.bak`), removes it, and restores the latest previous matching `.bak` backup if one exists.
-2. Runs `.config/qml/install.sh --uninstall` if a source-install manifest exists at `/var/lib/tide-island/install-manifest.txt` (leaves Quickshell and distro packages installed).
-3. Runs `.config/clockwork/uninstall.sh --yes` to remove the Orbital SDDM theme and its `10-theme.conf` selection.
+### Terminal, shell, and command-line tools
 
-Supports `--skip-tide`, `--skip-sddm`, `-n, --dry-run`, `-y, --yes`, and `-h, --help`. It does not remove distro packages or disable system services like SDDM or NetworkManager.
+```sh
+sudo pacman -S --needed \
+  zsh tmux neovim git fzf fd ripgrep eza bat zoxide starship \
+  lazygit yazi btop fastfetch tree curl wget unzip base-devel cmake ninja pkgconf
+```
 
-## Manual installation
+Install the **JetBrainsMono Nerd Font** for terminal glyphs and icons:
 
-1. Install the packages listed above.
-2. Back up any existing configs you want to keep, then copy the user configs (excluding `qml` and `clockwork`):
+```sh
+sudo pacman -S --needed ttf-jetbrains-mono-nerd
+```
 
-   ```sh
-   mkdir -p ~/.config
-   for item in .config/*; do
-     name="$(basename "$item")"
-     [[ "$name" == "qml" || "$name" == "clockwork" ]] && continue
-     cp -a "$item" ~/.config/
-   done
-   ```
+Ghostty is the configured default terminal. Kitty and Alacritty configurations are also included as alternatives. The Zsh config bootstraps its plugins on first launch; tmux uses TPM, described below.
 
-3. Install **Tide Island** either from AUR or from `.config/qml`:
+### Editors and optional applications
 
-   ```sh
-   # Option A: AUR (Arch Linux)
-   yay -S tide-island
+```sh
+sudo pacman -S --needed firefox mpv
+```
 
-   # Option B: Source in this repository (pass --skip-deps on Arch)
-   bash .config/qml/install.sh --no-service --skip-deps
-   ```
+Install Zed and Spotify from a repository or AUR helper if you use them. Install your preferred browser and set it as the XDG default. Zed is configured in this repo; Neovim is configured with LazyVim. Spotify is only needed for Spotify integration, and Tide Island's liked-song bridge additionally uses Spicetify.
 
-   Because `.config/hypr/modules/autostart.lua` launches `tide-island` directly, do **not** enable `tide-island.service` at the same time.
+### SDDM login manager and theme
 
-4. *(Optional)* Install and select the **Orbital SDDM theme**:
+SDDM is optional. If you use it, install the Qt6 theme dependencies and SDDM:
 
-   ```sh
-   bash .config/clockwork/install.sh --apply
-   sudo systemctl enable sddm
-   ```
+```sh
+sudo pacman -S --needed sddm qt6-declarative qt6-5compat qt6-svg
+```
 
-   Enable only one display manager. See the [ArchWiki SDDM page](https://wiki.archlinux.org/title/SDDM) for setup and troubleshooting.
+Only enable one display manager. The included Orbital theme is installed from this repository in the manual setup below.
 
-5. Set a default browser (replace with a desktop entry installed on your system):
+## Manual setup
 
-   ```sh
-   xdg-settings set default-web-browser firefox.desktop
-   ```
+Clone the repository somewhere under your home directory:
 
-6. For machine-specific Hyprland tweaks (monitors, keyboard layout, extra binds), create override files under `~/.config/hypr/custom/<module>.lua` instead of editing the base modules.
+```sh
+git clone https://github.com/tmcuong-tech/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+```
 
-## Keymap
+Back up any existing configurations first. Then copy the selected config directories into `~/.config`. This copies the files without relying on a repository-level installer:
 
-`SUPER` is the Windows/Super key. These bindings come from `.config/hypr/modules/keybinds.lua`. Tide Island IPC bindings live in the marked managed block and can be customized from **Tide Island Settings → Shortcut** (`tide-island-config-app`).
+```sh
+mkdir -p ~/.config
+cp -a .config/* ~/.config/
+```
 
-### Applications and windows
+If you prefer symlinks so edits in the checkout apply immediately, link only the configurations you want. Example:
+
+```sh
+ln -sfn ~/dotfiles/.config/hypr ~/.config/hypr
+ln -sfn ~/dotfiles/.config/zsh ~/.config/zsh
+ln -sfn ~/dotfiles/.config/tmux ~/.config/tmux
+```
+
+### Hyprland
+
+1. Install the packages above and copy or link `.config/hypr` to `~/.config/hypr`.
+2. Start Hyprland using `~/.config/hypr/hyprland.lua` as its configuration. The setup uses the Hyprland Lua API.
+3. Update terminal, file manager, browser, and screenshot commands in `~/.config/hypr/modules/programs.lua` if your applications differ.
+4. Add machine-specific monitor, keyboard, environment, or program settings under `~/.config/hypr/custom/`. For example, `custom/monitors.lua` or `custom/input.lua`. The base configuration loads matching custom modules after the defaults.
+5. Make sure a wallpaper daemon is installed (`awww` or `swww`). Hyprland autostart starts whichever it finds.
+
+### Tide Island (Quickshell)
+
+Install the Tide Island source included in this repository. Run as your regular desktop user; it requests elevated privileges when needed:
+
+```sh
+bash .config/qml/install.sh --skip-deps
+```
+
+On Arch, install the dependencies first with the package commands above. To install without enabling its systemd user service, use:
+
+```sh
+bash .config/qml/install.sh --skip-deps --no-service
+```
+
+The current Hyprland autostart starts `tide-island.service`, so use the normal service-enabled install or adjust `~/.config/hypr/modules/autostart.lua` if you choose `--no-service`. Do not configure two startup methods at once. Tide Island settings can be opened with:
+
+```sh
+tide-island-config-app
+```
+
+### Zsh
+
+Zsh must be told to load its configuration from `~/.config/zsh`. Add this line to `~/.zshenv` (create the file if needed), then set Zsh as the login shell and prepare its state directories:
+
+```sh
+echo 'export ZDOTDIR="$HOME/.config/zsh"' >> ~/.zshenv
+chsh -s "$(command -v zsh)"
+mkdir -p ~/.local/state/zsh ~/.cache/zsh
+```
+
+Log out and back in, or start a new login session. The config sets up Zsh plugin dependencies on first use. See `.config/zsh/README.md` for shell shortcuts and aliases.
+
+### tmux and TPM
+
+Install TPM into the path expected by this config, start tmux, then install plugins with `Ctrl+A` followed by `Shift+I`:
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+tmux
+```
+
+The tmux prefix is `Ctrl+A`. `.config/tmux/README.md` documents its pane, window, and popup bindings.
+
+### Orbital SDDM theme
+
+Install and select the included theme:
+
+```sh
+bash .config/clockwork/install.sh --apply
+sudo systemctl enable sddm
+```
+
+Enable SDDM only if you intend to use it as your display manager. The install script writes `/etc/sddm.conf.d/10-theme.conf` to select the `orbital` theme.
+
+### Defaults and first launch
+
+Set your browser's desktop entry as the XDG default, adjusting the name if needed:
+
+```sh
+xdg-settings set default-web-browser firefox.desktop
+```
+
+Log out and start a Hyprland session. Check that your portal, audio, Bluetooth, Wi-Fi, and display-manager services match your system. For component-specific settings, see the READMEs in `.config/hypr`, `.config/qml`, `.config/clockwork`, `.config/tmux`, `.config/zsh`, and `.config/nvim`.
+
+## Hyprland keymap
+
+`Super` means the Windows/Super key.
+
+### Windows and applications
 
 | Shortcut | Action |
 |---|---|
-| `SUPER + Return` | Open terminal (`ghostty` → `kitty` → `alacritty` → …) |
-| `SUPER + E` | Open file manager (`nautilus` → `thunar` → `dolphin` → …) |
-| `SUPER + B` | Open XDG default browser |
-| `SUPER + Q` | Close focused window |
-| `SUPER + F` | Toggle fullscreen |
-| `SUPER + V` | Toggle floating |
-| `SUPER + M` | Exit Hyprland (`hyprshutdown` if installed, else exit) |
-| `SUPER + SHIFT + S` | Region screenshot (`hyprshot` or `grim` + `slurp`) |
-| `Print` | Output screenshot (`hyprshot` or `grim`) |
-| `SUPER + Arrow` or `SUPER + H/J/K/L` | Focus window in direction |
-| `SUPER + SHIFT + Arrow` or `SUPER + SHIFT + H/J/K/L` | Swap window in direction |
-| `SUPER + ALT + Arrow` or `SUPER + ALT + H/J/K/L` | Resize focused window |
-| `SUPER + Left mouse button` drag | Move window |
-| `SUPER + Right mouse button` drag | Resize window |
+| `Super + Enter` | Open Ghostty terminal |
+| `Super + E` | Open Nautilus |
+| `Super + B` | Open default browser |
+| `Super + Q` | Close focused window |
+| `Super + F` | Toggle fullscreen |
+| `Super + V` | Toggle floating |
+| `Super + M` | Exit Hyprland |
+| `Super + Shift + S` | Region screenshot (`hyprshot`) |
+| `Print` | Output screenshot (`hyprshot`) |
+| `Super + Arrow` or `Super + H/J/K/L` | Focus window in direction |
+| `Super + Shift + Arrow` or `Super + Shift + H/J/K/L` | Swap window in direction |
+| `Super + Alt + Arrow` or `Super + Alt + H/J/K/L` | Resize focused window |
+| `Super + left mouse drag` | Move window |
+| `Super + right mouse drag` | Resize window |
 
 ### Workspaces
 
 | Shortcut | Action |
 |---|---|
-| `SUPER + 1` … `SUPER + 9`, `SUPER + 0` | Switch to workspace 1–10 |
-| `SUPER + SHIFT + 1` … `SUPER + SHIFT + 0` | Move focused window to workspace 1–10 |
-| `SUPER + CTRL + Right` / `SUPER + CTRL + L` | Next workspace (`r+1`) |
-| `SUPER + CTRL + Left` / `SUPER + CTRL + H` | Previous workspace (`r-1`) |
-| `SUPER + CTRL + SHIFT + Right` / `… + L` | Move window to next workspace |
-| `SUPER + CTRL + SHIFT + Left` / `… + H` | Move window to previous workspace |
-| `SUPER + Mouse wheel` | Cycle existing workspaces |
-| 3-finger horizontal swipe | Switch workspace |
+| `Super + 1` … `Super + 0` | Switch to workspaces 1–10 |
+| `Super + Shift + 1` … `Super + Shift + 0` | Move focused window to workspaces 1–10 |
+| `Super + Ctrl + Right/L` | Next workspace |
+| `Super + Ctrl + Left/H` | Previous workspace |
+| `Super + Ctrl + Shift + Right/L` | Move window to next workspace |
+| `Super + Ctrl + Shift + Left/H` | Move window to previous workspace |
+| `Super + mouse wheel` | Cycle workspaces |
+| Three-finger horizontal swipe | Switch workspace |
 
 ### Tide Island
 
 | Shortcut | Action |
 |---|---|
-| `SUPER + Tab` | Toggle workspace overview |
-| `SUPER + [` / `SUPER + ]` | Previous / next island page |
-| `SUPER + D` | Show clock |
-| `SUPER + T` | Show timer |
-| `SUPER + SHIFT + M` | Toggle music player |
-| `SUPER + C` | Toggle control center |
-| `SUPER + P` | Toggle power menu |
-| `SUPER + Escape` | Lock screen |
-| `SUPER + N` | Toggle notification center |
-| `SUPER + W` | Toggle wallpaper picker |
-| `SUPER + /` | Toggle application launcher |
-| `SUPER + O` | Toggle file shelf |
-| `SUPER + SHIFT + V` | Toggle clipboard history |
-| `SUPER + SHIFT + E` | Toggle weather |
-| `SUPER + SHIFT + C` | Toggle calendar |
-| `SUPER + SHIFT + F` | Show or hide the island |
+| `Super + Tab` | Workspace overview |
+| `Super + [` / `Super + ]` | Previous / next island page |
+| `Super + D` / `Super + T` | Clock / timer |
+| `Super + Shift + M` | Music player |
+| `Super + C` / `Super + P` | Control center / power menu |
+| `Super + Escape` | Lock screen |
+| `Super + N` / `Super + W` | Notifications / wallpaper picker |
+| `Super + /` / `Super + O` | Application launcher / file shelf |
+| `Super + Shift + V` | Clipboard history |
+| `Super + Shift + E` / `Super + Shift + C` | Weather / calendar |
+| `Super + Shift + F` | Show or hide Tide Island |
 
 ### Media and hardware keys
 
-All media, volume, and brightness keys remain active while the screen is locked.
-
 | Key | Action |
 |---|---|
-| `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` | Raise / lower output volume by 5% (`wpctl`) |
-| `XF86AudioMute` / `XF86AudioMicMute` | Toggle output / microphone mute (`wpctl`) |
-| `XF86MonBrightnessUp` / `XF86MonBrightnessDown` | Raise / lower display brightness by 5% (`brightnessctl`) |
-| `XF86AudioPlay` / `XF86AudioPause` | Play or pause media (`playerctl`) |
-| `XF86AudioNext` / `XF86AudioPrev` | Next / previous track (`playerctl`) |
+| `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` | Raise / lower volume |
+| `XF86AudioMute` / `XF86AudioMicMute` | Mute output / microphone |
+| `XF86MonBrightnessUp` / `XF86MonBrightnessDown` | Raise / lower brightness |
+| `XF86AudioPlay` / `XF86AudioPause` | Play / pause media |
+| `XF86AudioNext` / `XF86AudioPrev` | Next / previous track |
+
+Volume and brightness bindings use `wpctl` and `brightnessctl`; media bindings use `playerctl`.
 
 ## Notes
 
-- This is a personal Arch Linux setup; review the configurations before applying them on another machine.
-- Use `~/.config/hypr/custom/<module>.lua` for machine-local overrides (monitors, input, env, keybinds, etc.).
-- Note that `.config/gitconfig/.gitconfig` contains personal Git settings; review it before linking it as `~/.gitconfig`.
-- `.config/qml` is the Tide Island source tree (its `IslandBackend` C++ module must be built via `.config/qml/install.sh` or installed from the AUR — copying raw QML files alone is not enough).
+- This is a personal configuration repo. It may need changes for different hardware, monitor layouts, keyboard layouts, distributions, package versions, or installed applications.
+- Review the files before applying them. In particular, check `.config/hypr/modules/monitors.lua`, `.config/hypr/modules/input.lua`, and `.config/hypr/modules/programs.lua`.
+- `.config/gitconfig/.gitconfig` contains personal Git preferences. Review it before using it as `~/.gitconfig`.

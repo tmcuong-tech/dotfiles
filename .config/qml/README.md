@@ -118,18 +118,19 @@ If you prefer to start it by yourself, add one line to your Hyprland config.
 exec-once = tide-island
 ```
 
-`hyprland.lua`:
+For this repository's Hyprland Lua config, use the start event API:
 
 ```lua
-hl.exec_once("tide-island")
+hl.on("hyprland.start", function()
+    hl.exec_cmd("tide-island")
+end)
 ```
 
 In this repository's modular Hyprland setup, `hypr/modules/autostart.lua`
-starts Tide Island directly and starts `awww-daemon`. Disable the
-`tide-island.service` user service when using this entry so the shell starts
-only once. Its IPC shortcuts are managed in the marked block at the end of
-`hypr/hyprland.lua`; edit them in **Tide Island Settings → Shortcut** instead
-of adding another set to `hypr/modules/keybinds.lua`.
+starts Tide Island and the wallpaper daemon. Disable the `tide-island.service`
+user service when using this entry. Tide's IPC shortcuts are managed in the
+marked block in `hypr/modules/keybinds.lua`; edit them in **Tide Island
+Settings → Shortcut** instead of adding another set there.
 
 > [!TIP]
 > If the systemd service is already enabled, you do **not** need `exec-once`. Using both will start it twice.

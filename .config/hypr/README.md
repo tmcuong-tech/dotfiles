@@ -23,14 +23,18 @@ modules/
 ## Multi-machine portability
 
 - `modules/programs.lua` keeps the terminal, file manager, browser, screenshots,
-  and Tide IPC commands together. Change those commands in one place when
-  moving the config to a machine with different applications.
-- `modules/monitors.lua` uses preferred mode, automatic placement, and scale 1.
+  and Tide IPC commands together. For host-specific apps, add
+  `custom/programs.lua` returning only the command overrides, for example
+  `{ terminal = "kitty", file_manager = "thunar" }`.
+- `modules/monitors.lua` uses the preferred mode, automatic placement, and
+  compositor-selected scale.
   Override the scale per machine in `custom/monitors.lua` if needed.
-- `modules/env.lua` selects `~/.config/qml` when it contains `shell.qml`, so
-  Tide Island, its IPC shortcuts, and its Settings app share the same shell.
-- `modules/autostart.lua` starts the wallpaper daemon on the `hyprland.start`
-  event and guards Tide Island against repeated start notifications.
+- `modules/env.lua` honors `TIDE_ISLAND_QML_PATH`, then selects
+  `~/.config/qml` when it contains `shell.qml`, and otherwise uses the packaged
+  shell. Tide Island and its IPC shortcuts therefore use the same config.
+- `modules/autostart.lua` starts the wallpaper daemon and Tide Island on the
+  `hyprland.start` event. Disable Tide's systemd user service when using this
+  module so the two startup paths do not compete.
 - `modules/input.lua` guards `hl.plugin.dynamic_cursors` so missing plugins
   never cause config errors.
 - `modules/windowrules.lua` disables Hyprland's layer animation for

@@ -3,18 +3,35 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 local config_home = os.getenv("XDG_CONFIG_HOME")
 if not config_home or config_home == "" then
-	config_home = (os.getenv("HOME") or "") .. "/.config"
-end
-local shell = io.open(config_home .. "/qml/shell.qml", "r")
-if shell then
-	shell:close()
-	hl.env("TIDE_ISLAND_QML_PATH", config_home .. "/qml")
-	return
+	local home = os.getenv("HOME")
+	if home and home ~= "" then
+		config_home = home .. "/.config"
+	end
 end
 
--- The package installation uses this path when no local QML checkout exists.
-local installed_shell = io.open("/usr/share/tide-island/shell.qml", "r")
-if installed_shell then
-	installed_shell:close()
+local function has_shell(path)
+	if not path or path == "" then
+		return false
+	end
+	local shell = io.open(path .. "/shell.qml", "r")
+	if not shell then
+		return false
+	end
+	shell:close()
+	return true
+end
+
+-- Honor an explicit path first, then prefer the checkout beside this config,
+-- and finally use the packaged installation.
+local configured_path = os.getenv("TIDE_ISLAND_QML_PATH")
+if has_shell(configured_path) then
+	hl.env("TIDE_ISLAND_QML_PATH", configured_path)
+elseif config_home and has_shell(config_home .. "/qml") then
+	hl.env("TIDE_ISLAND_QML_PATH", config_home .. "/qml")
+elseif has_shell("/usr/share/tide-island") then
 	hl.env("TIDE_ISLAND_QML_PATH", "/usr/share/tide-island")
+else
+	-- Clear a stale inherited override; the launcher can then use its install
+	-- prefix fallback instead of trying to load a path without shell.qml.
+	hl.env("TIDE_ISLAND_QML_PATH", "")
 end

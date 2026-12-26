@@ -1,11 +1,8 @@
 -- Input, pointer, plugin guard, and touchpad gestures.
 hl.config({
 	input = {
-		kb_layout = "us",
-		kb_variant = "",
-		kb_model = "",
-		kb_options = "",
-		kb_rules = "",
+		-- Leave keyboard layout at Hyprland's default. Set a per-host
+		-- layout in custom/input.lua when the machine needs a specific one.
 
 		follow_mouse = 1,
 		sensitivity = 0, -- range -1.0 to 1.0; 0 means unmodified
