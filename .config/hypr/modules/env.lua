@@ -1,44 +1,39 @@
-hl.env("XCURSOR_SIZE",    "24")
+-- Portable session environment variables for Hyprland + Tide Island.
+local utils = require("modules.utils")
+
+local home = os.getenv("HOME") or ""
+local dirs = utils.user_dirs()
+local captures = dirs.SCREENSHOTS or (dirs.PICTURES or home) .. "/Screenshots"
+
+-- Cursor sizing
+hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- · cursor theme: a vector hyprcursor so shake-to-find (input.lua) magnifies
--- · it cleanly. The shell rebuilds it in the chosen colour; Bibata is the
--- · XCursor fallback. `./setup cursors` fetches both.
-hl.env("HYPRCURSOR_THEME", "impasto-cursor")
-hl.env("XCURSOR_THEME",    "Bibata-Modern-Classic")
+-- Desktop / session identification (needed by portals, Quickshell, and Tide Island)
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
+hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 
--- · Qt platform theme; the palette push writes qt6ct's colour scheme.
--- · Quickshell draws from its own Theme.qml and is unaffected.
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+-- Wayland toolkit defaults (with X11 fallback for older apps)
+hl.env("GDK_BACKEND", "wayland,x11,*")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
+hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("MOZ_ENABLE_WAYLAND", "1")
 
--- · user folders from user-dirs.dirs, since their names are localised. Parsed
--- · directly because `xdg-user-dir` returns $HOME for an unset key.
-local home   = os.getenv("HOME")
-local config = os.getenv("XDG_CONFIG_HOME") or home .. "/.config"
-
-local function user_dirs()
-    local dirs = {}
-    local file = io.open(config .. "/user-dirs.dirs")
-    if not file then return dirs end
-    for line in file:lines() do
-        local name, value = line:match('^XDG_(%u+)_DIR="(.*)"$')
-        if name then
-            local rest = value:match("^%$HOME(.*)$")
-            dirs[name] = (rest and home .. rest or value):gsub("\\(.)", "%1")
-        end
-    end
-    file:close()
-    return dirs
+-- Set Qt platform theme only when installed on this machine.
+if utils.has_cmd("qt6ct") then
+	hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 end
 
--- · capture folders, shared by the shell and hyprshot. XDG_SCREENSHOTS_DIR,
--- · XDG_SCREENCASTS_DIR and XDG_CAMERA_DIR in user-dirs.dirs override the
--- · defaults; the camera's is where GNOME's camera puts its photos.
-local dirs       = user_dirs()
-local captures   = dirs.SCREENSHOTS or (dirs.PICTURES or home) .. "/Screenshots"
-local recordings = dirs.SCREENCASTS or (dirs.VIDEOS or home) .. "/Screencasts"
-local camera     = dirs.CAMERA or (dirs.PICTURES or home) .. "/Camera"
-hl.env("IMPASTO_CAPTURES",   captures)
-hl.env("HYPRSHOT_DIR",       captures)
-hl.env("IMPASTO_RECORDINGS", recordings)
-hl.env("IMPASTO_CAMERA",     camera)
+-- Set XIM modifier for fcitx5 only when installed.
+if utils.has_cmd("fcitx5") then
+	hl.env("XMODIFIERS", "@im=fcitx")
+	hl.env("QT_IM_MODULE", "fcitx")
+end
+
+-- Default screenshot output folder shared with hyprshot.
+if captures ~= "" and captures ~= "/Screenshots" then
+	hl.env("HYPRSHOT_DIR", captures)
+end

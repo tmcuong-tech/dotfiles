@@ -1,19 +1,8 @@
--- https://wiki.hypr.land/Configuring/Basics/Monitors/
---
--- Per-setup arrangements are applied at runtime by the shell's
--- MonitorService, which keeps a profile for each set of connected screens.
-
+-- Use preferred mode, automatic placement, and automatic scale across displays.
+-- Override per machine in ~/.config/hypr/custom/monitors.lua if needed.
 hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = 1,
+	output   = "",
+	mode     = "preferred",
+	position = "auto",
+	scale    = "1",
 })
-
-
--- ── LID ─────────────────────────────────────────────────────────────────────
-
--- The lid switch binds are in keybinds.lua: a `switch:` bind declared in the
--- same file as `hl.monitor()` calls is silently never registered. They hand
--- the event to MonitorService, which updates the display profile, because
--- runtime monitor rules are dropped on every config reload.

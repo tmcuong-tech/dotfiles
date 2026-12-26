@@ -1,32 +1,51 @@
--- https://wiki.hypr.land/Configuring/Basics/Autostart/
-
--- Quickshell owns org.freedesktop.Notifications, so no separate notification
--- daemon runs: only one process can hold that bus name.
-hl.on("hyprland.start", function()
-    hl.exec_cmd("qs -d")        -- · bar and notifications (quickshell)
-    hl.exec_cmd("awww-daemon")  -- · wallpaper
-end)
-
--- · plugins (see input.lua, look.lua), built by `./setup plugins`
---
--- Only reload once something is built: otherwise hyprpm shows a headers
--- notification on every login. Its store is per user under /var/cache.
---
--- A terminal on `./setup plugins`, which asks for the password hyprpm needs,
--- when an install run outside the session left them to this one, or when
--- they no longer load because Hyprland was updated under them. `hyprpm
--- reload` reports success either way; the plugin list is what says.
+-- Session autostart with cross-machine guards and single-instance safety.
 local apps = require("modules.programs")
-hl.on("hyprland.start", function()
-    hl.exec_cmd('s="${XDG_STATE_HOME:-$HOME/.local/state}/impasto"; '
-        .. 'if test -f "$s/plugins-pending"; then r=$(cat "$s/plugins-pending"); '
-        .. 'elif test -d "/var/cache/hyprpm/$USER" && { hyprpm reload; '
-        .. 'hyprctl plugin list | grep -q "^no plugins loaded" && hyprpm list | grep -q true; }; then r=$(sed -n 3p "$s/version"); '
-        .. 'else exit 0; fi; '
-        .. 'test -x "$r/setup" && ' .. apps.terminal .. ' --hold "$r/setup" plugins')
-end)
+local utils = require("modules.utils")
 
--- · polkit agent
---
--- The shell is the session's agent and asks on the island; it starts the
--- KDE agent itself if it cannot register, so none is started here.
+hl.on("hyprland.start", function()
+	-- Sync Wayland/Hyprland session variables to D-Bus (and systemd when present)
+	-- so portals, PipeWire, screen sharing, and Tide Island's dbus-monitor hooks
+	-- work on both systemd and non-systemd distributions.
+	hl.exec_cmd(
+		"command -v dbus-update-activation-environment >/dev/null 2>&1 && "
+			.. "(dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE >/dev/null 2>&1 "
+			.. "|| dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE >/dev/null 2>&1)"
+	)
+
+	-- Wallpaper backend used by Tide Island (prefers awww-daemon, falls back to swww-daemon).
+	if apps.wallpaper_daemon then
+		local proc = apps.wallpaper_daemon:match("([^/]+)$") or apps.wallpaper_daemon
+		hl.exec_cmd(utils.exec_once_guarded(proc, apps.wallpaper_daemon))
+	end
+
+	-- Start Tide Island once (checks PATH and ~/.local/bin; falls back to resolved QML dir).
+	local launcher = utils.resolve_cmd("tide-island")
+	if launcher then
+		hl.exec_cmd(utils.shell_quote(launcher))
+	elseif utils.has_cmd(apps.quickshell) and utils.file_exists(apps.tide_qml_dir .. "/shell.qml") then
+		local start_cmd = utils.shell_quote(apps.quickshell) .. " -p " .. utils.shell_quote(apps.tide_qml_dir)
+		hl.exec_cmd(
+			"pgrep -u \"$(id -u)\" -f "
+				.. utils.shell_quote(apps.quickshell .. " -p " .. apps.tide_qml_dir)
+				.. " >/dev/null 2>&1 || ("
+				.. start_cmd
+				.. ")"
+		)
+	end
+
+	-- Polkit authentication agent for pkexec, TLP power mode changes, and mounting.
+	if apps.polkit_agent then
+		local proc = apps.polkit_agent:match("([^/]+)$") or apps.polkit_agent
+		hl.exec_cmd(utils.exec_once_guarded(proc, apps.polkit_agent))
+	end
+
+	-- Input method daemon (optional, only if installed on this machine).
+	if utils.has_cmd("fcitx5") then
+		hl.exec_cmd(utils.exec_once_guarded("fcitx5", "fcitx5 -d --replace"))
+	end
+
+	-- Idle daemon (optional, only if both binary and config file exist).
+	if utils.has_cmd("hypridle") and utils.file_exists(utils.config_dir() .. "/hypr/hypridle.conf") then
+		hl.exec_cmd(utils.exec_once_guarded("hypridle", "hypridle"))
+	end
+end)

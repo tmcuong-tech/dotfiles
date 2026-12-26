@@ -1,23 +1,35 @@
--- Lua config (Hyprland 0.55+); hyprlang is deprecated.
--- https://wiki.hypr.land/Configuring/Start/
---
--- This file only loads the modules in modules/, in order. Hyprland runs each
--- require in its own scope: an error in one module will not break the rest.
---
--- After each module, ~/.config/hypr/custom/<module>.lua is loaded if it
--- exists, so a local change can override the module without editing a file
--- that `setup update` installs. Nothing installs into custom/.
+-- Portable Hyprland configuration (Lua API, Hyprland 0.55+).
+-- Optional machine-local overrides live in ~/.config/hypr/custom/<module>.lua.
+
+-- Ensure modules/ and custom/ resolve relative to this file even when launched
+-- via `Hyprland -c /custom/path/hyprland.lua` or symlinked dotfiles.
+local source = debug.getinfo(1, "S").source
+if source and source:sub(1, 1) == "@" then
+	local dir = source:sub(2):match("^(.*)/[^/]+$")
+	if dir and dir ~= "" then
+		local entry = dir .. "/?.lua;" .. dir .. "/?/init.lua;"
+		if not package.path:find(dir .. "/?.lua", 1, true) then
+			package.path = entry .. package.path
+		end
+	end
+end
 
 local function load(name)
-    require("modules." .. name)
-    if package.searchpath("custom." .. name, package.path) then
-        require("custom." .. name)
-    end
+	local ok, err = pcall(require, "modules." .. name)
+	if not ok and print then
+		print("[hyprland.lua] Failed to load modules." .. name .. ": " .. tostring(err))
+	end
+	if package.searchpath("custom." .. name, package.path) then
+		local cok, cerr = pcall(require, "custom." .. name)
+		if not cok and print then
+			print("[hyprland.lua] Failed to load custom." .. name .. ": " .. tostring(cerr))
+		end
+	end
 end
 
 load("monitors")
-load("autostart")
 load("env")
+load("autostart")
 load("look")
 load("animations")
 load("input")
