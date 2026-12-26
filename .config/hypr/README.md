@@ -9,7 +9,6 @@ editing the base modules.
 hyprland.lua
 xdph.conf
 modules/
-├── utils.lua
 ├── programs.lua
 ├── monitors.lua
 ├── env.lua
@@ -23,19 +22,15 @@ modules/
 
 ## Multi-machine portability
 
-- `modules/programs.lua` picks the first installed tool for terminal
-  (`ghostty` → `kitty` → `alacritty` → `foot` → `wezterm` → `xterm`), file
-  manager (`nautilus` → `thunar` → `dolphin` → `pcmanfm` → `nemo`), default
-  browser, screenshot tool (`hyprshot` → `grim`+`slurp`+`wl-copy`), wallpaper
-  daemon (`awww-daemon` → `swww-daemon`), and polkit agent.
-- `modules/monitors.lua` uses `scale = "auto"` so HiDPI and 1080p displays both
-  work cleanly out of the box. Override per machine in `custom/monitors.lua`.
-- `modules/env.lua` only enables `QT_QPA_PLATFORMTHEME=qt6ct` when `qt6ct` is
-  installed and `fcitx5` env vars when `fcitx5` is installed.
-- `modules/autostart.lua` syncs Wayland session variables to D-Bus/systemd,
-  guards daemons against duplicate launches, and starts `tide-island` (or falls
-  back to `~/.config/qml` via `quickshell` if the system launcher is absent).
-  Optional tools (`fcitx5`, `hypridle`) start only when available.
+- `modules/programs.lua` keeps the terminal, file manager, browser, screenshots,
+  and Tide IPC commands together. Change those commands in one place when
+  moving the config to a machine with different applications.
+- `modules/monitors.lua` uses preferred mode, automatic placement, and scale 1.
+  Override the scale per machine in `custom/monitors.lua` if needed.
+- `modules/env.lua` selects `~/.config/qml` when it contains `shell.qml`, so
+  Tide Island, its IPC shortcuts, and its Settings app share the same shell.
+- `modules/autostart.lua` starts the wallpaper daemon on the `hyprland.start`
+  event and guards Tide Island against repeated start notifications.
 - `modules/input.lua` guards `hl.plugin.dynamic_cursors` so missing plugins
   never cause config errors.
 - `modules/windowrules.lua` disables Hyprland's layer animation for

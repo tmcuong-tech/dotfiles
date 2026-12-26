@@ -20,8 +20,12 @@ export MALLOC_CONF="${MALLOC_CONF:-narenas:2,background_thread:true,dirty_decay_
 if [[ "${SYSTEMD_EXEC_PID:-}" != "$$" ]]; then
   if (command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet "$SERVICE_NAME") \
       || pgrep -u "$(id -u)" -f "$QUICKSHELL_BIN -p $QML_PATH" >/dev/null; then
-    "$QUICKSHELL_BIN" ipc --any-display -p "$QML_PATH" call island show >/dev/null 2>&1 || true
-    exit 0
+    if "$QUICKSHELL_BIN" ipc --any-display --newest -p "$QML_PATH" call island show >/dev/null 2>&1; then
+      exit 0
+    fi
+    # A service can be active even when it started before the compositor and
+    # cannot create layer surfaces. Fall through and launch from the session
+    # environment inherited by Hyprland so the user gets a working shell.
   fi
 fi
 

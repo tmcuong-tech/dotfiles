@@ -47,7 +47,9 @@ hl.config({
 	},
 
 	misc = {
-		force_default_wallpaper = -1,
+		-- Keep a visible fallback if the wallpaper daemon or Tide Island fails
+		-- during login instead of leaving an otherwise healthy session black.
+		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
 	},
