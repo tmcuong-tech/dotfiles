@@ -99,15 +99,6 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
 | `s` | `n`, `x`, `o` | Flash jump |
 | `S` | `n`, `x`, `o` | Flash Treesitter selection |
 
-### Diagnostics & Trouble
-
-| Key | Mode | Description |
-| --- | --- | --- |
-| `]d` / `[d` | `n` | Jump to next / previous diagnostic (opens float) |
-| `<leader>cd` | `n` | Show line diagnostics float |
-| `<leader>xx` | `n` | Toggle workspace diagnostics (`Trouble`) |
-| `<leader>xX` | `n` | Toggle current buffer diagnostics (`Trouble`) |
-
 ### Git (`gitsigns.nvim`)
 
 | Key | Mode | Description |
@@ -117,7 +108,7 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
 | `<leader>ghr` | `n` | Reset hunk |
 | `<leader>ghb` | `n` | Blame current line (full) |
 
-### Completion, Surround & Treesitter
+### Completion & Surround
 
 | Key | Mode | Description |
 | --- | --- | --- |
@@ -127,36 +118,14 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
 | `gsf` / `gsF` | `n` | Find surrounding right / left |
 | `gsh` | `n` | Highlight surrounding |
 | `gsn` | `n` | Update `n_lines` for surrounding search |
-| `]f` / `[f` (`]F` / `[F`) | `n`, `x`, `o` | Next / Previous function start (end) |
-| `]c` / `[c` (`]C` / `[C`) | `n`, `x`, `o` | Next / Previous class start (end) |
-| `]a` / `[a` (`]A` / `[A`) | `n`, `x`, `o` | Next / Previous parameter start (end) |
-
-### Debugging (`nvim-dap` & `nvim-dap-ui`)
-
-| Key | Mode | Description |
-| --- | --- | --- |
-| `<leader>db` | `n` | Toggle breakpoint |
-| `<leader>dB` | `n` | Set conditional breakpoint |
-| `<leader>dc` | `n` | Run / Continue |
-| `<leader>dC` | `n` | Run to cursor |
-| `<leader>di` / `<leader>do` / `<leader>dO` | `n` | Step into / Step over / Step out |
-| `<leader>dp` | `n` | Pause execution |
-| `<leader>dr` | `n` | Toggle debug REPL |
-| `<leader>ds` | `n` | Debug session |
-| `<leader>dt` | `n` | Terminate debug session |
-| `<leader>dw` | `n` | Inspect variable under cursor (`widgets.hover`) |
-| `<leader>du` | `n` | Toggle DAP UI |
-| `<leader>de` | `n`, `v` | Evaluate expression |
 
 ### UI, Notifications & Terminal
 
 | Key | Mode | Description |
 | --- | --- | --- |
-| `<leader>ut` | `n` | Toggle Treesitter context |
 | `<leader>n` | `n` | Notification history |
 | `<leader>un` | `n` | Dismiss all notifications |
 | `<leader>snl` / `<leader>snh` / `<leader>sna` / `<leader>snd` | `n` | Noice last / history / all / dismiss messages |
-| `<c-f>` / `<c-b>` | `i`, `n`, `s` | Scroll LSP documentation forward / backward (`noice.nvim`) |
 | `<Esc><Esc>` | `t` | Exit terminal mode |
 
 ---
@@ -164,6 +133,5 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
 ## Linux Notes
 
 - **Requirements**: Neovim `>= 0.11.2`, `git`, `curl`, `ripgrep` (`rg`), `fd`, `tree-sitter-cli`, a C compiler (`gcc`/`clang`/`zig`), and a [Nerd Font](https://www.nerdfonts.com/) in your terminal.
-- **Language toolchains (for Mason)**: `python` (with `venv`), `node`/`npm`, and `jdk` (for `jdtls`).
 - **Config location**: `~/.config/nvim`. `lazy-lock.json` pins plugin versions.
 

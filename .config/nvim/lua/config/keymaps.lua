@@ -80,15 +80,6 @@ map("n", "<S-Tab>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "<F2>", "<cmd>bfirst<cr>", { desc = "First Buffer" })
 map("n", "<F3>", "<cmd>blast<cr>", { desc = "Last Buffer" })
 
--- Diagnostics & Terminal
-map("n", "]d", function()
-	vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = "Next diagnostic" })
-map("n", "[d", function()
-	vim.diagnostic.jump({ count = -1, float = true })
-end, { desc = "Previous diagnostic" })
-map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
-
 -- File explorer: stay inside the directory nvim was started with
 -- (e.g. `nvim ~/project/lua/`) instead of jumping to the LazyVim root,
 -- which for a folder named `lua` resolves to its parent.

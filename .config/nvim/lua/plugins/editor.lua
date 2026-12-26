@@ -115,7 +115,6 @@ return {
 	-- Todo Comments
 	{
 		"folke/todo-comments.nvim",
-		cmd = { "TodoTrouble" },
 		event = "LazyFile",
 		opts = {},
 		keys = {
@@ -143,24 +142,13 @@ return {
 		},
 	},
 
-	-- Diagnostics List
-	{
-		"folke/trouble.nvim",
-		cmd = { "Trouble" },
-		opts = {},
-		keys = {
-			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
-			{ "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
-		},
-	},
-
 	-- Render Markdown
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
 		ft = { "markdown" }, -- 'codecompanion', 'Avante', 'quarto'...
 		dependencies = {
 			"nvim-treesitter/nvim-treesitter",
-			"nvim-mini/mini.nvim", -- or  'nvim-tree/nvim-web-devicons' if you use devicons
+			"nvim-mini/mini.icons",
 		},
 		keys = {
 			{ "<leader>mr", "<cmd>RenderMarkdown toggle<cr>", desc = "Markdown: toggle render" },

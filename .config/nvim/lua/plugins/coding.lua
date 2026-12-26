@@ -1,15 +1,15 @@
 return {
-	-- Autocompletion (blink.cmp - LazyVim default)
+	-- Autocompletion (blink.cmp - no LSP source)
 	{
 		"saghen/blink.cmp",
-		opts = {
-			keymap = {
+		opts = function(_, opts)
+			opts.keymap = {
 				preset = "default",
 				["<CR>"] = { "accept", "fallback" },
 				["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
 				["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-			},
-			completion = {
+			}
+			opts.completion = vim.tbl_deep_extend("force", opts.completion or {}, {
 				menu = {
 					border = "rounded",
 					winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
@@ -19,8 +19,10 @@ return {
 					auto_show_delay_ms = 200,
 					window = { border = "rounded" },
 				},
-			},
-		},
+			})
+			opts.sources = opts.sources or {}
+			opts.sources.default = { "path", "snippets", "buffer" }
+		end,
 	},
 
 	-- Auto Pairs
