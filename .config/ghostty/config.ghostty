@@ -41,7 +41,7 @@ clipboard-read = allow
 clipboard-write = allow
 
 # tmux
-command = /bin/zsh -l -c "tmux attach || tmux" # umcomment if you want to start up tmux
+#command = /bin/zsh -l -c "tmux attach || tmux" # umcomment if you want to start up tmux
 
 # keybindings
 # copy and paste
