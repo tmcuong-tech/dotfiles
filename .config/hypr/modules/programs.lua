@@ -1,6 +1,6 @@
 -- Commands used by keybinds.lua.
 return {
-	terminal = "ghostty",
+	terminal = "ghostty", -- "ghostty" "kitty" "alacritty"
 	file_manager = "nautilus",
 	browser = "xdg-open https://",
 	screenshot_region = "hyprshot -m region",
