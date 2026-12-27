@@ -1,0 +1,569 @@
+{
+    "classes": [
+        {
+            "classInfos": [
+                {
+                    "name": "QML.Element",
+                    "value": "auto"
+                },
+                {
+                    "name": "QML.Singleton",
+                    "value": "true"
+                }
+            ],
+            "className": "SystemServices",
+            "final": true,
+            "lineNumber": 15,
+            "methods": [
+                {
+                    "access": "public",
+                    "index": 11,
+                    "lineNumber": 29,
+                    "name": "requestScreenRecordingSnapshot",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "requestId",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "subject",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 12,
+                    "lineNumber": 30,
+                    "name": "requestHyprlandSnapshot",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "sourcePath",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "cachePath",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "cacheDir",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "targetWidth",
+                            "type": "int"
+                        },
+                        {
+                            "name": "targetHeight",
+                            "type": "int"
+                        },
+                        {
+                            "name": "quality",
+                            "type": "int"
+                        }
+                    ],
+                    "index": 13,
+                    "lineNumber": 31,
+                    "name": "generateWallpaperThumbnail",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 14,
+                    "lineNumber": 37,
+                    "name": "requestBrightness",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "value",
+                            "type": "double"
+                        }
+                    ],
+                    "index": 15,
+                    "lineNumber": 38,
+                    "name": "setBrightness",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 16,
+                    "lineNumber": 39,
+                    "name": "requestVolume",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "value",
+                            "type": "double"
+                        }
+                    ],
+                    "index": 17,
+                    "lineNumber": 40,
+                    "name": "setVolume",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 18,
+                    "lineNumber": 41,
+                    "name": "requestTlpState",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "mode",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "sudoPassword",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "promptForPassword",
+                            "type": "bool"
+                        }
+                    ],
+                    "index": 19,
+                    "lineNumber": 42,
+                    "name": "setTlpMode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "mode",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "sudoPassword",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 20,
+                    "isCloned": true,
+                    "lineNumber": 42,
+                    "name": "setTlpMode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "mode",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 21,
+                    "isCloned": true,
+                    "lineNumber": 42,
+                    "name": "setTlpMode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 22,
+                    "lineNumber": 45,
+                    "name": "cancelTlpApply",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "driver",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 23,
+                    "lineNumber": 46,
+                    "name": "requestPowerProfileState",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 24,
+                    "isCloned": true,
+                    "lineNumber": 46,
+                    "name": "requestPowerProfileState",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "driver",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "mode",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "sudoPassword",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "promptForPassword",
+                            "type": "bool"
+                        }
+                    ],
+                    "index": 25,
+                    "lineNumber": 47,
+                    "name": "setPowerProfileMode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "driver",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "mode",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "sudoPassword",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 26,
+                    "isCloned": true,
+                    "lineNumber": 47,
+                    "name": "setPowerProfileMode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "driver",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "mode",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 27,
+                    "isCloned": true,
+                    "lineNumber": 47,
+                    "name": "setPowerProfileMode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 28,
+                    "lineNumber": 51,
+                    "name": "cancelPowerProfileApply",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "clientId",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "active",
+                            "type": "bool"
+                        }
+                    ],
+                    "index": 29,
+                    "lineNumber": 52,
+                    "name": "setCavaClientActive",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 30,
+                    "lineNumber": 53,
+                    "name": "ensureUserConfigAvailable",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": true,
+                    "index": 0,
+                    "lineNumber": 19,
+                    "name": "screenRecordingActive",
+                    "notify": "screenRecordingActiveChanged",
+                    "override": false,
+                    "read": "screenRecordingActive",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": true,
+                    "index": 1,
+                    "lineNumber": 20,
+                    "name": "cavaLevels",
+                    "notify": "cavaLevelsChanged",
+                    "override": false,
+                    "read": "cavaLevels",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QVariantList",
+                    "user": false,
+                    "virtual": false
+                }
+            ],
+            "qualifiedClassName": "SystemServices",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "appName",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "summary",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "body",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 0,
+                    "lineNumber": 56,
+                    "name": "notificationReceived",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 1,
+                    "lineNumber": 57,
+                    "name": "screenRecordingActiveChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "requestId",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "subject",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "payloadJson",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 2,
+                    "lineNumber": 58,
+                    "name": "hyprlandSnapshotReady",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "sourcePath",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "cachePath",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "cacheAvailable",
+                            "type": "bool"
+                        },
+                        {
+                            "name": "updated",
+                            "type": "bool"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 3,
+                    "lineNumber": 62,
+                    "name": "wallpaperThumbnailFinished",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "value",
+                            "type": "double"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 4,
+                    "lineNumber": 67,
+                    "name": "brightnessSnapshotReady",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "value",
+                            "type": "double"
+                        },
+                        {
+                            "name": "success",
+                            "type": "bool"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 5,
+                    "lineNumber": 68,
+                    "name": "brightnessSetFinished",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "value",
+                            "type": "double"
+                        },
+                        {
+                            "name": "muted",
+                            "type": "bool"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 6,
+                    "lineNumber": 69,
+                    "name": "volumeSnapshotReady",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "value",
+                            "type": "double"
+                        },
+                        {
+                            "name": "success",
+                            "type": "bool"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 7,
+                    "lineNumber": 70,
+                    "name": "volumeSetFinished",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "available",
+                            "type": "bool"
+                        },
+                        {
+                            "name": "profile",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "output",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 8,
+                    "lineNumber": 71,
+                    "name": "tlpStateReady",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "success",
+                            "type": "bool"
+                        },
+                        {
+                            "name": "exitCode",
+                            "type": "int"
+                        },
+                        {
+                            "name": "output",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "errorString",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 9,
+                    "lineNumber": 72,
+                    "name": "tlpSetFinished",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 10,
+                    "lineNumber": 73,
+                    "name": "cavaLevelsChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "SystemServices.h",
+    "outputRevision": 69
+}

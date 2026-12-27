@@ -1,0 +1,30 @@
+<RCC>
+  <qresource prefix="/qt/qml/TideIsland/">
+    <file alias="Main.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Main.qml</file>
+    <file alias="Theme.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Theme.qml</file>
+    <file alias="ConfigStore.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ConfigStore.qml</file>
+    <file alias="PagePanel.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/PagePanel.qml</file>
+    <file alias="ConfigTextField.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ConfigTextField.qml</file>
+    <file alias="HiddenPathDialog.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/HiddenPathDialog.qml</file>
+    <file alias="General.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/General.qml</file>
+    <file alias="CustomPage.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/CustomPage.qml</file>
+    <file alias="Wallpaper.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Wallpaper.qml</file>
+    <file alias="WallpaperSettings.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/WallpaperSettings.qml</file>
+    <file alias="TlpSettings.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/TlpSettings.qml</file>
+    <file alias="WeatherSettings.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/WeatherSettings.qml</file>
+    <file alias="FontSettings.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/FontSettings.qml</file>
+    <file alias="Interaction.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Interaction.qml</file>
+    <file alias="Shortcut.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Shortcut.qml</file>
+    <file alias="ApplicationLauncherSettings.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ApplicationLauncherSettings.qml</file>
+    <file alias="LockScreenSettings.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/LockScreenSettings.qml</file>
+    <file alias="LockScreenView.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockScreenView.qml</file>
+    <file alias="LockCard.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockCard.qml</file>
+    <file alias="LockGlyph.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockGlyph.qml</file>
+    <file alias="LockAction.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockAction.qml</file>
+    <file alias="LockScreenTransition.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockScreenTransition.qml</file>
+    <file alias="LockLayoutHandle.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockLayoutHandle.qml</file>
+    <file alias="LockGauge.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockGauge.qml</file>
+    <file alias="LockCalendar.qml">/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/../qml/lockscreen/LockCalendar.qml</file>
+  </qresource>
+</RCC>
+

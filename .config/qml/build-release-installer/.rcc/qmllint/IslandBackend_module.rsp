@@ -1,0 +1,12 @@
+-I
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer
+-I
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend
+-I
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer
+-I
+/usr/lib/qt6/qml
+--resource
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/.qt/rcc/qmake_IslandBackend.qrc
+--module
+IslandBackend

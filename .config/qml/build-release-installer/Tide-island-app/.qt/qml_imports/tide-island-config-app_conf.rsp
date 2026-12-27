@@ -1,0 +1,14 @@
+-rootPath
+/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app
+-cmake-output
+-output-file
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/qml_imports/tide-island-config-app_conf.cmake
+-importPath
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app
+-importPath
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/TideIsland
+-importPath
+/usr/lib/qt6/qml
+-qrcFiles
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/qmake_TideIsland.qrc
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/tide-island-config-app_raw_qml_0.qrc

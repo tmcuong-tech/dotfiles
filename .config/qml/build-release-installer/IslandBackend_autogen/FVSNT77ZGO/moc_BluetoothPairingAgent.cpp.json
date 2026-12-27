@@ -1,0 +1,467 @@
+{
+    "classes": [
+        {
+            "classInfos": [
+                {
+                    "name": "QML.Element",
+                    "value": "auto"
+                },
+                {
+                    "name": "QML.Singleton",
+                    "value": "true"
+                },
+                {
+                    "name": "D-Bus Interface",
+                    "value": "org.bluez.Agent1"
+                }
+            ],
+            "className": "BluetoothPairingAgent",
+            "final": true,
+            "lineNumber": 14,
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "secret",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 13,
+                    "lineNumber": 52,
+                    "name": "submitSecret",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 14,
+                    "lineNumber": 53,
+                    "name": "confirmRequest",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 15,
+                    "lineNumber": 54,
+                    "name": "rejectRequest",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 16,
+                    "lineNumber": 55,
+                    "name": "cancelRequest",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "lineNumber": 20,
+                    "name": "registered",
+                    "notify": "registeredChanged",
+                    "override": false,
+                    "read": "registered",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "lineNumber": 21,
+                    "name": "registrationError",
+                    "notify": "registrationErrorChanged",
+                    "override": false,
+                    "read": "registrationError",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "lineNumber": 22,
+                    "name": "requestActive",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "requestActive",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "lineNumber": 23,
+                    "name": "requestKind",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "requestKind",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 4,
+                    "lineNumber": 24,
+                    "name": "requestRequiresInput",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "requestRequiresInput",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 5,
+                    "lineNumber": 25,
+                    "name": "requestNumericInput",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "requestNumericInput",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 6,
+                    "lineNumber": 26,
+                    "name": "requestRequiresConfirmation",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "requestRequiresConfirmation",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 7,
+                    "lineNumber": 27,
+                    "name": "devicePath",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "devicePath",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 8,
+                    "lineNumber": 28,
+                    "name": "deviceName",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "deviceName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 9,
+                    "lineNumber": 29,
+                    "name": "promptTitle",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "promptTitle",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 10,
+                    "lineNumber": 30,
+                    "name": "promptMessage",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "promptMessage",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 11,
+                    "lineNumber": 31,
+                    "name": "displayedCode",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "displayedCode",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 12,
+                    "lineNumber": 32,
+                    "name": "displayedEnteredCount",
+                    "notify": "requestChanged",
+                    "override": false,
+                    "read": "displayedEnteredCount",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "int",
+                    "user": false,
+                    "virtual": false
+                }
+            ],
+            "qualifiedClassName": "BluetoothPairingAgent",
+            "signals": [
+                {
+                    "access": "public",
+                    "index": 0,
+                    "lineNumber": 58,
+                    "name": "registeredChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 1,
+                    "lineNumber": 59,
+                    "name": "registrationErrorChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 2,
+                    "lineNumber": 60,
+                    "name": "requestChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "index": 3,
+                    "lineNumber": 63,
+                    "name": "Release",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "device",
+                            "type": "QDBusObjectPath"
+                        }
+                    ],
+                    "index": 4,
+                    "lineNumber": 64,
+                    "name": "RequestPinCode",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "device",
+                            "type": "QDBusObjectPath"
+                        },
+                        {
+                            "name": "pincode",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 5,
+                    "lineNumber": 65,
+                    "name": "DisplayPinCode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "device",
+                            "type": "QDBusObjectPath"
+                        }
+                    ],
+                    "index": 6,
+                    "lineNumber": 66,
+                    "name": "RequestPasskey",
+                    "returnType": "uint"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "device",
+                            "type": "QDBusObjectPath"
+                        },
+                        {
+                            "name": "passkey",
+                            "type": "uint"
+                        },
+                        {
+                            "name": "entered",
+                            "type": "ushort"
+                        }
+                    ],
+                    "index": 7,
+                    "lineNumber": 67,
+                    "name": "DisplayPasskey",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "device",
+                            "type": "QDBusObjectPath"
+                        },
+                        {
+                            "name": "passkey",
+                            "type": "uint"
+                        }
+                    ],
+                    "index": 8,
+                    "lineNumber": 68,
+                    "name": "RequestConfirmation",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "device",
+                            "type": "QDBusObjectPath"
+                        }
+                    ],
+                    "index": 9,
+                    "lineNumber": 69,
+                    "name": "RequestAuthorization",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "device",
+                            "type": "QDBusObjectPath"
+                        },
+                        {
+                            "name": "uuid",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 10,
+                    "lineNumber": 70,
+                    "name": "AuthorizeService",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 11,
+                    "lineNumber": 71,
+                    "name": "Cancel",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "name",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "oldOwner",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "newOwner",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 12,
+                    "lineNumber": 74,
+                    "name": "handleBluezNameOwnerChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                },
+                {
+                    "access": "protected",
+                    "name": "QDBusContext"
+                }
+            ]
+        }
+    ],
+    "inputFile": "BluetoothPairingAgent.h",
+    "outputRevision": 69
+}
