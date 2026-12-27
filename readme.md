@@ -50,7 +50,7 @@ sudo pacman -S --needed \
 ### Desktop helpers and Bluetooth
 
 ```sh
-sudo pacman -S --needed hyprshot hyprsunset satty grim slurp playerctl cava \
+sudo pacman -S --needed hyprshot hyprsunset brightnessctl wl-clipboard cliphist satty grim slurp playerctl cava \
   hypridle hyprpolkitagent power-profiles-daemon zenity imagemagick python-pywal
 ```
 
