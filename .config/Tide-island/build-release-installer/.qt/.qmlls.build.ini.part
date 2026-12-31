@@ -1,7 +1,7 @@
-1\sourcePath="/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app"
-1\importPaths="/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app:/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/TideIsland:/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer:/usr/lib/qt6/qml"
-1\resourceFiles="/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/qmake_TideIsland.qrc:/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/tide-island-config-app_raw_qml_0.qrc"
-2\sourcePath="/home/tmcuong/dotfiles/.config/Tide-island"
-2\importPaths="/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer:/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend:/usr/lib/qt6/qml"
-2\resourceFiles="/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/.qt/rcc/qmake_IslandBackend.qrc"
+1\sourcePath="/home/tmcuong/Downloads/Tide-island/Tide-island-app"
+1\importPaths="/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app:/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/TideIsland:/home/tmcuong/Downloads/Tide-island/build-release-installer:/usr/lib/qt6/qml"
+1\resourceFiles="/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/qmake_TideIsland.qrc:/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/tide-island-config-app_raw_qml_0.qrc"
+2\sourcePath="/home/tmcuong/Downloads/Tide-island"
+2\importPaths="/home/tmcuong/Downloads/Tide-island/build-release-installer:/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend:/usr/lib/qt6/qml"
+2\resourceFiles="/home/tmcuong/Downloads/Tide-island/build-release-installer/.qt/rcc/qmake_IslandBackend.qrc"
 size=2

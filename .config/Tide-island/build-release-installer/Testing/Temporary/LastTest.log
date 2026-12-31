@@ -1,10 +1,10 @@
-Start testing: Dec 26 23:49 +07
+Start testing: Jan 01 02:18 +07
 ----------------------------------------------------------
 1/3 Testing: tlp_password
 1/3 Test: tlp_password
-Command: "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/tlp_password_tests"
-Directory: /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer
-"tlp_password" start time: Dec 26 23:49 +07
+Command: "/home/tmcuong/Downloads/Tide-island/build-release-installer/tlp_password_tests"
+Directory: /home/tmcuong/Downloads/Tide-island/build-release-installer
+"tlp_password" start time: Jan 01 02:18 +07
 Output:
 ----------------------------------------------------------
 ********* Start testing of TlpPasswordTests *********
@@ -79,21 +79,21 @@ QWARN  : TlpPasswordTests::emptyPassword() [SystemServices] pw-mon is not availa
 QWARN  : TlpPasswordTests::emptyPassword() [SystemServices] dbus-monitor is not available; portal recording monitoring is disabled
 PASS   : TlpPasswordTests::emptyPassword()
 PASS   : TlpPasswordTests::cleanupTestCase()
-Totals: 19 passed, 0 failed, 0 skipped, 0 blacklisted, 971ms
+Totals: 19 passed, 0 failed, 0 skipped, 0 blacklisted, 963ms
 ********* Finished testing of TlpPasswordTests *********
 <end of output>
-Test time =   0.99 sec
+Test time =   1.01 sec
 ----------------------------------------------------------
 Test Passed.
-"tlp_password" end time: Dec 26 23:49 +07
-"tlp_password" time elapsed: 00:00:00
+"tlp_password" end time: Jan 01 02:18 +07
+"tlp_password" time elapsed: 00:00:01
 ----------------------------------------------------------
 
 2/3 Testing: tide_island_shortcut_config
 2/3 Test: tide_island_shortcut_config
-Command: "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide_island_shortcut_config_tests"
-Directory: /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app
-"tide_island_shortcut_config" start time: Dec 26 23:49 +07
+Command: "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide_island_shortcut_config_tests"
+Directory: /home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app
+"tide_island_shortcut_config" start time: Jan 01 02:18 +07
 Output:
 ----------------------------------------------------------
 ********* Start testing of ShortcutConfigTests *********
@@ -125,29 +125,29 @@ PASS   : ShortcutConfigTests::configAppColorSchemePersists()
 PASS   : ShortcutConfigTests::powerProfileDetectionResolvesCorrectly()
 PASS   : ShortcutConfigTests::shortcutCommandsHonorInstallPathOverride()
 PASS   : ShortcutConfigTests::cleanupTestCase()
-Totals: 27 passed, 0 failed, 0 skipped, 0 blacklisted, 66ms
+Totals: 27 passed, 0 failed, 0 skipped, 0 blacklisted, 53ms
 ********* Finished testing of ShortcutConfigTests *********
 <end of output>
-Test time =   0.08 sec
+Test time =   0.07 sec
 ----------------------------------------------------------
 Test Passed.
-"tide_island_shortcut_config" end time: Dec 26 23:49 +07
+"tide_island_shortcut_config" end time: Jan 01 02:18 +07
 "tide_island_shortcut_config" time elapsed: 00:00:00
 ----------------------------------------------------------
 
 3/3 Testing: tide_island_config_qml
 3/3 Test: tide_island_config_qml
-Command: "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app" "--validate-qml"
-Directory: /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app
-"tide_island_config_qml" start time: Dec 26 23:49 +07
+Command: "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app" "--validate-qml"
+Directory: /home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app
+"tide_island_config_qml" start time: Jan 01 02:18 +07
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.25 sec
+Test time =   0.21 sec
 ----------------------------------------------------------
 Test Passed.
-"tide_island_config_qml" end time: Dec 26 23:49 +07
+"tide_island_config_qml" end time: Jan 01 02:18 +07
 "tide_island_config_qml" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 26 23:49 +07
+End testing: Jan 01 02:18 +07

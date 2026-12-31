@@ -1,6 +1,6 @@
-/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/lyricsmpris_autogen/2IS6JMR76J/moc_LyricsMprisApp.cpp: /home/tmcuong/dotfiles/.config/Tide-island/lyricsmpris/LyricsMprisApp.h \
-  /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/lyricsmpris_autogen/moc_predefs.h \
-  /home/tmcuong/dotfiles/.config/Tide-island/lyricsmpris/LyricsCore.h \
+/home/tmcuong/Downloads/Tide-island/build-release-installer/lyricsmpris_autogen/2IS6JMR76J/moc_LyricsMprisApp.cpp: /home/tmcuong/Downloads/Tide-island/lyricsmpris/LyricsMprisApp.h \
+  /home/tmcuong/Downloads/Tide-island/build-release-installer/lyricsmpris_autogen/moc_predefs.h \
+  /home/tmcuong/Downloads/Tide-island/lyricsmpris/LyricsCore.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \

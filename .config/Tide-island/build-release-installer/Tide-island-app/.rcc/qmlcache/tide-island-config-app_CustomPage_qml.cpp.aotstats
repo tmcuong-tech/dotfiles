@@ -144,7 +144,7 @@
                         {
                             "codegenResult": 2,
                             "column": 5,
-                            "durationMicroseconds": 5000,
+                            "durationMicroseconds": 3000,
                             "functionName": "loadFromConfig",
                             "line": 133,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -616,7 +616,7 @@
                         {
                             "codegenResult": 0,
                             "column": 23,
-                            "durationMicroseconds": 2000,
+                            "durationMicroseconds": 1000,
                             "functionName": "color",
                             "line": 448,
                             "message": ""
@@ -1000,7 +1000,7 @@
                         {
                             "codegenResult": 0,
                             "column": 20,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 618,
                             "message": ""
@@ -1046,7 +1046,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/CustomPage.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/CustomPage.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

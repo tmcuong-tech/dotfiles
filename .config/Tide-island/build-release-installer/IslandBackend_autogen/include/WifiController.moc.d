@@ -1,7 +1,7 @@
-/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/include/WifiController.moc: /home/tmcuong/dotfiles/.config/Tide-island/backend/WifiController.cpp \
-  /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/moc_predefs.h \
-  /home/tmcuong/dotfiles/.config/Tide-island/backend/WifiController.h \
-  /home/tmcuong/dotfiles/.config/Tide-island/backend/WifiNetworkModel.h \
+/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/include/WifiController.moc: /home/tmcuong/Downloads/Tide-island/backend/WifiController.cpp \
+  /home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/moc_predefs.h \
+  /home/tmcuong/Downloads/Tide-island/backend/WifiController.h \
+  /home/tmcuong/Downloads/Tide-island/backend/WifiNetworkModel.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \

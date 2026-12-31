@@ -1,6 +1,6 @@
-/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/tlp_password_tests_autogen/include/tlp_password_tests.moc: /home/tmcuong/dotfiles/.config/Tide-island/backend/tests/tlp_password_tests.cpp \
-  /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/tlp_password_tests_autogen/moc_predefs.h \
-  /home/tmcuong/dotfiles/.config/Tide-island/backend/SystemServices.h \
+/home/tmcuong/Downloads/Tide-island/build-release-installer/tlp_password_tests_autogen/include/tlp_password_tests.moc: /home/tmcuong/Downloads/Tide-island/backend/tests/tlp_password_tests.cpp \
+  /home/tmcuong/Downloads/Tide-island/build-release-installer/tlp_password_tests_autogen/moc_predefs.h \
+  /home/tmcuong/Downloads/Tide-island/backend/SystemServices.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \

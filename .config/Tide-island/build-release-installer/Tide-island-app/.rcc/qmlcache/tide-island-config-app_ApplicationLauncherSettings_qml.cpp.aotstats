@@ -515,7 +515,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 222,
-                            "message": "Cannot load property name from (component in /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ApplicationLauncherSettings.qml)::modelData with type QVariant."
+                            "message": "Cannot load property name from (component in /home/tmcuong/Downloads/Tide-island/Tide-island-app/ApplicationLauncherSettings.qml)::modelData with type QVariant."
                         },
                         {
                             "codegenResult": 0,
@@ -579,7 +579,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 236,
-                            "message": "Cannot load property id from (component in /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ApplicationLauncherSettings.qml)::modelData with type QVariant."
+                            "message": "Cannot load property id from (component in /home/tmcuong/Downloads/Tide-island/Tide-island-app/ApplicationLauncherSettings.qml)::modelData with type QVariant."
                         },
                         {
                             "codegenResult": 0,
@@ -832,7 +832,7 @@
                         {
                             "codegenResult": 0,
                             "column": 20,
-                            "durationMicroseconds": 2000,
+                            "durationMicroseconds": 1000,
                             "functionName": "color",
                             "line": 318,
                             "message": ""
@@ -894,7 +894,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ApplicationLauncherSettings.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/ApplicationLauncherSettings.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

@@ -62,7 +62,7 @@
                             "message": "Cannot access value for name backend"
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ConfigStore.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/ConfigStore.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

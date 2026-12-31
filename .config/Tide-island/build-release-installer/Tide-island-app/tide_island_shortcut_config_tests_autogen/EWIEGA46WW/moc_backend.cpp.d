@@ -1,5 +1,5 @@
-/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide_island_shortcut_config_tests_autogen/EWIEGA46WW/moc_backend.cpp: /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/backend.hpp \
-  /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide_island_shortcut_config_tests_autogen/moc_predefs.h \
+/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide_island_shortcut_config_tests_autogen/EWIEGA46WW/moc_backend.cpp: /home/tmcuong/Downloads/Tide-island/Tide-island-app/backend.hpp \
+  /home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide_island_shortcut_config_tests_autogen/moc_predefs.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \

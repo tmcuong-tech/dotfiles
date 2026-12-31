@@ -1,5 +1,5 @@
-/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/FVSNT77ZGO/moc_SystemStats.cpp: /home/tmcuong/dotfiles/.config/Tide-island/backend/SystemStats.h \
-  /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/moc_predefs.h \
+/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/FVSNT77ZGO/moc_SystemStats.cpp: /home/tmcuong/Downloads/Tide-island/backend/SystemStats.h \
+  /home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/moc_predefs.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \

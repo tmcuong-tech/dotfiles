@@ -904,7 +904,7 @@
                         {
                             "codegenResult": 0,
                             "column": 24,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 2000,
                             "functionName": "color",
                             "line": 374,
                             "message": ""
@@ -998,7 +998,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/TlpSettings.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/TlpSettings.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

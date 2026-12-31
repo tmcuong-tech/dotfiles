@@ -152,7 +152,7 @@
                         {
                             "codegenResult": 0,
                             "column": 16,
-                            "durationMicroseconds": 7000,
+                            "durationMicroseconds": 6000,
                             "functionName": "color",
                             "line": 133,
                             "message": ""
@@ -974,7 +974,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/HiddenPathDialog.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/HiddenPathDialog.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

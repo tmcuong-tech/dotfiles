@@ -72,7 +72,7 @@
                         {
                             "codegenResult": 2,
                             "column": 28,
-                            "durationMicroseconds": 2000,
+                            "durationMicroseconds": 0,
                             "functionName": "forecast",
                             "line": 61,
                             "message": "Cannot generate efficient code for storing an array in a non-sequence type"
@@ -224,7 +224,7 @@
                         {
                             "codegenResult": 2,
                             "column": 40,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "showSystem",
                             "line": 95,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -296,7 +296,7 @@
                         {
                             "codegenResult": 0,
                             "column": 39,
-                            "durationMicroseconds": 2000,
+                            "durationMicroseconds": 0,
                             "functionName": "passwordY",
                             "line": 109,
                             "message": ""
@@ -336,7 +336,7 @@
                         {
                             "codegenResult": 2,
                             "column": 45,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 0,
                             "functionName": "quietClockShift",
                             "line": 125,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -400,7 +400,7 @@
                         {
                             "codegenResult": 2,
                             "column": 5,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "finishMove",
                             "line": 197,
                             "message": "Cannot generate efficient code for LoadElement with non-list base type LockScreenView::pendingPositions with type QVariant (adjusted to QJSValue, stored as QJSValue)"
@@ -592,7 +592,7 @@
                         {
                             "codegenResult": 0,
                             "column": 25,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "onAuthErrorChanged",
                             "line": 323,
                             "message": ""
@@ -672,7 +672,7 @@
                         {
                             "codegenResult": 0,
                             "column": 18,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "enabled",
                             "line": 358,
                             "message": ""
@@ -752,7 +752,7 @@
                         {
                             "codegenResult": 2,
                             "column": 21,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "source",
                             "line": 395,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -848,7 +848,7 @@
                         {
                             "codegenResult": 2,
                             "column": 19,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "blur",
                             "line": 425,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -1000,7 +1000,7 @@
                         {
                             "codegenResult": 0,
                             "column": 16,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "width",
                             "line": 480,
                             "message": ""
@@ -1072,7 +1072,7 @@
                         {
                             "codegenResult": 2,
                             "column": 53,
-                            "durationMicroseconds": 5000,
+                            "durationMicroseconds": 2000,
                             "functionName": "layoutPosition",
                             "line": 498,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -1112,7 +1112,7 @@
                         {
                             "codegenResult": 0,
                             "column": 22,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 0,
                             "functionName": "offsetY",
                             "line": 508,
                             "message": ""
@@ -2203,7 +2203,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 841,
-                            "message": "Cannot load property dayLabel from (component in /home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockScreenView.qml)::day with type QVariant."
+                            "message": "Cannot load property dayLabel from (component in /home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockScreenView.qml)::day with type QVariant."
                         },
                         {
                             "codegenResult": 0,
@@ -2243,7 +2243,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "name",
                             "line": 853,
-                            "message": "Cannot load property weatherType from (component in /home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockScreenView.qml)::day with type QVariant."
+                            "message": "Cannot load property weatherType from (component in /home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockScreenView.qml)::day with type QVariant."
                         },
                         {
                             "codegenResult": 0,
@@ -2275,7 +2275,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 860,
-                            "message": "Cannot load property maxTemp from (component in /home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockScreenView.qml)::day with type QVariant."
+                            "message": "Cannot load property maxTemp from (component in /home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockScreenView.qml)::day with type QVariant."
                         },
                         {
                             "codegenResult": 0,
@@ -2432,7 +2432,7 @@
                         {
                             "codegenResult": 2,
                             "column": 53,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 2000,
                             "functionName": "layoutPosition",
                             "line": 908,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -2568,7 +2568,7 @@
                         {
                             "codegenResult": 2,
                             "column": 53,
-                            "durationMicroseconds": 2000,
+                            "durationMicroseconds": 1000,
                             "functionName": "layoutPosition",
                             "line": 944,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -3560,7 +3560,7 @@
                         {
                             "codegenResult": 2,
                             "column": 53,
-                            "durationMicroseconds": 5000,
+                            "durationMicroseconds": 2000,
                             "functionName": "layoutPosition",
                             "line": 1234,
                             "message": "Cannot generate efficient code for call to untyped JavaScript function"
@@ -4651,7 +4651,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "glyph",
                             "line": 1542,
-                            "message": "Cannot load property glyph from (component in /home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockScreenView.qml)::modelData with type QVariant."
+                            "message": "Cannot load property glyph from (component in /home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockScreenView.qml)::modelData with type QVariant."
                         },
                         {
                             "codegenResult": 2,
@@ -4667,7 +4667,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "armed",
                             "line": 1544,
-                            "message": "Cannot load property action from (component in /home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockScreenView.qml)::modelData with type QVariant."
+                            "message": "Cannot load property action from (component in /home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockScreenView.qml)::modelData with type QVariant."
                         },
                         {
                             "codegenResult": 2,
@@ -4886,7 +4886,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockScreenView.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockScreenView.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

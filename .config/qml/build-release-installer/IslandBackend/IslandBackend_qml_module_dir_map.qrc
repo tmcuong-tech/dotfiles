@@ -1,6 +1,0 @@
-<RCC>
-  <qresource prefix="/">
-    <file alias="/qt/qml/IslandBackend">/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend</file>
-
-  </qresource>
-</RCC>

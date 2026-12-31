@@ -80,7 +80,7 @@
                         {
                             "codegenResult": 2,
                             "column": 5,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 2000,
                             "functionName": "hoverActionValue",
                             "line": 110,
                             "message": "function without return type annotation returns call to method normalizedHoverAction, returning QJSValue. This may prevent proper compilation to Cpp."
@@ -264,7 +264,7 @@
                         {
                             "codegenResult": 0,
                             "column": 24,
-                            "durationMicroseconds": 5000,
+                            "durationMicroseconds": 4000,
                             "functionName": "color",
                             "line": 221,
                             "message": ""
@@ -2030,7 +2030,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Interaction.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/Interaction.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

@@ -120,7 +120,7 @@
                         {
                             "codegenResult": 0,
                             "column": 31,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "left",
                             "line": 49,
                             "message": ""
@@ -134,7 +134,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/WallpaperSettings.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/WallpaperSettings.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

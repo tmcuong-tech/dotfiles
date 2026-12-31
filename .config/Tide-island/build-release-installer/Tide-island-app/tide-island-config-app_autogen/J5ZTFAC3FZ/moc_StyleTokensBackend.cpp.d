@@ -1,5 +1,5 @@
-/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/J5ZTFAC3FZ/moc_StyleTokensBackend.cpp: /home/tmcuong/dotfiles/.config/Tide-island/backend/StyleTokensBackend.h \
-  /home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/moc_predefs.h \
+/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/J5ZTFAC3FZ/moc_StyleTokensBackend.cpp: /home/tmcuong/Downloads/Tide-island/backend/StyleTokensBackend.h \
+  /home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/moc_predefs.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \

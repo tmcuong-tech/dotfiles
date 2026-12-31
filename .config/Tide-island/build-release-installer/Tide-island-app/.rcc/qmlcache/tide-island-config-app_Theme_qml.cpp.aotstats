@@ -16,7 +16,7 @@
                         {
                             "codegenResult": 0,
                             "column": 43,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 3000,
                             "functionName": "totalBgColor",
                             "line": 9,
                             "message": ""
@@ -152,7 +152,7 @@
                         {
                             "codegenResult": 0,
                             "column": 47,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 3000,
                             "functionName": "buttonHoverColor",
                             "line": 29,
                             "message": ""
@@ -248,7 +248,7 @@
                         {
                             "codegenResult": 0,
                             "column": 43,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 3000,
                             "functionName": "overlayColor",
                             "line": 42,
                             "message": ""
@@ -318,7 +318,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Theme.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/Theme.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

@@ -1,14 +1,14 @@
 tide-island-config-app_autogen/timestamp: \
-	/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/CMakeLists.txt \
-	/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/backend.cpp \
-	/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/backend.hpp \
-	/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/main.cpp \
-	/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/resources.qrc \
-	/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/tide-island-config.desktop \
-	/home/tmcuong/dotfiles/.config/Tide-island/backend/StyleTokensBackend.cpp \
-	/home/tmcuong/dotfiles/.config/Tide-island/backend/StyleTokensBackend.h \
-	/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/qml_imports/tide-island-config-app_conf.cmake \
-	/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/moc_predefs.h \
+	/home/tmcuong/Downloads/Tide-island/Tide-island-app/CMakeLists.txt \
+	/home/tmcuong/Downloads/Tide-island/Tide-island-app/backend.cpp \
+	/home/tmcuong/Downloads/Tide-island/Tide-island-app/backend.hpp \
+	/home/tmcuong/Downloads/Tide-island/Tide-island-app/main.cpp \
+	/home/tmcuong/Downloads/Tide-island/Tide-island-app/resources.qrc \
+	/home/tmcuong/Downloads/Tide-island/Tide-island-app/tide-island-config.desktop \
+	/home/tmcuong/Downloads/Tide-island/backend/StyleTokensBackend.cpp \
+	/home/tmcuong/Downloads/Tide-island/backend/StyleTokensBackend.h \
+	/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/.qt/qml_imports/tide-island-config-app_conf.cmake \
+	/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/moc_predefs.h \
 	/usr/include/alloca.h \
 	/usr/include/asm-generic/bitsperlong.h \
 	/usr/include/asm-generic/errno-base.h \

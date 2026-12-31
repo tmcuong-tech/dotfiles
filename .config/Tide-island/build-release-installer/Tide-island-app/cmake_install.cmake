@@ -1,4 +1,4 @@
-# Install script for directory: /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app
+# Install script for directory: /home/tmcuong/Downloads/Tide-island/Tide-island-app
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -49,7 +49,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/tide-island-config-app"
          RPATH "")
   endif()
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE EXECUTABLE FILES "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE EXECUTABLE FILES "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/tide-island-config-app" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/tide-island-config-app")
     if(CMAKE_INSTALL_DO_STRIP)
@@ -59,16 +59,16 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/qt6/qml" TYPE DIRECTORY FILES "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/TideIsland" REGEX "/[^/]*\\.qrc$" EXCLUDE)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/qt6/qml" TYPE DIRECTORY FILES "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/TideIsland" REGEX "/[^/]*\\.qrc$" EXCLUDE)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications" TYPE FILE FILES "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config.desktop")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications" TYPE FILE FILES "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config.desktop")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/install_local_manifest.txt"
+  file(WRITE "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

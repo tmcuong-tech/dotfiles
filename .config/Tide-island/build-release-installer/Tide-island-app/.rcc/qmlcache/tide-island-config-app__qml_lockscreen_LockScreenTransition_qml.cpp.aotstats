@@ -104,7 +104,7 @@
                         {
                             "codegenResult": 0,
                             "column": 22,
-                            "durationMicroseconds": 2000,
+                            "durationMicroseconds": 0,
                             "functionName": "type",
                             "line": 62,
                             "message": ""
@@ -118,7 +118,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockScreenTransition.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockScreenTransition.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

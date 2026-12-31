@@ -112,7 +112,7 @@
                         {
                             "codegenResult": 0,
                             "column": 36,
-                            "durationMicroseconds": 5000,
+                            "durationMicroseconds": 7000,
                             "functionName": "duration",
                             "line": 28,
                             "message": ""
@@ -1024,7 +1024,7 @@
                         {
                             "codegenResult": 0,
                             "column": 28,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 1000,
                             "functionName": "onClicked",
                             "line": 421,
                             "message": ""
@@ -1038,7 +1038,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Main.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/Main.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

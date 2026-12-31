@@ -1,6 +1,6 @@
 # Personal Linux Dotfiles
 
-My personal desktop and terminal setup, built mainly for Arch Linux and Hyprland. It includes a Hyprland Lua configuration, Tide Island (a Quickshell desktop shell), terminal and shell configs, and assorted command-line tools.
+My personal desktop and terminal setup, built mainly for Arch Linux and Hyprland. It includes a modular Hyprland Lua configuration, Tide Island (a Quickshell desktop shell), terminal and shell configs, and assorted command-line tools.
 
 > **Personal setup:** this repository is customized for my machines and preferences. Hardware, display layouts, package availability, login managers, and desktop behavior vary, so it may not work completely out of the box on another computer. Review the configuration and adapt the machine-specific settings before using it.
 
@@ -15,12 +15,11 @@ My personal desktop and terminal setup, built mainly for Arch Linux and Hyprland
     ├── clockwork/       # Orbital SDDM login theme and installer scripts
     ├── fastfetch/       # System information display
     ├── ghostty/         # Ghostty terminal
-    ├── gitconfig/       # Git preferences
     ├── hypr/            # Modular Hyprland Lua configuration and keybinds
     ├── kitty/           # Kitty terminal
     ├── lazygit/         # Lazygit
     ├── nvim/            # Neovim / LazyVim configuration
-    ├── qml/             # Tide Island Quickshell source, backend, and installer
+    ├── Tide-island/     # Tide Island source, backend, and installer
     ├── starship.toml    # Starship prompt
     ├── tmux/            # tmux config, scripts, and plugin setup
     ├── yazi/            # Yazi terminal file manager
@@ -45,7 +44,7 @@ sudo pacman -S --needed \
   polkit cliphist wl-clipboard python hyprcursor
 ```
 
-`quickshell` is the runtime for Tide Island. The repository also contains Tide Island source under `.config/qml`; see [Tide Island setup](#tide-island-quickshell) for installing that version. The Lua Hyprland config requires a recent Hyprland release with the Lua API (0.55+).
+`quickshell` is the runtime for Tide Island. The repository includes its source under `.config/Tide-island`; see [Tide Island setup](#tide-island). The Lua Hyprland config requires Hyprland 0.55 or newer with the Lua API.
 
 ### Desktop helpers and Bluetooth
 
@@ -120,7 +119,9 @@ Back up any existing configurations first. Then copy the selected config directo
 
 ```sh
 mkdir -p ~/.config
-cp -a .config/* ~/.config/
+cp -a .config/alacritty .config/btop .config/fastfetch .config/ghostty \
+  .config/hypr .config/kitty .config/lazygit .config/nvim .config/tmux \
+  .config/yazi .config/zed .config/zsh .config/starship.toml ~/.config/
 ```
 
 If you prefer symlinks so edits in the checkout apply immediately, link only the configurations you want. Example:
@@ -139,21 +140,21 @@ ln -sfn ~/dotfiles/.config/tmux ~/.config/tmux
 4. Add machine-specific monitor, keyboard, environment, or program settings under `~/.config/hypr/custom/`. For example, `custom/monitors.lua` or `custom/input.lua`. The base configuration loads matching custom modules after the defaults.
 5. Make sure a wallpaper daemon is installed (`awww` or `swww`). Hyprland autostart starts whichever it finds.
 
-### Tide Island (Quickshell)
+### Tide Island
 
 Install the Tide Island source included in this repository. Run as your regular desktop user; it requests elevated privileges when needed:
 
 ```sh
-bash .config/qml/install.sh --skip-deps
+bash .config/Tide-island/install.sh --skip-deps
 ```
 
 On Arch, install the dependencies first with the package commands above. To install without enabling its systemd user service, use:
 
 ```sh
-bash .config/qml/install.sh --skip-deps --no-service
+bash .config/Tide-island/install.sh --skip-deps --no-service
 ```
 
-The current Hyprland autostart starts `tide-island.service`, so use the normal service-enabled install or adjust `~/.config/hypr/modules/autostart.lua` if you choose `--no-service`. Do not configure two startup methods at once. Tide Island settings can be opened with:
+Hyprland starts `tide-island.service` on login, so leave the service enabled for the default setup. Tide Island settings can be opened with:
 
 ```sh
 tide-island-config-app
@@ -201,7 +202,7 @@ Set your browser's desktop entry as the XDG default, adjusting the name if neede
 xdg-settings set default-web-browser firefox.desktop
 ```
 
-Log out and start a Hyprland session. Check that your portal, audio, Bluetooth, Wi-Fi, and display-manager services match your system. For component-specific settings, see the READMEs in `.config/hypr`, `.config/qml`, `.config/clockwork`, `.config/tmux`, `.config/zsh`, and `.config/nvim`.
+Log out and start a Hyprland session. Check that your portal, audio, Bluetooth, Wi-Fi, and display-manager services match your system. For component-specific settings, see `.config/Tide-island/README.md`, `.config/clockwork/README.md`, `.config/tmux/README.md`, `.config/zsh/README.md`, and `.config/nvim/README.md`.
 
 ## Hyprland keymap
 
@@ -212,12 +213,12 @@ Log out and start a Hyprland session. Check that your portal, audio, Bluetooth, 
 | Shortcut | Action |
 |---|---|
 | `Super + Enter` | Open Ghostty terminal |
-| `Super + E` | Open Nautilus |
+| `Super + E` | Open Nautilus (also used by Tide Island weather shortcut) |
 | `Super + B` | Open default browser |
 | `Super + Q` | Close focused window |
-| `Super + F` | Toggle fullscreen |
-| `Super + V` | Toggle floating |
-| `Super + M` | Exit Hyprland |
+| `Super + F` | Toggle fullscreen (also used by Tide Island island visibility shortcut) |
+| `Super + V` | Toggle floating (also used by Tide Island clipboard shortcut) |
+| `Super + M` | Exit Hyprland (also used by Tide Island music shortcut) |
 | `Super + Shift + S` | Region screenshot (`hyprshot`) |
 | `Print` | Output screenshot (`hyprshot`) |
 | `Super + Arrow` or `Super + H/J/K/L` | Focus window in direction |
@@ -239,36 +240,25 @@ Log out and start a Hyprland session. Check that your portal, audio, Bluetooth, 
 | `Super + mouse wheel` | Cycle workspaces |
 | Three-finger horizontal swipe | Switch workspace |
 
-### Tide Island
+### Tide Island shortcuts
 
-| Shortcut | Action |
+The default Tide Island shortcuts are managed in Tide Island Settings → Shortcut. The Hyprland config also defines these bindings directly; some overlap with the core bindings above, so adjust either set to suit your preference.
+
+| Shortcut | Tide Island action |
 |---|---|
 | `Super + Tab` | Workspace overview |
-| `Super + [` / `Super + ]` | Previous / next island page |
-| `Super + D` / `Super + T` | Clock / timer |
-| `Super + Shift + M` | Music player |
+| `Super + Right` / `Super + Left` | Next / previous island page |
+| `Super + Down` / `Super + T` | Clock / timer |
+| `Super + M` | Music player |
 | `Super + C` / `Super + P` | Control center / power menu |
-| `Super + Escape` | Lock screen |
+| `Super + L` | Lock screen |
 | `Super + N` / `Super + W` | Notifications / wallpaper picker |
 | `Super + /` / `Super + O` | Application launcher / file shelf |
-| `Super + Shift + V` | Clipboard history |
-| `Super + Shift + E` / `Super + Shift + C` | Weather / calendar |
-| `Super + Shift + F` | Show or hide Tide Island |
-
-### Media and hardware keys
-
-| Key | Action |
-|---|---|
-| `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` | Raise / lower volume |
-| `XF86AudioMute` / `XF86AudioMicMute` | Mute output / microphone |
-| `XF86MonBrightnessUp` / `XF86MonBrightnessDown` | Raise / lower brightness |
-| `XF86AudioPlay` / `XF86AudioPause` | Play / pause media |
-| `XF86AudioNext` / `XF86AudioPrev` | Next / previous track |
-
-Volume and brightness bindings use `wpctl` and `brightnessctl`; media bindings use `playerctl`.
+| `Super + V` | Clipboard history |
+| `Super + E` / `Super + K` | Weather / calendar |
+| `Super + F` | Show or hide Tide Island |
 
 ## Notes
 
 - This is a personal configuration repo. It may need changes for different hardware, monitor layouts, keyboard layouts, distributions, package versions, or installed applications.
 - Review the files before applying them. In particular, check `.config/hypr/modules/monitors.lua`, `.config/hypr/modules/input.lua`, and `.config/hypr/modules/programs.lua`.
-- `.config/gitconfig/.gitconfig` contains personal Git preferences. Review it before using it as `~/.gitconfig`.

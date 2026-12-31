@@ -1,8 +1,0 @@
-module IslandBackend
-export 1.0
-linktarget IslandBackendplugin
-optional plugin IslandBackendplugin
-classname IslandBackendPlugin
-typeinfo IslandBackend.qmltypes
-prefer :/qt/qml/IslandBackend/
-

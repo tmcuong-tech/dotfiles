@@ -1,16 +1,74 @@
 {
-	"BUILD_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen",
-	"CMAKE_BINARY_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer",
-	"CMAKE_CURRENT_BINARY_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer",
-	"CMAKE_CURRENT_SOURCE_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island",
+	"BUILD_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen",
+	"CMAKE_BINARY_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/tmcuong/Downloads/Tide-island",
 	"CMAKE_EXECUTABLE" : "/usr/bin/cmake",
 	"CMAKE_LIST_FILES" : 
 	[
-		"/home/tmcuong/dotfiles/.config/Tide-island/CMakeLists.txt",
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/CMakeFiles/4.5.2/CMakeSystem.cmake",
+		"/home/tmcuong/Downloads/Tide-island/CMakeLists.txt",
+		"/usr/share/cmake/Modules/CMakeDetermineSystem.cmake",
+		"/usr/share/cmake/Modules/CMakeSystem.cmake.in",
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/CMakeFiles/4.5.2/CMakeSystem.cmake",
+		"/usr/share/cmake/Modules/CMakeNinjaFindMake.cmake",
 		"/usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake",
 		"/usr/share/cmake/Modules/Platform/Linux-Initialize.cmake",
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/CMakeFiles/4.5.2/CMakeCXXCompiler.cmake",
+		"/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake",
+		"/usr/share/cmake/Modules/CMakeDetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Platform/Linux-Determine-CXX.cmake",
+		"/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake",
+		"/usr/share/cmake/Modules/CMakeCompilerIdDetection.cmake",
+		"/usr/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/AdaptiveCpp-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake",
+		"/usr/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake",
+		"/usr/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/DPClang-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/PellesC-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake",
+		"/usr/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake",
+		"/usr/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake",
+		"/usr/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake",
+		"/usr/share/cmake/Modules/CMakeFindBinUtils.cmake",
+		"/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake",
+		"/usr/share/cmake/Modules/CMakeCXXCompiler.cmake.in",
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/CMakeFiles/4.5.2/CMakeCXXCompiler.cmake",
 		"/usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake",
 		"/usr/share/cmake/Modules/CMakeGenericSystem.cmake",
 		"/usr/share/cmake/Modules/CMakeInitializeConfigs.cmake",
@@ -24,6 +82,20 @@
 		"/usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake",
 		"/usr/share/cmake/Modules/Platform/Linux-GNU.cmake",
 		"/usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake",
+		"/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake",
+		"/usr/share/cmake/Modules/CMakeTestCompilerCommon.cmake",
+		"/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake",
+		"/usr/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake",
+		"/usr/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake",
+		"/usr/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake",
+		"/usr/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake",
+		"/usr/share/cmake/Modules/CMakeTestCompilerCommon.cmake",
+		"/usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp",
+		"/usr/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake",
+		"/usr/share/cmake/Modules/Internal/FeatureTesting.cmake",
+		"/usr/share/cmake/Modules/Compiler/GNU-CXX-CXXImportStd.cmake",
+		"/usr/share/cmake/Modules/CMakeCXXCompiler.cmake.in",
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/CMakeFiles/4.5.2/CMakeCXXCompiler.cmake",
 		"/usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake",
 		"/usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake",
 		"/usr/share/cmake/Modules/Linker/GNU-CXX.cmake",
@@ -31,6 +103,8 @@
 		"/usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake",
 		"/usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake",
 		"/usr/share/cmake/Modules/Platform/Linker/GNU.cmake",
+		"/usr/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake",
+		"/usr/share/cmake/Modules/CMakeCXXCompiler.cmake.in",
 		"/usr/lib/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"/usr/lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"/usr/lib/cmake/Qt6/Qt6Config.cmake",
@@ -1263,88 +1337,88 @@
 		"/usr/lib/cmake/Qt6Qml/Qt6QmlPluginTemplate.cpp.in",
 		"/usr/lib/cmake/Qt6Qml/Qt6QmlModuleDirMappingTemplate.qrc.in",
 		"/usr/share/cmake/Modules/GNUInstallDirs.cmake",
-		"/home/tmcuong/dotfiles/.config/Tide-island/tide-island-launcher",
-		"/home/tmcuong/dotfiles/.config/Tide-island/tide-island.desktop",
+		"/home/tmcuong/Downloads/Tide-island/tide-island-launcher",
+		"/home/tmcuong/Downloads/Tide-island/tide-island.desktop",
 		"/usr/lib/cmake/Qt6Qml/Qt6qmldirTemplate.cmake.in",
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackendplugin_IslandBackendPlugin_in.cpp"
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackendplugin_IslandBackendPlugin_in.cpp"
 	],
-	"CMAKE_SOURCE_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island",
+	"CMAKE_SOURCE_DIR" : "/home/tmcuong/Downloads/Tide-island",
 	"CROSS_CONFIG" : false,
 	"CXX_MODULE_UNITS" : [],
-	"DEP_FILE" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/deps",
+	"DEP_FILE" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/deps",
 	"DEP_FILE_RULE_NAME" : "IslandBackend_autogen/timestamp",
 	"HEADERS" : 
 	[
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/BluetoothPairingAgent.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/BluetoothPairingAgent.h",
 			"MU",
 			"FVSNT77ZGO/moc_BluetoothPairingAgent.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/CompositorBackend.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/CompositorBackend.h",
 			"MU",
 			"FVSNT77ZGO/moc_CompositorBackend.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/FileShelfModel.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/FileShelfModel.h",
 			"MU",
 			"FVSNT77ZGO/moc_FileShelfModel.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SpotifyBridge.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/SpotifyBridge.h",
 			"MU",
 			"FVSNT77ZGO/moc_SpotifyBridge.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/StyleTokensBackend.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/StyleTokensBackend.h",
 			"MU",
 			"FVSNT77ZGO/moc_StyleTokensBackend.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SysBackend.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/SysBackend.h",
 			"MU",
 			"FVSNT77ZGO/moc_SysBackend.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SystemServices.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/SystemServices.h",
 			"MU",
 			"FVSNT77ZGO/moc_SystemServices.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SystemStats.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/SystemStats.h",
 			"MU",
 			"FVSNT77ZGO/moc_SystemStats.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/UserConfigBackend.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/UserConfigBackend.h",
 			"MU",
 			"FVSNT77ZGO/moc_UserConfigBackend.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/WifiController.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/WifiController.h",
 			"MU",
 			"FVSNT77ZGO/moc_WifiController.cpp",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/WifiNetworkModel.h",
+			"/home/tmcuong/Downloads/Tide-island/backend/WifiNetworkModel.h",
 			"MU",
 			"FVSNT77ZGO/moc_WifiNetworkModel.cpp",
 			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
-	"INCLUDE_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/include",
-	"MOC_COMPILATION_FILE" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/mocs_compilation.cpp",
+	"INCLUDE_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/mocs_compilation.cpp",
 	"MOC_DEFINITIONS" : 
 	[
 		"IslandBackend_EXPORTS",
@@ -1368,8 +1442,8 @@
 	],
 	"MOC_INCLUDES" : 
 	[
-		"/home/tmcuong/dotfiles/.config/Tide-island",
-		"/home/tmcuong/dotfiles/.config/Tide-island/backend",
+		"/home/tmcuong/Downloads/Tide-island",
+		"/home/tmcuong/Downloads/Tide-island/backend",
 		"/usr/include/qt6/QtQml",
 		"/usr/include/qt6",
 		"/usr/include/qt6/QtCore",
@@ -1407,76 +1481,76 @@
 		"-E",
 		"/usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp"
 	],
-	"MOC_PREDEFS_FILE" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/IslandBackend_autogen/moc_predefs.h",
+	"MOC_PREDEFS_FILE" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/IslandBackend_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,
 	"MOC_SKIP" : 
 	[
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/.qt/rcc/qrc_qmake_IslandBackend.cpp",
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/islandbackend_qmltyperegistrations.cpp",
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/lyricsmpris_autogen/mocs_compilation.cpp"
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/.qt/rcc/qrc_qmake_IslandBackend.cpp",
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/islandbackend_qmltyperegistrations.cpp",
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/lyricsmpris_autogen/mocs_compilation.cpp"
 	],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 10,
-	"PARSE_CACHE_FILE" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/CMakeFiles/IslandBackend_autogen.dir/ParseCache.txt",
+	"PARSE_CACHE_FILE" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/CMakeFiles/IslandBackend_autogen.dir/ParseCache.txt",
 	"QT_MOC_EXECUTABLE" : "/usr/lib/qt6/moc",
 	"QT_UIC_EXECUTABLE" : "",
 	"QT_VERSION_MAJOR" : 6,
 	"QT_VERSION_MINOR" : 12,
-	"SETTINGS_FILE" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/CMakeFiles/IslandBackend_autogen.dir/AutogenUsed.txt",
+	"SETTINGS_FILE" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/CMakeFiles/IslandBackend_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/BluetoothPairingAgent.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/BluetoothPairingAgent.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/CompositorBackend.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/CompositorBackend.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/FileShelfModel.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/FileShelfModel.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SpotifyBridge.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/SpotifyBridge.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/StyleTokensBackend.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/StyleTokensBackend.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SysBackend.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/SysBackend.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SystemServices.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/SystemServices.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/SystemStats.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/SystemStats.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/UserConfigBackend.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/UserConfigBackend.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/WifiController.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/WifiController.cpp",
 			"MU",
 			null
 		],
 		[
-			"/home/tmcuong/dotfiles/.config/Tide-island/backend/WifiNetworkModel.cpp",
+			"/home/tmcuong/Downloads/Tide-island/backend/WifiNetworkModel.cpp",
 			"MU",
 			null
 		]
@@ -1485,9 +1559,9 @@
 	"UIC_SEARCH_PATHS" : [],
 	"UIC_SKIP" : 
 	[
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/.qt/rcc/qrc_qmake_IslandBackend.cpp",
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/islandbackend_qmltyperegistrations.cpp",
-		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/lyricsmpris_autogen/mocs_compilation.cpp"
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/.qt/rcc/qrc_qmake_IslandBackend.cpp",
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/islandbackend_qmltyperegistrations.cpp",
+		"/home/tmcuong/Downloads/Tide-island/build-release-installer/lyricsmpris_autogen/mocs_compilation.cpp"
 	],
 	"UIC_UI_FILES" : [],
 	"USE_BETTER_GRAPH" : true,

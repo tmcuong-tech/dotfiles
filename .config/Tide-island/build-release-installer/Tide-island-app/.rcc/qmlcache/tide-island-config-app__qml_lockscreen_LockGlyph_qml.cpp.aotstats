@@ -30,7 +30,7 @@
                             "message": "cannot convert from LockGlyph::ink with type QColor to QString"
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockGlyph.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockGlyph.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

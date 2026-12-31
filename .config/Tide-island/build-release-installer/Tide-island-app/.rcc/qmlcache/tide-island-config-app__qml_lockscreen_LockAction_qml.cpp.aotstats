@@ -112,7 +112,7 @@
                         {
                             "codegenResult": 2,
                             "column": 23,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 49,
                             "message": "Cannot generate efficient code for internal conversion with incompatible or ambiguous types: call to method rgba, returning QVariant -> QColor stored as QVariant"
@@ -184,7 +184,7 @@
                         {
                             "codegenResult": 0,
                             "column": 31,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "centerIn",
                             "line": 59,
                             "message": ""
@@ -230,7 +230,7 @@
                             "message": "Could not find property \"text\"."
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockAction.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockAction.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

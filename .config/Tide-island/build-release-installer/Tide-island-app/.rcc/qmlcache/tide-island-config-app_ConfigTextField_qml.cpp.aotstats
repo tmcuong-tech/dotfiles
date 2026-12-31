@@ -8,7 +8,7 @@
                         {
                             "codegenResult": 0,
                             "column": 37,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 0,
                             "functionName": "hovered",
                             "line": 18,
                             "message": ""
@@ -16,7 +16,7 @@
                         {
                             "codegenResult": 2,
                             "column": 12,
-                            "durationMicroseconds": 10000,
+                            "durationMicroseconds": 4000,
                             "functionName": "color",
                             "line": 21,
                             "message": "Cannot retrieve a non-object type by ID: field"
@@ -32,7 +32,7 @@
                         {
                             "codegenResult": 0,
                             "column": 52,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 1000,
                             "functionName": "duration",
                             "line": 31,
                             "message": ""
@@ -72,7 +72,7 @@
                         {
                             "codegenResult": 0,
                             "column": 23,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 41,
                             "message": ""
@@ -174,7 +174,7 @@
                             "message": "Could not find property \"pixelSize\"."
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/ConfigTextField.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/ConfigTextField.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

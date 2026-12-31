@@ -872,7 +872,7 @@
                         {
                             "codegenResult": 0,
                             "column": 27,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 2000,
                             "functionName": "color",
                             "line": 778,
                             "message": ""
@@ -1131,7 +1131,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "width",
                             "line": 864,
-                            "message": "Cannot load property spacing from (component in /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Shortcut.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property spacing from (component in /home/tmcuong/Downloads/Tide-island/Tide-island-app/Shortcut.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 0,
@@ -1168,7 +1168,7 @@
                         {
                             "codegenResult": 0,
                             "column": 34,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "family",
                             "line": 869,
                             "message": ""
@@ -1192,7 +1192,7 @@
                         {
                             "codegenResult": 0,
                             "column": 35,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 2000,
                             "functionName": "color",
                             "line": 883,
                             "message": ""
@@ -1224,7 +1224,7 @@
                         {
                             "codegenResult": 0,
                             "column": 32,
-                            "durationMicroseconds": 4000,
+                            "durationMicroseconds": 1000,
                             "functionName": "color",
                             "line": 900,
                             "message": ""
@@ -1462,7 +1462,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Shortcut.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/Shortcut.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

@@ -1,4 +1,4 @@
-tlp_password 1 0.992956
-tide_island_shortcut_config 1 0.0825084
-tide_island_config_qml 1 0.250679
+tlp_password 1 1.00565
+tide_island_shortcut_config 1 0.0703103
+tide_island_config_qml 1 0.211434
 ---

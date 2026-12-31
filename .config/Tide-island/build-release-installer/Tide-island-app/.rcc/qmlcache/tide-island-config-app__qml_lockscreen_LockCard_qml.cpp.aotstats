@@ -166,7 +166,7 @@
                             "message": "Cannot generate efficient code for internal conversion with incompatible or ambiguous types: call to method rgba, returning QVariant -> QColor stored as QVariant"
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/qml/lockscreen/LockCard.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/qml/lockscreen/LockCard.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

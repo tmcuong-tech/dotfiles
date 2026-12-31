@@ -1,27 +1,27 @@
 {
-	"BUILD_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen",
-	"CMAKE_BINARY_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer",
-	"CMAKE_CURRENT_BINARY_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app",
-	"CMAKE_CURRENT_SOURCE_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app",
-	"CMAKE_SOURCE_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island",
+	"BUILD_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen",
+	"CMAKE_BINARY_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/tmcuong/Downloads/Tide-island/Tide-island-app",
+	"CMAKE_SOURCE_DIR" : "/home/tmcuong/Downloads/Tide-island",
 	"CROSS_CONFIG" : false,
 	"GENERATOR" : "Ninja",
-	"INCLUDE_DIR" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/include",
+	"INCLUDE_DIR" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/include",
 	"INPUTS" : 
 	[
-		"/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/Main.qml",
-		"/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/RES/InterVariable.ttf",
-		"/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/RES/Lora-Regular.ttf"
+		"/home/tmcuong/Downloads/Tide-island/Tide-island-app/Main.qml",
+		"/home/tmcuong/Downloads/Tide-island/Tide-island-app/RES/InterVariable.ttf",
+		"/home/tmcuong/Downloads/Tide-island/Tide-island-app/RES/Lora-Regular.ttf"
 	],
-	"LOCK_FILE" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/CMakeFiles/tide-island-config-app_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
+	"LOCK_FILE" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/CMakeFiles/tide-island-config-app_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
 	"MULTI_CONFIG" : false,
 	"OPTIONS" : [ "-name", "resources" ],
 	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
 	"OUTPUT_NAME" : "qrc_resources.cpp",
 	"RCC_EXECUTABLE" : "/usr/lib/qt6/rcc",
 	"RCC_LIST_OPTIONS" : [ "--list" ],
-	"SETTINGS_FILE" : "/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/CMakeFiles/tide-island-config-app_autogen.dir/AutoRcc_resources_EWIEGA46WW_Used.txt",
-	"SOURCE" : "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/resources.qrc",
+	"SETTINGS_FILE" : "/home/tmcuong/Downloads/Tide-island/build-release-installer/Tide-island-app/CMakeFiles/tide-island-config-app_autogen.dir/AutoRcc_resources_EWIEGA46WW_Used.txt",
+	"SOURCE" : "/home/tmcuong/Downloads/Tide-island/Tide-island-app/resources.qrc",
 	"USE_BETTER_GRAPH" : true,
 	"VERBOSITY" : 0
 }

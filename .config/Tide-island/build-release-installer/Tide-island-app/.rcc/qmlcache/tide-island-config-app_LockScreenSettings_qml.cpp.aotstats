@@ -24,7 +24,7 @@
                         {
                             "codegenResult": 0,
                             "column": 5,
-                            "durationMicroseconds": 12000,
+                            "durationMicroseconds": 5000,
                             "functionName": "flush",
                             "line": 19,
                             "message": ""
@@ -104,7 +104,7 @@
                         {
                             "codegenResult": 0,
                             "column": 25,
-                            "durationMicroseconds": 4000,
+                            "durationMicroseconds": 0,
                             "functionName": "onExitFinished",
                             "line": 60,
                             "message": ""
@@ -112,7 +112,7 @@
                         {
                             "codegenResult": 0,
                             "column": 16,
-                            "durationMicroseconds": 1000,
+                            "durationMicroseconds": 0,
                             "functionName": "title",
                             "line": 66,
                             "message": ""
@@ -184,7 +184,7 @@
                         {
                             "codegenResult": 0,
                             "column": 22,
-                            "durationMicroseconds": 4000,
+                            "durationMicroseconds": 1000,
                             "functionName": "onWheel",
                             "line": 85,
                             "message": ""
@@ -224,7 +224,7 @@
                         {
                             "codegenResult": 0,
                             "column": 28,
-                            "durationMicroseconds": 9000,
+                            "durationMicroseconds": 4000,
                             "functionName": "color",
                             "line": 107,
                             "message": ""
@@ -304,7 +304,7 @@
                         {
                             "codegenResult": 0,
                             "column": 28,
-                            "durationMicroseconds": 3000,
+                            "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 143,
                             "message": ""
@@ -320,7 +320,7 @@
                         {
                             "codegenResult": 0,
                             "column": 39,
-                            "durationMicroseconds": 2000,
+                            "durationMicroseconds": 0,
                             "functionName": "fill",
                             "line": 151,
                             "message": ""
@@ -368,7 +368,7 @@
                         {
                             "codegenResult": 0,
                             "column": 41,
-                            "durationMicroseconds": 4000,
+                            "durationMicroseconds": 1000,
                             "functionName": "editingUiScale",
                             "line": 169,
                             "message": ""
@@ -619,7 +619,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "title",
                             "line": 276,
-                            "message": "Cannot load property label from (component in /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/LockScreenSettings.qml)::modelData with type QVariant."
+                            "message": "Cannot load property label from (component in /home/tmcuong/Downloads/Tide-island/Tide-island-app/LockScreenSettings.qml)::modelData with type QVariant."
                         },
                         {
                             "codegenResult": 2,
@@ -627,7 +627,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "widgetKey",
                             "line": 277,
-                            "message": "Cannot load property key from (component in /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/LockScreenSettings.qml)::modelData with type QVariant."
+                            "message": "Cannot load property key from (component in /home/tmcuong/Downloads/Tide-island/Tide-island-app/LockScreenSettings.qml)::modelData with type QVariant."
                         },
                         {
                             "codegenResult": 0,
@@ -1083,7 +1083,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "radius",
                             "line": 606,
-                            "message": "Cannot load property radius from (component in /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/LockScreenSettings.qml)::parent with type QQuickItem."
+                            "message": "Cannot load property radius from (component in /home/tmcuong/Downloads/Tide-island/Tide-island-app/LockScreenSettings.qml)::parent with type QQuickItem."
                         },
                         {
                             "codegenResult": 2,
@@ -1667,7 +1667,7 @@
                             "durationMicroseconds": 0,
                             "functionName": "onCurrentValueChanged",
                             "line": 815,
-                            "message": "Cannot load property activeFocus from (component in /home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/LockScreenSettings.qml)::field with type ."
+                            "message": "Cannot load property activeFocus from (component in /home/tmcuong/Downloads/Tide-island/Tide-island-app/LockScreenSettings.qml)::field with type ."
                         },
                         {
                             "codegenResult": 2,
@@ -1814,7 +1814,7 @@
                             "message": ""
                         }
                     ],
-                    "filePath": "/home/tmcuong/dotfiles/.config/Tide-island/Tide-island-app/LockScreenSettings.qml"
+                    "filePath": "/home/tmcuong/Downloads/Tide-island/Tide-island-app/LockScreenSettings.qml"
                 }
             ],
             "moduleId": "TideIsland(tide-island-config-app)"

@@ -1,6 +1,0 @@
-<RCC>
-  <qresource prefix="/qt/qml/TideIsland">
-    <file alias="qmldir">/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/TideIsland/qmldir</file>
-  </qresource>
-</RCC>
-
