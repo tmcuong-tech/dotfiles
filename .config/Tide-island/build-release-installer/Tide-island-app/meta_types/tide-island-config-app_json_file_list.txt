@@ -1,0 +1,2 @@
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/include/../EWIEGA46WW/moc_backend.cpp.json
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/tide-island-config-app_autogen/include/../J5ZTFAC3FZ/moc_StyleTokensBackend.cpp.json

@@ -1,0 +1,312 @@
+{
+    "classes": [
+        {
+            "className": "Backend",
+            "final": true,
+            "lineNumber": 16,
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "userConfig",
+                            "type": "QVariantMap"
+                        }
+                    ],
+                    "index": 2,
+                    "lineNumber": 31,
+                    "name": "save",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "colorScheme",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 3,
+                    "lineNumber": 32,
+                    "name": "setColorScheme",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "text",
+                            "type": "QString"
+                        }
+                    ],
+                    "index": 4,
+                    "lineNumber": 33,
+                    "name": "copyToClipboard",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 5,
+                    "isConst": true,
+                    "lineNumber": 34,
+                    "name": "shortcutBindings",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "index": 6,
+                    "isConst": true,
+                    "lineNumber": 35,
+                    "name": "currentCompositor",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "index": 7,
+                    "isConst": true,
+                    "lineNumber": 36,
+                    "name": "compositorDisplayName",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "index": 8,
+                    "isConst": true,
+                    "lineNumber": 37,
+                    "name": "supportsTideWorkspaceOverview",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 9,
+                    "isConst": true,
+                    "lineNumber": 38,
+                    "name": "supportsHyprlandShortcutSnippets",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 10,
+                    "isConst": true,
+                    "lineNumber": 39,
+                    "name": "supportsNiriShortcutSnippets",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 11,
+                    "isConst": true,
+                    "lineNumber": 40,
+                    "name": "nightLightBackendName",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "index": 12,
+                    "isConst": true,
+                    "lineNumber": 41,
+                    "name": "niriConfigCommands",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "index": 13,
+                    "isConst": true,
+                    "lineNumber": 42,
+                    "name": "niriShortcutBindingsNeedApply",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 14,
+                    "lineNumber": 43,
+                    "name": "ensureNiriShortcutBindings",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "shortcutBindings",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "index": 15,
+                    "lineNumber": 44,
+                    "name": "applyShortcutBindings",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 16,
+                    "isConst": true,
+                    "lineNumber": 45,
+                    "name": "applicationLauncherFavoritesPath",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "index": 17,
+                    "isConst": true,
+                    "lineNumber": 46,
+                    "name": "applicationLauncherFavoriteEntries",
+                    "returnType": "QVariantList"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "favoriteIds",
+                            "type": "QVariantList"
+                        }
+                    ],
+                    "index": 18,
+                    "lineNumber": 47,
+                    "name": "saveApplicationLauncherFavorites",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 19,
+                    "lineNumber": 48,
+                    "name": "toggleApplicationLauncher",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 20,
+                    "isConst": true,
+                    "lineNumber": 49,
+                    "name": "lockScreenSettings",
+                    "returnType": "QVariantMap"
+                },
+                {
+                    "access": "public",
+                    "index": 21,
+                    "lineNumber": 50,
+                    "name": "lockScreen",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 22,
+                    "isConst": true,
+                    "lineNumber": 51,
+                    "name": "hasPowerProfilesCtl",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 23,
+                    "isConst": true,
+                    "lineNumber": 52,
+                    "name": "hasTlp",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "index": 24,
+                    "isConst": true,
+                    "lineNumber": 53,
+                    "name": "detectedPowerProfileDriver",
+                    "returnType": "QString"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 0,
+                    "lineNumber": 18,
+                    "name": "userConfigPath",
+                    "override": false,
+                    "read": "userConfigPath",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 1,
+                    "lineNumber": 19,
+                    "name": "errorString",
+                    "notify": "errorStringChanged",
+                    "override": false,
+                    "read": "errorString",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": true,
+                    "designable": true,
+                    "final": false,
+                    "index": 2,
+                    "lineNumber": 20,
+                    "name": "userConfig",
+                    "override": false,
+                    "read": "userConfig",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QVariantMap",
+                    "user": false,
+                    "virtual": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "index": 3,
+                    "lineNumber": 21,
+                    "name": "colorScheme",
+                    "notify": "colorSchemeChanged",
+                    "override": false,
+                    "read": "colorScheme",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false,
+                    "virtual": false,
+                    "write": "setColorScheme"
+                }
+            ],
+            "qualifiedClassName": "Backend",
+            "signals": [
+                {
+                    "access": "public",
+                    "index": 0,
+                    "lineNumber": 56,
+                    "name": "errorStringChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "index": 1,
+                    "lineNumber": 57,
+                    "name": "colorSchemeChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "backend.hpp",
+    "outputRevision": 69
+}

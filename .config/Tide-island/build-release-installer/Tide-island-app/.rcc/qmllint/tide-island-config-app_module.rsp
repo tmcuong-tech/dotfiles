@@ -1,0 +1,14 @@
+-I
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app
+-I
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/TideIsland
+-I
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app
+-I
+/usr/lib/qt6/qml
+--resource
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/qmake_TideIsland.qrc
+--resource
+/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/.qt/rcc/tide-island-config-app_raw_qml_0.qrc
+--module
+TideIsland

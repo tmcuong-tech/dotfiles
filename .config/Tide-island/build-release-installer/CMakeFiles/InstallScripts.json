@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/cmake_install.cmake",
+		"/home/tmcuong/dotfiles/.config/Tide-island/build-release-installer/Tide-island-app/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
