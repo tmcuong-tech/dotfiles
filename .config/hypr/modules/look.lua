@@ -19,7 +19,7 @@ hl.config({
 
 	decoration = {
 		-- rounding_power 2 is a circular arc, matching QML Rectangle corners.
-		rounding = 8,
+		rounding = 20,
 		rounding_power = 2,
 
 		-- Keep wallpaper subtly visible through translucent windows with blur below.
