@@ -53,6 +53,13 @@ sudo pacman -S --needed hyprshot hyprsunset brightnessctl wl-clipboard cliphist 
   hypridle hyprpolkitagent power-profiles-daemon zenity imagemagick python-pywal
 ```
 
+To install the screenshot and Hyprland portal packages separately:
+
+```sh
+sudo pacman -S --needed flameshot
+sudo pacman -S --needed grim xdg-desktop-portal xdg-desktop-portal-hyprland
+```
+
 The wallpaper autostart checks for `awww-daemon`, then `swww-daemon`. Install `awww` from an enabled repository or AUR helper, for example:
 
 ```sh

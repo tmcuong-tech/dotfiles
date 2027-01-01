@@ -23,6 +23,7 @@ hl.bind(mainMod .. "+V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. "+M", hl.dsp.exit())
 
 -- Screenshots
+-- hl.bind(mainMod .. "+SHIFT+S", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind(mainMod .. "+SHIFT+S", hl.dsp.exec_cmd(apps.screenshot_region))
 hl.bind("Print", hl.dsp.exec_cmd(apps.screenshot_output))
 

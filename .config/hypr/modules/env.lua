@@ -1,5 +1,6 @@
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_SCALE_FACTOR_ROUNDING_POLICY", "Round")
 
 local config_home = os.getenv("XDG_CONFIG_HOME")
 if not config_home or config_home == "" then
@@ -35,3 +36,7 @@ else
 	-- prefix fallback instead of trying to load a path without shell.qml.
 	hl.env("TIDE_ISLAND_QML_PATH", "")
 end
+
+hl.bind("Print", function()
+    hl.exec_cmd("flameshot gui")
+end)
